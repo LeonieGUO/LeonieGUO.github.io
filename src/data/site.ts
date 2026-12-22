@@ -145,6 +145,20 @@ export const siteConfig = {
     doiUrl: 'https://doi.org/10.5281/zenodo.25386035',
   },
 
+  // 數位語文學旗艦專案二 — Vyutpatti-Tangut
+  vyutpattiTangut: {
+    name: 'Vyutpatti-Tangut',
+    tangut: '𗼇𗟲',
+    eyebrow: 'Tangut-Native LLM · Apache-2.0 Open-Safe Pipeline',
+    headline: 'Open-Source Tangut-Native Base, Multi-Task Philological SFT & RLVR Pipeline (4B)',
+    description:
+      'Built from the tokenizer up on Qwen3-4B with +6,176 atomic Unicode Tangut tokens (3.975 → 1.000 tokens/char, −74.84% compression, 1.84× faster inference), trained across a 100% open-safe 4-stage CPT / SFT / RLVR pipeline that lifts Tangut-Bench macro-average accuracy from 1.98% to 43.90% (22.2×).',
+    repoUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut',
+    modelCardUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut/blob/main/MODEL_CARD.md',
+    benchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut/blob/main/eval_reports/tangut_bench_comparison.json',
+    workbenchUrl: 'https://leonieguo.github.io/vyutpatti/',
+  },
+
   // 01 — 代表研究與學術專案
   research: [
     {

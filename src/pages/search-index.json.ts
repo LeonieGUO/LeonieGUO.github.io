@@ -89,6 +89,7 @@ export const GET: APIRoute = async () => {
     { g: 'link', t: 'Vyutpatti — Live Web App', s: 'leonieguo.github.io/vyutpatti', h: siteConfig.vyutpatti.appUrl, x: 1, k: 'tangut lexicon reader ime' },
     { g: 'link', t: 'Vyutpatti — GitHub Repository', s: 'github.com/LeonieGUO/vyutpatti', h: siteConfig.vyutpatti.repoUrl, x: 1 },
     { g: 'link', t: 'Vyutpatti — Zenodo DOI', s: '10.5281/zenodo.25386035', h: siteConfig.vyutpatti.doiUrl, x: 1 },
+    { g: 'link', t: 'Vyutpatti-Tangut — Tangut-Native 4B LLM', s: 'github.com/LeonieGUO/vyutpatti-tangut', h: siteConfig.vyutpattiTangut.repoUrl, x: 1, k: 'llm qwen tangut-bench rlvr grpo sft cpt 西夏 大模型' },
     { g: 'link', t: 'GitHub Profile', s: 'github.com/LeonieGUO', h: 'https://github.com/LeonieGUO', x: 1 },
     { g: 'link', t: 'Douban Profile', s: 'douban.com/people/ESAurora0726', h: siteConfig.doubanUrl, x: 1, k: '豆瓣' }
   );

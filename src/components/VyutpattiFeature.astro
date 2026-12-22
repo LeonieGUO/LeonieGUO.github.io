@@ -2,6 +2,7 @@
 import { siteConfig } from '../data/site';
 
 const v = siteConfig.vyutpatti;
+const vt = siteConfig.vyutpattiTangut;
 
 const modules = [
   {
@@ -33,8 +34,40 @@ const modules = [
       'Structured multilingual alignment for the Jūyōngguān Cloud Platform inscriptions alongside rapid indexing into the 2024 Khara-Khoto Tangut manuscript catalog.',
   },
 ];
+
+const tangutLlmModules = [
+  {
+    index: '01',
+    title: 'Tokenizer Expansion (+6,176 Tangut Tokens)',
+    tag: 'Stage 1 · −74.84% Compression · 1.84× Speedup',
+    detail:
+      'Appends 6,176 atomic Unicode Tangut tokens (151,669 → 157,845), reducing Tangut encoding from 3.975 → 1.000 tokens/char with semantic & GX2024.11 phonological embedding initialization across 6,073 characters.',
+  },
+  {
+    index: '02',
+    title: 'Open-Safe Continual Pretraining (Base)',
+    tag: 'Stage 2 · 10,051 Open Docs · 7.11M Tokens',
+    detail:
+      'Unfreezes embed_tokens alongside high-rank LoRA (r=64, 536.3M trainable params) over 10,051 open-licensed documents and 124,865 Tangut graphs, converging to cpt_train_loss = 0.9464 on a single A100 40GB.',
+  },
+  {
+    index: '03',
+    title: '7-Task Multi-Task Philological SFT',
+    tag: 'Stage 3 · 13,756 Train / 723 Valid · eval_loss 0.1989',
+    detail:
+      'Trains across GX2024.11 & Wenhai phonology, compound decomposition, Leipzig interlinear glossing, manuscript [□] cloze restoration, Buddhist parallel translation, Jūyōngguān 4-language collation, and Universal Dependencies (CoNLL-U) parsing.',
+  },
+  {
+    index: '04',
+    title: 'Verifiable Philological RLVR & Tangut-Bench',
+    tag: 'Stage 4 · GRPO · Macro Avg 1.98% → 43.90% (22.2×)',
+    detail:
+      'Applies 4 deterministic Python philological verifiers over 150 strictly held-out Tangut-Bench items (84.67% phonology, 55.68% Buddhist parallel translation, 43.05% zero-dictionary Leipzig glossing, 24.43% UD parsing), exportable to Apple Silicon MLX 4-bit.',
+  },
+];
 ---
 
+<div class="atelier-stack">
 <aside
   class="vyutpatti-spotlight"
   aria-label="Vyutpatti Digital Philology Project"
@@ -131,6 +164,104 @@ const modules = [
     <span class="ghost-ripple"></span>
   </span>
 </aside>
+
+<aside
+  class="vyutpatti-spotlight"
+  aria-label="Vyutpatti-Tangut Open-Source Tangut-Native LLM Pipeline"
+  data-reveal="scale"
+  data-delay="140"
+  data-spotlight
+  data-vyutpatti-card
+>
+  <div class="vyutpatti-header">
+    <div class="vyutpatti-brand">
+      <span class="vyutpatti-eyebrow">{vt.eyebrow}</span>
+      <div class="vyutpatti-title-row">
+        <h3 class="vyutpatti-name">
+          <a href={vt.repoUrl} target="_blank" rel="noopener noreferrer">
+            {vt.name}<span class="dot">.</span>
+          </a>
+        </h3>
+        <span class="vyutpatti-tangut" lang="txg">{vt.tangut}</span>
+      </div>
+      <p class="vyutpatti-subtitle">{vt.headline}</p>
+    </div>
+
+    <div class="vyutpatti-actions">
+      <button
+        type="button"
+        class="rehearse-btn"
+        data-rehearse
+        aria-pressed="false"
+        title="Watch a guided tour of the 4-stage pipeline"
+      >
+        <span class="rehearse-icon" aria-hidden="true"></span>
+        <span class="rehearse-label" data-rehearse-label>Show me how</span>
+      </button>
+      <a
+        class="vyutpatti-cta"
+        href={vt.repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-rehearse-cta
+      >
+        <span>Explore Pipeline</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <p class="vyutpatti-desc">{vt.description}</p>
+
+  <div class="vyutpatti-modules" role="tablist" aria-label="Vyutpatti-Tangut 4-stage pipeline">
+    {tangutLlmModules.map((mod, idx) => (
+      <button
+        type="button"
+        class:list={['vyutpatti-module-tab', { 'is-active': idx === 0 }]}
+        role="tab"
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        data-vmod-tab={String(idx)}
+        data-vmod-tag={mod.tag}
+        data-vmod-detail={mod.detail}
+      >
+        <span class="vmod-index">{mod.index}</span>
+        <span class="vmod-title">{mod.title}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="vyutpatti-module-panel" aria-live="polite" data-vmod-panel>
+    <span class="vmod-panel-tag" data-vmod-panel-tag>{tangutLlmModules[0].tag}</span>
+    <p class="vmod-panel-detail" data-vmod-panel-detail>{tangutLlmModules[0].detail}</p>
+  </div>
+
+  <div class="vyutpatti-links">
+    <a class="editorial-link" href={vt.repoUrl} target="_blank" rel="noopener noreferrer">
+      <span>GitHub Repository (LeonieGUO/vyutpatti-tangut)</span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="ext-chip is-muted" href={vt.modelCardUrl} target="_blank" rel="noopener noreferrer">
+      Model Card ↗
+    </a>
+    <a class="ext-chip is-muted" href={vt.benchUrl} target="_blank" rel="noopener noreferrer">
+      Tangut-Bench Report ↗
+    </a>
+  </div>
+
+  <span class="ghost-cursor" data-ghost-cursor aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="22" height="22">
+      <path
+        d="M4.5 3.2l14.6 8.1c.6.3.5 1.2-.2 1.4l-6 1.6-2.9 5.6c-.3.6-1.2.5-1.4-.1L4 4.1c-.2-.6.3-1.1.5-.9z"
+        fill="#e7c98a"
+        stroke="#09090b"
+        stroke-width="1.2"
+        stroke-linejoin="round"
+      ></path>
+    </svg>
+    <span class="ghost-ripple"></span>
+  </span>
+</aside>
+</div>
 
 <script>
   function initVyutpattiTabs() {

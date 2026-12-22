@@ -21,7 +21,9 @@
 - 下方附有以 Vyutpatti《碎金》豎排西夏文版式呈現的互動摺本，支援任意方向 3D 拖曳旋轉、摺疊展開與深色／宣紙版式切換。
 
 ### 02 — Atelier（`/atelier`）
-- 數位語文學工具與開源工作流展示，核心呈現 **[Vyutpatti（ཚིག་དོན་རིག་པ།）](https://leonieguo.github.io/vyutpatti/)** 的四大模組（線上西夏文字典與擬音、多語種閱讀與萊比錫逐詞標註、線上西夏文輸入法與字體轉換、居庸關多語對勘與黑水城目錄），附互動導覽示範及 Live App、GitHub 與 Zenodo DOI 連結。
+- 數位語文學工具與開源專案展示：
+  - **[Vyutpatti（ཚིག་དོན་རིག་པ།）](https://leonieguo.github.io/vyutpatti/)**：線上西夏文字典與擬音、多語種閱讀與萊比錫逐詞標註、線上西夏文輸入法與字體轉換、居庸關多語對勘與黑水城目錄，附互動導覽與 Zenodo DOI。
+  - **[Vyutpatti-Tangut（𗼇𗟲）](https://github.com/LeonieGUO/vyutpatti-tangut)**：開源西夏語原生 4B 大模型四階段訓練管線（+6,176 原生西夏字詞表擴充、Open-Safe CPT／七任務語文學 SFT／可驗證 RLVR 與 `Tangut-Bench` 評測基準）。
 
 ### 03 — Marginalia（`/marginalia`）
 - 按時間倒序整合論文摘要、書評、讀書筆記、學術札記與書單（含已讀／在讀書目，附豆瓣與 Goodreads 連結及個人豆瓣主頁入口）。
