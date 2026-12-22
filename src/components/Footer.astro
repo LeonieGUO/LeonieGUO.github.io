@@ -1,0 +1,49 @@
+---
+import { siteConfig } from '../data/site';
+import { withBase } from '../utils/paths';
+import HimalayanRidge from './HimalayanRidge.astro';
+---
+
+<footer class="site-footer">
+  <div class="frame">
+    <div class="footer-top">
+      <span class="footer-label">Colophon</span>
+      <div class="footer-links">
+        {siteConfig.socials.map((item) => (
+          <a
+            class="footer-link"
+            href={item.external ? item.href : withBase(item.href)}
+            target={item.external ? '_blank' : undefined}
+            rel={item.external ? 'noopener noreferrer' : undefined}
+          >
+            {item.label}
+            {item.external && <span aria-hidden="true">↗</span>}
+          </a>
+        ))}
+        <a class="footer-link" href="#top" data-back-to-top>
+          Back to top <span aria-hidden="true">↑</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-visual-wrap" data-reveal="scale">
+      <div class="footer-visual-frame">
+        <img
+          class="footer-visual-img"
+          data-footer-parallax
+          src={withBase(siteConfig.footerImage)}
+          alt={siteConfig.footerImageAlt}
+          width="1680"
+          height="758"
+          loading="lazy"
+        />
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {siteConfig.year} {siteConfig.name}</span>
+      <span class="mono">{siteConfig.footerNote}</span>
+    </div>
+  </div>
+  <HimalayanRidge />
+</footer>

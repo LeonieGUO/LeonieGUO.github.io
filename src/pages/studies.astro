@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../data/site';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout title={`Studies — ${siteConfig.name}`}>
+  <section id="top" class="frame page-hero">
+    <p class="eyebrow">01 — Studies</p>
+    <h1 class="page-title">
+      Philological <span class="serif-accent">inquiries</span><span class="dot">.</span>
+    </h1>
+    <p class="page-lead">
+      Critical editions, textual collation, and epigraphic inquiries across Classical Tibetan, Tangut, Sanskrit, and Kharoṣṭhī manuscripts.
+    </p>
+  </section>
+
+  <section class="subpage-section">
+    <div class="frame">
+      <ol class="work-list">
+        {siteConfig.research.map((item, idx) => (
+          <li class="work-row" data-reveal="fade" data-delay={String(idx * 50)}>
+            <a
+              class="work-link"
+              href={item.external ? item.href : withBase(item.href)}
+              target={item.external ? '_blank' : undefined}
+              rel={item.external ? 'noopener noreferrer' : undefined}
+            >
+              <span class="work-index">{item.index}</span>
+              <div class="work-main">
+                <h2 class="work-title">{item.title}</h2>
+                <p class="work-summary">{item.summary}</p>
+              </div>
+              <span class="work-discipline">{item.discipline}</span>
+              <span class="work-year">{item.year}</span>
+              <span class="work-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</BaseLayout>

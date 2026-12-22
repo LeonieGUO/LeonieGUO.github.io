@@ -1,0 +1,234 @@
+---
+/**
+ * Folding Tangut folio — Bencho "Folding bill" homage, typeset in the
+ * Vyutpatti vertical-woodblock style of 《碎金》 (Tangut N4694).
+ * Drag in any direction to orbit it in 3D, ▶ to fold / unfold,
+ * tune to switch Vyutpatti's dark ↔ paper folio themes.
+ */
+import suijin from '../data/suijin-columns.json';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+
+const PER_PANEL = 2;
+const cols = suijin.columns.map((c) => c.text);
+const panelsRtl: string[][] = [];
+for (let i = 0; i < cols.length; i += PER_PANEL) panelsRtl.push(cols.slice(i, i + PER_PANEL));
+// Vertical text reads right → left; nested panels are built left → right.
+const panels = [...panelsRtl].reverse();
+
+const colHtml = (group: string[]) =>
+  [...group]
+    .reverse()
+    .map((t) => `<div class="sj-col"><div class="sj-vtext" lang="txg">${t}</div></div>`)
+    .join('');
+
+const buildPanel = (idx: number): string => {
+  if (idx >= panels.length) return '';
+  const first = idx === 0 ? ' is-first' : '';
+  const last = idx === panels.length - 1 ? ' is-last' : '';
+  return `<div class="fp${first}${last}" data-fp>
+    <div class="fp-face"><div class="sj-leaf">${colHtml(panels[idx])}</div><div class="fp-shade"></div></div>
+    <div class="fp-back"><div class="sj-leaf sj-leaf-ghost">${colHtml(panels[idx])}</div><div class="fp-shade"></div></div>
+    ${buildPanel(idx + 1)}
+  </div>`;
+};
+const tree = buildPanel(0);
+---
+
+<figure
+  class:list={['bench-card', 'folio-card', 'is-dark', className]}
+  data-folio-card
+  aria-label={`${suijin.title} — interactive folding folio`}
+>
+  <div class="bench-stage folio-stage" data-folio-stage>
+    <div class="folio-rig" data-folio-rig>
+      <div class="folio-shift" data-folio-shift set:html={tree}></div>
+    </div>
+  </div>
+  <div class="bench-controls">
+    <button type="button" class="bench-btn" data-folio-play aria-label="Fold and unfold" aria-pressed="false">
+      <span class="bench-play-icon" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="bench-btn" data-folio-tune aria-label="Switch folio theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+        <circle cx="15" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+        <circle cx="9" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+      </svg>
+    </button>
+  </div>
+</figure>
+
+<script>
+  function initFolio() {
+    document.querySelectorAll<HTMLElement>('[data-folio-card]').forEach((card) => {
+      if (card.dataset.bound === 'true') return;
+      card.dataset.bound = 'true';
+
+      const stage = card.querySelector<HTMLElement>('[data-folio-stage]');
+      const rig = card.querySelector<HTMLElement>('[data-folio-rig]');
+      const shift = card.querySelector<HTMLElement>('[data-folio-shift]');
+      const playBtn = card.querySelector<HTMLButtonElement>('[data-folio-play]');
+      const tuneBtn = card.querySelector<HTMLButtonElement>('[data-folio-tune]');
+      const panels = Array.from(card.querySelectorAll<HTMLElement>('[data-fp]'));
+      if (!stage || !rig || !shift || !playBtn || !tuneBtn || !panels.length) return;
+
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const N = panels.length;
+      const REST_FOLD = 0.3;
+
+      let fold = 0.9;
+      let foldTarget = 0.9;
+      let yaw = -18;
+      let pitch = 12;
+      let vYaw = 0;
+      let vPitch = 0;
+      let dragging = false;
+      let lastX = 0;
+      let lastY = 0;
+      let lastMoveAt = 0;
+      let idleSince = performance.now();
+      let visible = false;
+      let raf = 0;
+      let demoStart = 0;
+
+      const apply = () => {
+        const pw = panels[0].offsetWidth || 70;
+        const ph = panels[0].offsetHeight || 250;
+        const theta = fold * 78;
+        const rad = (theta * Math.PI) / 180;
+        panels.forEach((p, i) => {
+          const rel = i === 0 ? theta : i % 2 ? -2 * theta : 2 * theta;
+          p.style.transform = `rotateY(${rel.toFixed(2)}deg)`;
+          // light from upper-left front: shade by the panel's absolute yaw
+          const abs = ((yaw + (i % 2 ? -theta : theta)) * Math.PI) / 180;
+          const lit = Math.max(0, Math.cos(abs - 0.45));
+          p.style.setProperty('--shade', (0.62 * (1 - lit)).toFixed(3));
+        });
+        const projected = N * pw * Math.cos(rad);
+        const sw = stage.clientWidth || 600;
+        const sh = stage.clientHeight || 400;
+        const fit = Math.min(1.32, (sw - 56) / (N * pw), (sh - 110) / ph);
+        shift.style.transform = `translate3d(${(-projected / 2).toFixed(1)}px, 0, 0)`;
+        rig.style.transform = `scale(${fit.toFixed(3)}) rotateX(${pitch.toFixed(2)}deg) rotateY(${yaw.toFixed(2)}deg)`;
+      };
+
+      const tick = (now: number) => {
+        // fold demo
+        if (demoStart) {
+          const e = (now - demoStart) / 1000;
+          foldTarget = 0.5 + 0.45 * Math.cos(e * 1.6);
+          if (e > 7.9) {
+            demoStart = 0;
+            foldTarget = REST_FOLD;
+            playBtn.classList.remove('is-running');
+            playBtn.setAttribute('aria-pressed', 'false');
+          }
+        }
+        fold += (foldTarget - fold) * 0.08;
+
+        if (!dragging) {
+          yaw += vYaw;
+          pitch += vPitch;
+          vYaw *= 0.94;
+          vPitch *= 0.94;
+          // idle drift: slow turn + gentle bob once inertia has settled
+          if (now - idleSince > 1800 && Math.abs(vYaw) < 0.05) {
+            yaw += 0.12;
+            pitch += (12 + Math.sin(now / 2400) * 8 - pitch) * 0.01;
+          }
+        }
+        apply();
+        raf = visible ? requestAnimationFrame(tick) : 0;
+      };
+
+      const start = () => {
+        if (reduce) {
+          fold = foldTarget;
+          apply();
+          return;
+        }
+        if (!raf) raf = requestAnimationFrame(tick);
+      };
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          visible = entries[0]?.isIntersecting ?? false;
+          if (visible) {
+            if (foldTarget > 0.85 && !demoStart) foldTarget = REST_FOLD;
+            start();
+          }
+        },
+        { threshold: 0.2 }
+      );
+      io.observe(card);
+
+      stage.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        lastMoveAt = performance.now();
+        vYaw = 0;
+        vPitch = 0;
+        stage.setPointerCapture(e.pointerId);
+        card.classList.add('is-dragging');
+        start();
+      });
+      stage.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        yaw += dx * 0.45;
+        pitch -= dy * 0.35;
+        vYaw = dx * 0.45;
+        vPitch = -dy * 0.35;
+        lastMoveAt = performance.now();
+        if (reduce) apply();
+      });
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        if (performance.now() - lastMoveAt > 90) {
+          vYaw = 0;
+          vPitch = 0;
+        }
+        idleSince = performance.now();
+        card.classList.remove('is-dragging');
+      };
+      stage.addEventListener('pointerup', endDrag);
+      stage.addEventListener('pointercancel', endDrag);
+
+      playBtn.addEventListener('click', () => {
+        const running = playBtn.classList.toggle('is-running');
+        playBtn.setAttribute('aria-pressed', String(running));
+        demoStart = running ? performance.now() : 0;
+        if (!running) foldTarget = REST_FOLD;
+        start();
+      });
+
+      tuneBtn.addEventListener('click', () => {
+        card.classList.toggle('is-dark');
+        card.classList.toggle('is-paper');
+      });
+
+      apply();
+      const onResize = () => apply();
+      window.addEventListener('resize', onResize, { passive: true });
+
+      const teardown = () => {
+        cancelAnimationFrame(raf);
+        io.disconnect();
+        window.removeEventListener('resize', onResize);
+        document.removeEventListener('astro:before-swap', teardown);
+      };
+      document.addEventListener('astro:before-swap', teardown);
+    });
+  }
+
+  document.addEventListener('astro:page-load', initFolio);
+</script>

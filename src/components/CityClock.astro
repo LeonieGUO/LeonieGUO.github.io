@@ -1,0 +1,117 @@
+---
+import type { CityClockItem } from '../data/site';
+
+interface Props {
+  cities: CityClockItem[];
+}
+
+const { cities } = Astro.props;
+const initialCity = cities[0] ?? { city: 'Taipei', timeZone: 'Asia/Taipei' };
+---
+
+<button
+  type="button"
+  class="city-clock"
+  data-city-clock
+  data-cities={JSON.stringify(cities)}
+  aria-label="Current local time — click to cycle cities"
+  title="Click to switch city"
+>
+  <span class="clock-pulse" aria-hidden="true"></span>
+  <span class="clock-viewport">
+    <span class="clock-track" data-clock-track>
+      <span data-clock-city>{initialCity.city}</span>
+      <span class="clock-sep" aria-hidden="true">·</span>
+      <span data-clock-time>--:--</span>
+    </span>
+  </span>
+</button>
+
+<script>
+  let clockTimer: number | null = null;
+
+  function teardownClock() {
+    if (clockTimer !== null) {
+      window.clearInterval(clockTimer);
+      clockTimer = null;
+    }
+  }
+
+  function formatCityTime(timeZone: string): string {
+    try {
+      return new Intl.DateTimeFormat('en-GB', {
+        timeZone,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false,
+      }).format(new Date());
+    } catch {
+      return new Date().toTimeString().slice(0, 8);
+    }
+  }
+
+  function initCityClock() {
+    teardownClock();
+
+    const btn = document.querySelector<HTMLButtonElement>('[data-city-clock]');
+    if (!btn) return;
+
+    const track = btn.querySelector<HTMLElement>('[data-clock-track]');
+    const cityEl = btn.querySelector<HTMLElement>('[data-clock-city]');
+    const timeEl = btn.querySelector<HTMLElement>('[data-clock-time]');
+    if (!track || !cityEl || !timeEl) return;
+
+    let cities: { city: string; timeZone: string }[] = [];
+    try {
+      cities = JSON.parse(btn.dataset.cities || '[]');
+    } catch {
+      cities = [];
+    }
+    if (cities.length === 0) return;
+
+    let index = 0;
+    let animating = false;
+
+    const renderTime = () => {
+      const current = cities[index];
+      cityEl.textContent = current.city;
+      timeEl.textContent = formatCityTime(current.timeZone);
+    };
+
+    renderTime();
+    clockTimer = window.setInterval(renderTime, 1000);
+
+    const onCycle = () => {
+      if (animating || cities.length <= 1) return;
+      animating = true;
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      index = (index + 1) % cities.length;
+
+      if (reduceMotion) {
+        renderTime();
+        animating = false;
+        return;
+      }
+
+      track.classList.add('is-leaving');
+      window.setTimeout(() => {
+        track.classList.remove('is-leaving');
+        track.classList.add('is-entering');
+        renderTime();
+        // Force reflow before sliding into place
+        void track.offsetHeight;
+        track.classList.remove('is-entering');
+        window.setTimeout(() => {
+          animating = false;
+        }, 320);
+      }, 170);
+    };
+
+    btn.addEventListener('click', onCycle);
+  }
+
+  document.addEventListener('astro:page-load', initCityClock);
+  document.addEventListener('astro:before-swap', teardownClock);
+</script>

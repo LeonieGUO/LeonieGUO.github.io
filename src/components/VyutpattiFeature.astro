@@ -1,0 +1,269 @@
+---
+import { siteConfig } from '../data/site';
+
+const v = siteConfig.vyutpatti;
+
+const modules = [
+  {
+    index: '01',
+    title: 'Online Tangut Lexicon & CHIMERA Pronunciation',
+    tag: 'Lexicography · Phonology',
+    detail:
+      'Instant lookup across Tangut characters, radicals, Li Fanwen / Kychanov glosses, and CHIMERA reconstructed historical phonology in a single keyboard-driven workspace.',
+  },
+  {
+    index: '02',
+    title: 'Multilingual Reader & Interlinear Glossing',
+    tag: 'Collation · 4 Scripts',
+    detail:
+      'Side-by-side primary manuscript reading and Leipzig-style interlinear morphological glossing across Tangut, Classical Tibetan (Ume / Uchen), Sanskrit (IAST / Devanāgarī), and Classical Chinese.',
+  },
+  {
+    index: '03',
+    title: 'Tangut Online IME & Font Converter',
+    tag: 'Input · Typesetting',
+    detail:
+      'Browser-native Tangut input method and cross-encoding font converter engineered for seamless Unicode N4694 scholarship without local keyboard installation.',
+  },
+  {
+    index: '04',
+    title: 'Jūyōngguān Parallels & 2024 Khara-Khoto Catalog',
+    tag: 'Epigraphy · Manuscripts',
+    detail:
+      'Structured multilingual alignment for the Jūyōngguān Cloud Platform inscriptions alongside rapid indexing into the 2024 Khara-Khoto Tangut manuscript catalog.',
+  },
+];
+---
+
+<aside
+  class="vyutpatti-spotlight"
+  aria-label="Vyutpatti Digital Philology Project"
+  data-reveal="scale"
+  data-delay="90"
+  data-spotlight
+  data-vyutpatti-card
+>
+  <div class="vyutpatti-header">
+    <div class="vyutpatti-brand">
+      <span class="vyutpatti-eyebrow">{v.eyebrow}</span>
+      <div class="vyutpatti-title-row">
+        <h3 class="vyutpatti-name">
+          <a href={v.appUrl} target="_blank" rel="noopener noreferrer">
+            {v.name}<span class="dot">.</span>
+          </a>
+        </h3>
+        <span class="vyutpatti-tibetan" lang="bo">{v.tibetan}</span>
+      </div>
+      <p class="vyutpatti-subtitle">{v.headline}</p>
+    </div>
+
+    <div class="vyutpatti-actions">
+      <button
+        type="button"
+        class="rehearse-btn"
+        data-rehearse
+        aria-pressed="false"
+        title="Watch a guided tour of the instruments"
+      >
+        <span class="rehearse-icon" aria-hidden="true"></span>
+        <span class="rehearse-label" data-rehearse-label>Show me how</span>
+      </button>
+      <a
+        class="vyutpatti-cta"
+        href={v.appUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-rehearse-cta
+      >
+        <span>Launch Vyutpatti</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <p class="vyutpatti-desc">{v.description}</p>
+
+  <div class="vyutpatti-modules" role="tablist" aria-label="Vyutpatti core instruments">
+    {modules.map((mod, idx) => (
+      <button
+        type="button"
+        class:list={['vyutpatti-module-tab', { 'is-active': idx === 0 }]}
+        role="tab"
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        data-vmod-tab={String(idx)}
+        data-vmod-tag={mod.tag}
+        data-vmod-detail={mod.detail}
+      >
+        <span class="vmod-index">{mod.index}</span>
+        <span class="vmod-title">{mod.title}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="vyutpatti-module-panel" aria-live="polite" data-vmod-panel>
+    <span class="vmod-panel-tag" data-vmod-panel-tag>{modules[0].tag}</span>
+    <p class="vmod-panel-detail" data-vmod-panel-detail>{modules[0].detail}</p>
+  </div>
+
+  <div class="vyutpatti-links">
+    <a class="editorial-link" href={v.appUrl} target="_blank" rel="noopener noreferrer">
+      <span>Live Web App (leonieguo.github.io/vyutpatti)</span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="ext-chip is-muted" href={v.repoUrl} target="_blank" rel="noopener noreferrer">
+      GitHub Repository ↗
+    </a>
+    <a class="ext-chip is-muted" href={v.doiUrl} target="_blank" rel="noopener noreferrer">
+      Zenodo DOI ↗
+    </a>
+  </div>
+
+  <span class="ghost-cursor" data-ghost-cursor aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="22" height="22">
+      <path
+        d="M4.5 3.2l14.6 8.1c.6.3.5 1.2-.2 1.4l-6 1.6-2.9 5.6c-.3.6-1.2.5-1.4-.1L4 4.1c-.2-.6.3-1.1.5-.9z"
+        fill="#e7c98a"
+        stroke="#09090b"
+        stroke-width="1.2"
+        stroke-linejoin="round"
+      ></path>
+    </svg>
+    <span class="ghost-ripple"></span>
+  </span>
+</aside>
+
+<script>
+  function initVyutpattiTabs() {
+    document.querySelectorAll<HTMLElement>('[data-vyutpatti-card]').forEach((card) => {
+      if (card.dataset.tabsBound === 'true') return;
+      card.dataset.tabsBound = 'true';
+
+      const tabs = Array.from(card.querySelectorAll<HTMLButtonElement>('[data-vmod-tab]'));
+      const panelTag = card.querySelector<HTMLElement>('[data-vmod-panel-tag]');
+      const panelDetail = card.querySelector<HTMLElement>('[data-vmod-panel-detail]');
+      const panel = card.querySelector<HTMLElement>('[data-vmod-panel]');
+
+      const activate = (btn: HTMLButtonElement) => {
+        if (btn.classList.contains('is-active')) return;
+        tabs.forEach((t) => {
+          const active = t === btn;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        if (panel && panelTag && panelDetail) {
+          panel.classList.add('is-switching');
+          window.setTimeout(() => {
+            panelTag.textContent = btn.dataset.vmodTag || '';
+            panelDetail.textContent = btn.dataset.vmodDetail || '';
+            panel.classList.remove('is-switching');
+          }, 120);
+        }
+      };
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => activate(btn));
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initVyutpattiTabs);
+
+  // ---- Bencho-style ghost-cursor rehearsal ("Show me how") ----
+  function initRehearsal() {
+    document.querySelectorAll<HTMLElement>('[data-vyutpatti-card]').forEach((card) => {
+      if (card.dataset.rehearseBound === 'true') return;
+      card.dataset.rehearseBound = 'true';
+
+      const btn = card.querySelector<HTMLButtonElement>('[data-rehearse]');
+      const label = card.querySelector<HTMLElement>('[data-rehearse-label]');
+      const cursor = card.querySelector<HTMLElement>('[data-ghost-cursor]');
+      const cta = card.querySelector<HTMLElement>('[data-rehearse-cta]');
+      const tabs = Array.from(card.querySelectorAll<HTMLButtonElement>('[data-vmod-tab]'));
+      if (!btn || !label || !cursor || !cta || tabs.length < 2) return;
+
+      let running = false;
+      let cancelled = false;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const wait = (ms: number) =>
+        new Promise<void>((resolve, reject) => {
+          window.setTimeout(() => (cancelled ? reject(new Error('stop')) : resolve()), reduce ? Math.min(ms, 400) : ms);
+        });
+
+      const pointOf = (el: HTMLElement, fx = 0.3, fy = 0.6) => {
+        const r = el.getBoundingClientRect();
+        const c = card.getBoundingClientRect();
+        return { x: r.left - c.left + r.width * fx, y: r.top - c.top + r.height * fy };
+      };
+
+      const moveTo = async (el: HTMLElement, dur = 720, fx?: number, fy?: number) => {
+        const p = pointOf(el, fx, fy);
+        cursor.style.transitionDuration = reduce ? '0ms' : `${dur}ms, 260ms`;
+        cursor.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0)`;
+        await wait(dur);
+      };
+
+      const press = async (el: HTMLElement) => {
+        el.classList.add('is-ghost-hover');
+        await wait(160);
+        cursor.classList.remove('is-pressing');
+        void cursor.offsetWidth;
+        cursor.classList.add('is-pressing');
+        el.click();
+        await wait(260);
+        el.classList.remove('is-ghost-hover');
+      };
+
+      const setUi = (on: boolean) => {
+        running = on;
+        btn.classList.toggle('is-running', on);
+        btn.setAttribute('aria-pressed', String(on));
+        label.textContent = on ? 'Stop' : 'Show me how';
+        card.classList.toggle('is-rehearsing', on);
+      };
+
+      const stop = () => {
+        cancelled = true;
+      };
+
+      const run = async () => {
+        cancelled = false;
+        setUi(true);
+        const start = pointOf(btn, 0.5, 0.5);
+        cursor.style.transitionDuration = '0ms';
+        cursor.style.transform = `translate3d(${start.x}px, ${start.y}px, 0)`;
+        cursor.classList.remove('is-pressing');
+        void cursor.offsetWidth;
+        cursor.classList.add('is-visible');
+        try {
+          await wait(380);
+          const order = [1, 2, 3, 0].filter((i) => tabs[i]);
+          for (const i of order) {
+            await moveTo(tabs[i]);
+            await press(tabs[i]);
+            await wait(1150);
+          }
+          await moveTo(cta, 760, 0.42, 0.6);
+          cta.classList.add('is-ghost-hover');
+          await wait(1200);
+          cta.classList.remove('is-ghost-hover');
+          await wait(200);
+        } catch {
+          /* stopped */
+        } finally {
+          tabs.forEach((t) => t.classList.remove('is-ghost-hover'));
+          cta.classList.remove('is-ghost-hover');
+          cursor.classList.remove('is-visible', 'is-pressing');
+          setUi(false);
+        }
+      };
+
+      btn.addEventListener('click', () => (running ? stop() : run()));
+      card.addEventListener('pointerdown', (e) => {
+        if (running && !(e.target as HTMLElement).closest('[data-rehearse]')) stop();
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initRehearsal);
+</script>

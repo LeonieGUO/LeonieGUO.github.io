@@ -1,0 +1,166 @@
+---
+import { siteConfig } from '../data/site';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  transparent?: boolean;
+}
+
+const { transparent = false } = Astro.props;
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const navItems = [
+  siteConfig.sections.studies && { index: '01', label: 'Studies', href: withBase('/studies') },
+  siteConfig.sections.atelier && { index: '02', label: 'Atelier', href: withBase('/atelier') },
+  siteConfig.sections.marginalia && { index: '03', label: 'Marginalia', href: withBase('/marginalia') },
+  siteConfig.sections.vita && { index: '04', label: 'Vita', href: withBase('/vita') },
+].filter(Boolean) as { index: string; label: string; href: string }[];
+
+function isCurrent(href: string): boolean {
+  const normalized = href.replace(/\/$/, '') || '/';
+  return currentPath === normalized || (normalized !== '/' && currentPath.startsWith(`${normalized}/`));
+}
+---
+
+<header
+  class:list={['site-header', { solid: !transparent }]}
+  data-site-header
+  data-transparent={transparent ? 'true' : 'false'}
+>
+  <div class="frame header-inner">
+    <a class="wordmark" href={withBase('/')} aria-label={`${siteConfig.name} home`}>
+      {siteConfig.wordmark}<span class="dot">.</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      {navItems.map((item) => (
+        <a
+          class="nav-link"
+          href={item.href}
+          aria-current={isCurrent(item.href) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+      <a
+        class="nav-link nav-link-accent"
+        href={siteConfig.vyutpatti.appUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Vyutpatti <span aria-hidden="true">↗</span>
+      </a>
+      <button type="button" class="search-pill" data-cmdk-open aria-label="Search the site">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+          <path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+        <span class="search-pill-label">Search</span>
+        <kbd data-cmdk-hotkey>⌘K</kbd>
+      </button>
+    </nav>
+
+    <button type="button" class="search-icon-btn" data-cmdk-open aria-label="Search the site">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+        <path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      class="menu-trigger"
+      data-menu-toggle
+      aria-expanded="false"
+      aria-controls="editorial-menu-drawer"
+      aria-label="Open navigation menu"
+    >
+      <span class="menu-trigger-label">Menu</span>
+      <span class="menu-trigger-lines" aria-hidden="true">
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+  </div>
+
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" data-scroll-progress></div>
+  </div>
+</header>
+
+<div id="editorial-menu-drawer" class="menu-drawer" data-menu-drawer hidden aria-hidden="true">
+  <div class="frame menu-drawer-inner">
+    <p class="eyebrow">Navigation</p>
+    <nav class="menu-drawer-nav" aria-label="Mobile navigation">
+      <a class="menu-drawer-link" href={withBase('/')} data-menu-close>
+        <span class="menu-drawer-index">00</span>
+        <span class="menu-drawer-text">Home</span>
+      </a>
+      {navItems.map((item) => (
+        <a
+          class="menu-drawer-link"
+          href={item.href}
+          aria-current={isCurrent(item.href) ? 'page' : undefined}
+          data-menu-close
+        >
+          <span class="menu-drawer-index">{item.index}</span>
+          <span class="menu-drawer-text">{item.label}</span>
+        </a>
+      ))}
+      <a
+        class="menu-drawer-link is-accent"
+        href={siteConfig.vyutpatti.appUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-menu-close
+      >
+        <span class="menu-drawer-index">↗</span>
+        <span class="menu-drawer-text">Vyutpatti</span>
+      </a>
+    </nav>
+    <div class="menu-drawer-foot">
+      <a class="hero-email" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+      <span class="mono">{siteConfig.affiliation}</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  function initMenuDrawer() {
+    const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+    const drawer = document.querySelector<HTMLElement>('[data-menu-drawer]');
+    if (!toggle || !drawer || toggle.dataset.bound === 'true') return;
+    toggle.dataset.bound = 'true';
+
+    const label = toggle.querySelector<HTMLElement>('.menu-trigger-label');
+
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.classList.toggle('is-open', open);
+      if (label) label.textContent = open ? 'Close' : 'Menu';
+      drawer.hidden = !open;
+      drawer.setAttribute('aria-hidden', String(!open));
+      requestAnimationFrame(() => {
+        drawer.classList.toggle('is-open', open);
+      });
+      document.documentElement.classList.toggle('menu-open', open);
+    };
+
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      setOpen(!isOpen);
+    });
+
+    drawer.querySelectorAll('[data-menu-close]').forEach((el) => {
+      el.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+      }
+    });
+  }
+
+  document.addEventListener('astro:page-load', initMenuDrawer);
+</script>

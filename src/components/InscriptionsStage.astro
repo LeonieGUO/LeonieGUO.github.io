@@ -1,0 +1,800 @@
+---
+/**
+ * 00 — Inscriptions Interactive Stage
+ * Combines Bencho's Image Accordion (spring neighbor-wave flex row),
+ * Carousel (3D depth-ring drag & throw deck with pointer sink & sheen),
+ * Image Compare (elastic quadratic-Bézier bowed divider on the Tibetan Ume plate),
+ * and Glass Bubble (refractive optical loupe on the Classical Chinese mottos).
+ */
+import { siteConfig } from '../data/site';
+
+const tibetanLines = siteConfig.tibetanEpigraph;
+const mottos = siteConfig.chineseEpigraphs;
+
+const spineSnippet = (text: string) => {
+  const clean = text.replace(/[「」]/g, '');
+  return clean.length > 9 ? `${clean.slice(0, 9)}` : clean;
+};
+---
+
+<div class="insc-stage" data-insc-stage data-mode="deck">
+  <div class="insc-head" data-reveal="fade">
+    <p class="eyebrow" style="margin-bottom: 0;">00 — Inscriptions</p>
+  </div>
+
+  <div class="insc-viewport" data-insc-viewport data-reveal="scale" data-delay="70">
+    <div class="insc-track" data-insc-track>
+      <!-- Card 0: Tibetan Ume Verse with Bencho Elastic Bowed-String Compare Veil -->
+      <article
+        class="insc-card is-tibetan is-open is-front"
+        data-insc-card="0"
+        data-tilt-rest="-3.4"
+        tabindex="0"
+        aria-label="Tibetan epigraph — Sa skya Paṇḍita"
+      >
+        <div class="insc-card-shell" data-insc-shell>
+          <div class="insc-sheen" aria-hidden="true"></div>
+
+          <!-- Collapsed vertical spine -->
+          <div class="insc-spine" aria-hidden="true">
+            <span class="insc-spine-idx">01</span>
+            <span class="insc-spine-tibetan" lang="bo">རིག་པ་ནངས་པར།</span>
+            <span class="insc-spine-dot"></span>
+          </div>
+
+          <!-- Expanded Compare Stage (Stone Rubbing ↔ Gilded Ume) -->
+          <div class="insc-body insc-compare-wrap" data-compare-stage>
+            <!-- Right / Under Layer: Luminous Gilded Ume -->
+            <div class="insc-cmp-layer insc-cmp-gold">
+              <div class="insc-meta-row">
+                <span class="insc-card-idx">01</span>
+                <span class="insc-card-tag">Sa skya Paṇḍita · Subhāṣitaratnanidhi</span>
+              </div>
+              <blockquote class="insc-tibetan-verse is-gold" lang="bo">
+                {tibetanLines.map((line) => (
+                  <span class="tibetan-line">{line}</span>
+                ))}
+              </blockquote>
+            </div>
+
+            <!-- Left / Clipped Layer: Monochrome Archival Stone Rubbing -->
+            <div class="insc-cmp-layer insc-cmp-stone" data-compare-before aria-hidden="true">
+              <div class="insc-meta-row">
+                <span class="insc-card-idx">01</span>
+                <span class="insc-card-tag">Sa skya Paṇḍita · Subhāṣitaratnanidhi</span>
+              </div>
+              <blockquote class="insc-tibetan-verse is-stone" lang="bo">
+                {tibetanLines.map((line) => (
+                  <span class="tibetan-line">{line}</span>
+                ))}
+              </blockquote>
+            </div>
+
+            <!-- Elastic Quadratic Bézier Divider Line + Knob -->
+            <svg class="insc-cmp-svg" data-compare-svg aria-hidden="true">
+              <path class="insc-cmp-glow" data-compare-glow d="" />
+              <path class="insc-cmp-line" data-compare-line d="" />
+            </svg>
+            <button
+              type="button"
+              class="insc-cmp-knob"
+              data-compare-knob
+              aria-label="Drag to illuminate the Tibetan inscription"
+            >
+              <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+                <path
+                  d="M7.5 6L3.5 10l4 4M12.5 6l4 4-4 4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cards 1–3: Classical Chinese Mottos with Bencho Optical Glass Bubble Loupe -->
+      {mottos.map((item, idx) => {
+        const cardIndex = idx + 1;
+        const rests = ['3.6', '-2.4', '-3.8'];
+        return (
+          <article
+            class:list={['insc-card', 'is-motto', { 'is-emphasis': item.emphasis }, { 'is-long': item.text.length > 60 }]}
+            data-insc-card={String(cardIndex)}
+            data-tilt-rest={rests[idx] || '1.5'}
+            tabindex="0"
+            aria-label={`Inscription ${item.index}`}
+          >
+            <div class="insc-card-shell" data-insc-shell>
+              <div class="insc-sheen" aria-hidden="true"></div>
+
+              <!-- Collapsed vertical spine -->
+              <div class="insc-spine" aria-hidden="true">
+                <span class="insc-spine-idx">{item.index}</span>
+                <span class="insc-spine-cjk" lang="zh-Hant">{spineSnippet(item.text)}</span>
+                <span class="insc-spine-dot"></span>
+              </div>
+
+              <!-- Expanded Body with Optical Glass Bubble Loupe -->
+              <div class="insc-body insc-loupe-stage" data-loupe-stage>
+                <div class="insc-loupe-base" data-loupe-base>
+                  <div class="insc-meta-row">
+                    <span class="insc-card-idx">{item.index}</span>
+                  </div>
+                  <p class="insc-motto-text" lang="zh-Hant">{item.text}</p>
+                </div>
+
+                <!-- Liquid-Glass Optical Loupe (Magnified Twin + Chromatic Rim) -->
+                <div class="insc-loupe" data-loupe aria-hidden="true">
+                  <div class="insc-loupe-mirror" data-loupe-mirror>
+                    <div class="insc-meta-row">
+                      <span class="insc-card-idx">{item.index}</span>
+                    </div>
+                    <p class="insc-motto-text is-magnified" lang="zh-Hant">{item.text}</p>
+                  </div>
+                  <div class="insc-loupe-rim"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <!-- Minimalist borderless editorial rail (live-synced to 3D ring drag) -->
+    <div class="insc-deck-dots" data-insc-dots aria-label="Switch inscription card">
+      <button type="button" class="insc-nav-arrow" data-deck-step="-1" aria-label="Previous inscription">
+        <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+          <path d="M12.5 5.5L8 10l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <div class="insc-rail" data-insc-rail>
+        <div class="insc-rail-stops">
+          <button type="button" class="insc-dot-btn is-active" data-deck-jump="0">01</button>
+          {mottos.map((m, idx) => (
+            <button type="button" class="insc-dot-btn" data-deck-jump={String(idx + 1)}>
+              {m.index}
+            </button>
+          ))}
+        </div>
+        <div class="insc-rail-track" aria-hidden="true">
+          <span class="insc-rail-needle" data-insc-needle></span>
+        </div>
+      </div>
+
+      <button type="button" class="insc-nav-arrow" data-deck-step="1" aria-label="Next inscription">
+        <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+          <path d="M7.5 5.5L12 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function initInscriptionsStage() {
+    document.querySelectorAll<HTMLElement>('[data-insc-stage]').forEach((root) => {
+      if (root.dataset.bound === 'true') return;
+      root.dataset.bound = 'true';
+
+      const viewport = root.querySelector<HTMLElement>('[data-insc-viewport]');
+      const track = root.querySelector<HTMLElement>('[data-insc-track]');
+      const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-insc-card]'));
+      const modeBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-insc-mode]'));
+      const modePill = root.querySelector<HTMLElement>('[data-insc-mode-pill]');
+      const playBtn = root.querySelector<HTMLButtonElement>('[data-insc-play]');
+      const deckDots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-deck-jump]'));
+      const deckSteps = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-deck-step]'));
+      const railNeedle = root.querySelector<HTMLElement>('[data-insc-needle]');
+      if (!viewport || !track || cards.length !== 4) return;
+
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const N = cards.length;
+
+      let mode: 'accordion' | 'deck' = 'deck';
+      let activeIdx = 0;
+      let visible = false;
+      let raf = 0;
+      let hoverTimer = 0;
+
+      // ---- 1. Accordion Spring Physics (Open + Reach + Bounce) ----
+      const accWeights = cards.map((_, i) => (i === 0 ? 4.2 : i === 1 ? 1.25 : 0.85));
+      const accVel = [0, 0, 0, 0];
+
+      // ---- 2. Carousel 3D Ring Physics (Drag + Throw + Settle) ----
+      let ringPos = 0; // continuous cyclic index (0..N)
+      let ringVel = 0;
+      let ringTarget: number | null = 0;
+      let ringDragging = false;
+      let ringDragStartX = 0;
+      let ringDragStartPos = 0;
+      let ringLastX = 0;
+      let ringLastT = 0;
+      let ringMoved = false;
+
+      // ---- 3. Per-card 3D Pointer Sink & Specular Sheen ----
+      const tilts = cards.map(() => ({ rx: 0, ry: 0, trx: 0, try: 0, sx: 50, sy: 35 }));
+
+      // ---- 4. Card 0 Elastic Bowed-String Compare Veil ----
+      const cmpStage = root.querySelector<HTMLElement>('[data-compare-stage]');
+      const cmpBefore = root.querySelector<HTMLElement>('[data-compare-before]');
+      const cmpSvg = root.querySelector<SVGSVGElement>('[data-compare-svg]');
+      const cmpLine = root.querySelector<SVGPathElement>('[data-compare-line]');
+      const cmpGlow = root.querySelector<SVGPathElement>('[data-compare-glow]');
+      const cmpKnob = root.querySelector<HTMLButtonElement>('[data-compare-knob]');
+
+      let cmpP = 0.36;
+      let cmpTarget = 0.36;
+      let cmpVel = 0;
+      let cmpBow = 0;
+      let cmpBowVel = 0;
+      let cmpDragging = false;
+      let cmpLastX = 0;
+
+      // ---- 5. Cards 1–3 Optical Glass Bubble Loupe ----
+      type LoupeState = {
+        stage: HTMLElement;
+        base: HTMLElement;
+        loupe: HTMLElement;
+        mirror: HTMLElement;
+        x: number;
+        y: number;
+        tx: number;
+        ty: number;
+        active: boolean;
+        dragging: boolean;
+        inited: boolean;
+      };
+
+      const loupes: LoupeState[] = Array.from(root.querySelectorAll<HTMLElement>('[data-loupe-stage]'))
+        .map((stage) => {
+          const base = stage.querySelector<HTMLElement>('[data-loupe-base]');
+          const loupe = stage.querySelector<HTMLElement>('[data-loupe]');
+          const mirror = stage.querySelector<HTMLElement>('[data-loupe-mirror]');
+          if (!base || !loupe || !mirror) return null;
+          return {
+            stage,
+            base,
+            loupe,
+            mirror,
+            x: 0,
+            y: 0,
+            tx: 0,
+            ty: 0,
+            active: false,
+            dragging: false,
+            inited: false,
+          };
+        })
+        .filter((x): x is LoupeState => Boolean(x));
+
+      const LOUPE_SCALE = 1.24;
+
+      // ---- Tour ("Show me how") ----
+      let demoPlaying = false;
+      let demoStart = 0;
+
+      const updateModePill = () => {
+        if (!modePill) return;
+        const activeBtn = modeBtns.find((b) => b.dataset.inscMode === mode);
+        if (!activeBtn) return;
+        modePill.style.width = `${activeBtn.offsetWidth}px`;
+        modePill.style.transform = `translateX(${activeBtn.offsetLeft - 3}px)`;
+      };
+
+      const setActive = (idx: number, fromDeck = false) => {
+        activeIdx = ((idx % N) + N) % N;
+        cards.forEach((c, i) => c.classList.toggle('is-open', i === activeIdx));
+        deckDots.forEach((d, i) => d.classList.toggle('is-active', i === activeIdx));
+        if (!fromDeck && mode === 'deck') {
+          // Shortest cyclic path to activeIdx
+          const cur = ((ringPos % N) + N) % N;
+          let diff = activeIdx - cur;
+          if (diff > N / 2) diff -= N;
+          if (diff < -N / 2) diff += N;
+          ringTarget = ringPos + diff;
+          ringVel = 0;
+        }
+      };
+
+      const setMode = (next: 'accordion' | 'deck') => {
+        if (mode === next) return;
+        mode = next;
+        root.dataset.mode = next;
+        modeBtns.forEach((b) => {
+          const on = b.dataset.inscMode === next;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+        updateModePill();
+        if (next === 'deck') {
+          ringPos = activeIdx;
+          ringTarget = activeIdx;
+          ringVel = 0;
+          cards.forEach((c) => {
+            c.style.flexGrow = '';
+          });
+        } else {
+          cards.forEach((c) => {
+            c.style.transform = '';
+            c.style.zIndex = '';
+            c.style.opacity = '';
+          });
+        }
+      };
+
+      // ---- Compare geometry painter ----
+      const paintCompare = () => {
+        if (!cmpStage || !cmpBefore || !cmpSvg || !cmpLine || !cmpGlow || !cmpKnob) return;
+        const w = cmpStage.clientWidth;
+        const h = cmpStage.clientHeight;
+        if (w < 40 || h < 40) return;
+
+        const x = cmpP * w;
+        const cx = Math.max(0, Math.min(w, x + cmpBow));
+        const midY = h / 2;
+        const lineD = `M ${x.toFixed(1)} 0 Q ${cx.toFixed(1)} ${midY.toFixed(1)} ${x.toFixed(1)} ${h.toFixed(1)}`;
+        const clipD = `M 0 0 L ${x.toFixed(1)} 0 Q ${cx.toFixed(1)} ${midY.toFixed(1)} ${x.toFixed(1)} ${h.toFixed(1)} L 0 ${h.toFixed(1)} Z`;
+
+        cmpSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        cmpLine.setAttribute('d', lineD);
+        cmpGlow.setAttribute('d', lineD);
+        cmpBefore.style.clipPath = `path('${clipD}')`;
+
+        // Midpoint of quadratic Bézier at t=0.5 is 0.5*x + 0.5*cx
+        const knobX = x * 0.5 + cx * 0.5;
+        cmpKnob.style.transform = `translate3d(${knobX.toFixed(1)}px, ${midY.toFixed(1)}px, 0) translate(-50%, -50%)`;
+      };
+
+      // ---- Optical Loupe painter ----
+      const paintLoupe = (ls: LoupeState) => {
+        const w = ls.stage.clientWidth;
+        const h = ls.stage.clientHeight;
+        const size = ls.loupe.offsetWidth || 132;
+        if (w < 120 || h < 120) return;
+
+        if (!ls.inited) {
+          ls.x = w * 0.5;
+          ls.y = h * 0.52;
+          ls.tx = ls.x;
+          ls.ty = ls.y;
+          ls.inited = true;
+        }
+
+        const k = ls.dragging ? 0.36 : 0.16;
+        ls.x += (ls.tx - ls.x) * (reduce ? 1 : k);
+        ls.y += (ls.ty - ls.y) * (reduce ? 1 : k);
+
+        const r = size / 2;
+        const isOn = ls.active || ls.dragging;
+        const bubbleScale = isOn ? 1 : 0.72;
+        ls.loupe.style.transform = `translate3d(${(ls.x - r).toFixed(1)}px, ${(ls.y - r).toFixed(1)}px, 0) scale(${bubbleScale})`;
+        ls.loupe.classList.toggle('is-active', isOn);
+
+        // Keep mirror identical size to base, then scale around (ls.x, ls.y)
+        ls.mirror.style.width = `${w}px`;
+        ls.mirror.style.height = `${h}px`;
+        const mx = r - ls.x * LOUPE_SCALE;
+        const my = r - ls.y * LOUPE_SCALE;
+        ls.mirror.style.transform = `translate3d(${mx.toFixed(1)}px, ${my.toFixed(1)}px, 0) scale(${LOUPE_SCALE})`;
+      };
+
+      // ---- Main 60fps animation frame ----
+      const tick = (now: number) => {
+        const isDesktop = window.innerWidth >= 960;
+
+        // 0. Optional live tour ("Show me how")
+        if (demoPlaying) {
+          const elapsed = (now - demoStart) / 1000;
+          if (mode === 'accordion') {
+            if (elapsed < 2.8) {
+              if (activeIdx !== 0) setActive(0);
+              cmpTarget = 0.5 + 0.34 * Math.sin((elapsed - 0.5) * 2.1);
+            } else if (elapsed < 5.6) {
+              if (activeIdx !== 1) setActive(1);
+              const l0 = loupes[0];
+              if (l0) {
+                const w = l0.stage.clientWidth;
+                const h = l0.stage.clientHeight;
+                const p = (elapsed - 2.8) / 2.8;
+                l0.active = true;
+                l0.tx = w * (0.18 + 0.64 * p);
+                l0.ty = h * (0.52 + 0.14 * Math.sin(p * Math.PI * 2));
+              }
+            } else if (elapsed < 7.6) {
+              if (loupes[0]) loupes[0].active = false;
+              if (activeIdx !== 2) setActive(2);
+            } else if (elapsed < 9.8) {
+              if (activeIdx !== 3) setActive(3);
+            } else {
+              demoPlaying = false;
+              playBtn?.classList.remove('is-running');
+              playBtn?.setAttribute('aria-pressed', 'false');
+              cmpTarget = 0.36;
+              setActive(0);
+            }
+          } else {
+            // Deck spin tour
+            const step = Math.floor(elapsed / 2.0);
+            if (step < N + 1) {
+              const idx = step % N;
+              if (activeIdx !== idx) setActive(idx);
+            } else {
+              demoPlaying = false;
+              playBtn?.classList.remove('is-running');
+              playBtn?.setAttribute('aria-pressed', 'false');
+            }
+          }
+        }
+
+        // 1. Layout physics
+        if (mode === 'accordion' && isDesktop) {
+          for (let i = 0; i < N; i++) {
+            const dist = Math.abs(i - activeIdx);
+            const targetW = dist === 0 ? 4.4 : dist === 1 ? 1.28 : 0.84;
+            if (reduce) {
+              accWeights[i] = targetW;
+            } else {
+              const force = (targetW - accWeights[i]) * 0.13;
+              accVel[i] = (accVel[i] + force) * 0.72;
+              accWeights[i] = Math.max(0.55, accWeights[i] + accVel[i]);
+            }
+            cards[i].style.flexGrow = accWeights[i].toFixed(4);
+          }
+        } else if (mode === 'deck') {
+          if (!ringDragging) {
+            if (ringTarget !== null) {
+              const diff = ringTarget - ringPos;
+              if (reduce) {
+                ringPos = ringTarget;
+                ringVel = 0;
+              } else {
+                ringVel = (ringVel + diff * 0.11) * 0.76;
+                ringPos += ringVel;
+              }
+            } else {
+              ringPos += ringVel;
+              ringVel *= 0.92;
+              if (Math.abs(ringVel) < 0.008) {
+                ringTarget = Math.round(ringPos);
+                setActive(ringTarget, true);
+              }
+            }
+          }
+
+          const vw = viewport.clientWidth || 1000;
+          const spread = Math.min(280, Math.max(110, vw * 0.27));
+          const tSec = now / 1000;
+
+          cards.forEach((card, i) => {
+            let d = (i - ringPos) % N;
+            if (d > N / 2) d -= N;
+            if (d < -N / 2) d += N;
+
+            const ang = d * ((Math.PI * 2) / N);
+            const x = Math.sin(ang) * spread;
+            const depth = Math.cos(ang); // 1 front, 0 flanks, -1 back
+            const scale = 0.68 + 0.32 * ((depth + 1) / 2);
+            const yArc = (1 - depth) * 14;
+            const restRot = Number(card.dataset.tiltRest || '0') * (1 - Math.max(0, depth) * 0.88);
+            const floatY = reduce ? 0 : Math.sin(tSec * (0.95 + i * 0.19) + i * 1.9) * 3.0;
+            const z = Math.round(50 + depth * 50);
+            const opacity = depth < -0.5 ? 0.3 : 0.78 + 0.22 * Math.max(0, depth);
+
+            card.style.transform = `translate3d(${x.toFixed(1)}px, ${(yArc + floatY).toFixed(1)}px, 0) scale(${scale.toFixed(4)}) rotate(${restRot.toFixed(2)}deg)`;
+            card.style.zIndex = String(z);
+            card.style.opacity = opacity.toFixed(3);
+            card.classList.toggle('is-front', Math.abs(d) < 0.35);
+          });
+
+          // Live-sync subtle gold hairline needle with continuous ring position
+          if (railNeedle) {
+            const norm = ((ringPos % N) + N) % N;
+            const slot = Math.min(N - 1, Math.max(0, norm > N - 0.5 ? 0 : norm));
+            railNeedle.style.transform = `translate3d(${(slot * 100).toFixed(2)}%, 0, 0)`;
+          }
+        }
+
+        // 2. Per-card 3D pointer sink + specular sheen
+        cards.forEach((card, i) => {
+          const t = tilts[i];
+          const shell = card.querySelector<HTMLElement>('[data-insc-shell]');
+          if (!shell) return;
+          t.rx += (t.trx - t.rx) * 0.14;
+          t.ry += (t.try - t.ry) * 0.14;
+          if (!reduce && (Math.abs(t.rx) > 0.02 || Math.abs(t.ry) > 0.02)) {
+            shell.style.transform = `perspective(1000px) rotateX(${t.rx.toFixed(2)}deg) rotateY(${t.ry.toFixed(2)}deg)`;
+          } else {
+            shell.style.transform = '';
+          }
+          shell.style.setProperty('--sx', `${t.sx.toFixed(1)}%`);
+          shell.style.setProperty('--sy', `${t.sy.toFixed(1)}%`);
+        });
+
+        // 3. Compare elastic bowed-string physics
+        const prevP = cmpP;
+        if (!cmpDragging) {
+          cmpVel = (cmpVel + (cmpTarget - cmpP) * 0.14) * 0.76;
+          cmpP = Math.max(0.04, Math.min(0.96, cmpP + cmpVel));
+        } else {
+          cmpP += (cmpTarget - cmpP) * 0.42;
+        }
+        const deltaPx = (cmpP - prevP) * (cmpStage?.clientWidth || 500);
+        // Dragging right bows middle slightly behind (taut string lag)
+        const bowImpulse = Math.max(-54, Math.min(54, -deltaPx * 1.65));
+        cmpBowVel = (cmpBowVel + (bowImpulse - cmpBow) * 0.24) * 0.74;
+        cmpBow += cmpBowVel;
+        paintCompare();
+
+        // 4. Glass loupes on active motto cards
+        loupes.forEach((ls) => paintLoupe(ls));
+
+        raf = visible ? requestAnimationFrame(tick) : 0;
+      };
+
+      const startLoop = () => {
+        if (!raf) raf = requestAnimationFrame(tick);
+      };
+
+      // ---- Visibility observer ----
+      const io = new IntersectionObserver(
+        (entries) => {
+          visible = entries[0]?.isIntersecting ?? false;
+          if (visible) startLoop();
+        },
+        { threshold: 0.05 }
+      );
+      io.observe(root);
+
+      // ---- Card interactions (hover / click / 3D sink) ----
+      cards.forEach((card, i) => {
+        card.addEventListener('pointerenter', () => {
+          if (mode === 'accordion' && window.innerWidth >= 960 && !demoPlaying) {
+            window.clearTimeout(hoverTimer);
+            hoverTimer = window.setTimeout(() => setActive(i), 48);
+          }
+        });
+
+        card.addEventListener('pointermove', (e) => {
+          if (reduce) return;
+          const r = card.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width;
+          const ny = (e.clientY - r.top) / r.height;
+          const isFocus = i === activeIdx;
+          const strength = isFocus ? 3.2 : 5.0;
+          tilts[i].trx = (0.5 - ny) * strength;
+          tilts[i].try = (nx - 0.5) * strength;
+          tilts[i].sx = nx * 100;
+          tilts[i].sy = ny * 100;
+        });
+
+        card.addEventListener('pointerleave', () => {
+          tilts[i].trx = 0;
+          tilts[i].try = 0;
+        });
+
+        card.addEventListener('click', (e) => {
+          if (ringMoved) return;
+          if ((e.target as HTMLElement).closest('[data-compare-knob]')) return;
+          if (demoPlaying) {
+            demoPlaying = false;
+            playBtn?.classList.remove('is-running');
+            playBtn?.setAttribute('aria-pressed', 'false');
+          }
+          setActive(i);
+        });
+
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setActive(i);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            const next = (i + 1) % N;
+            setActive(next);
+            cards[next].focus();
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const prev = (i - 1 + N) % N;
+            setActive(prev);
+            cards[prev].focus();
+          }
+        });
+      });
+
+      // ---- Deck Drag & Throw ----
+      track.addEventListener('pointerdown', (e) => {
+        if (mode !== 'deck') return;
+        if ((e.target as HTMLElement).closest('[data-compare-knob], [data-loupe]')) return;
+        ringDragging = true;
+        ringMoved = false;
+        ringTarget = null;
+        ringDragStartX = e.clientX;
+        ringDragStartPos = ringPos;
+        ringLastX = e.clientX;
+        ringLastT = performance.now();
+        ringVel = 0;
+        track.setPointerCapture(e.pointerId);
+        track.classList.add('is-dragging');
+      });
+
+      track.addEventListener('pointermove', (e) => {
+        if (!ringDragging) return;
+        const dx = e.clientX - ringDragStartX;
+        if (Math.abs(dx) > 6) ringMoved = true;
+        const span = Math.max(240, viewport.clientWidth * 0.42);
+        ringPos = ringDragStartPos - dx / span;
+        const now = performance.now();
+        const dt = Math.max(8, now - ringLastT);
+        ringVel = (-(e.clientX - ringLastX) / span) * (16 / dt);
+        ringLastX = e.clientX;
+        ringLastT = now;
+      });
+
+      const endRingDrag = () => {
+        if (!ringDragging) return;
+        ringDragging = false;
+        track.classList.remove('is-dragging');
+        if (Math.abs(ringVel) < 0.025) {
+          ringTarget = Math.round(ringPos);
+          setActive(ringTarget, true);
+        } else {
+          // Throw momentum lands on projected slot
+          ringTarget = Math.round(ringPos + ringVel * 9);
+          setActive(ringTarget, true);
+        }
+        window.setTimeout(() => {
+          ringMoved = false;
+        }, 60);
+      };
+      track.addEventListener('pointerup', endRingDrag);
+      track.addEventListener('pointercancel', endRingDrag);
+
+      // ---- Compare Elastic Divider Drag ----
+      if (cmpStage && cmpKnob) {
+        const updateCmpFromClient = (clientX: number) => {
+          const r = cmpStage.getBoundingClientRect();
+          const next = Math.max(0.05, Math.min(0.95, (clientX - r.left) / r.width));
+          const vx = clientX - cmpLastX;
+          cmpLastX = clientX;
+          cmpTarget = next;
+          cmpBowVel += Math.max(-28, Math.min(28, -vx * 0.55));
+        };
+
+        const beginCmpDrag = (e: PointerEvent) => {
+          if (activeIdx !== 0) return;
+          e.stopPropagation();
+          cmpDragging = true;
+          cmpLastX = e.clientX;
+          cmpStage.classList.add('is-comparing');
+          (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+          updateCmpFromClient(e.clientX);
+        };
+
+        cmpKnob.addEventListener('pointerdown', beginCmpDrag);
+        cmpStage.addEventListener('pointerdown', (e) => {
+          if (activeIdx !== 0) return;
+          if (mode === 'deck' && !(e.target as HTMLElement).closest('[data-compare-knob]')) return;
+          beginCmpDrag(e);
+        });
+
+        const moveCmp = (e: PointerEvent) => {
+          if (!cmpDragging) return;
+          e.stopPropagation();
+          updateCmpFromClient(e.clientX);
+        };
+        const endCmp = () => {
+          if (!cmpDragging) return;
+          cmpDragging = false;
+          cmpStage.classList.remove('is-comparing');
+        };
+
+        cmpKnob.addEventListener('pointermove', moveCmp);
+        cmpKnob.addEventListener('pointerup', endCmp);
+        cmpKnob.addEventListener('pointercancel', endCmp);
+        cmpStage.addEventListener('pointermove', moveCmp);
+        cmpStage.addEventListener('pointerup', endCmp);
+        cmpStage.addEventListener('pointercancel', endCmp);
+      }
+
+      // ---- Optical Glass Bubble Loupe Pointer / Drag Tracking ----
+      loupes.forEach((ls) => {
+        const setGoal = (clientX: number, clientY: number) => {
+          const r = ls.stage.getBoundingClientRect();
+          const pad = 28;
+          ls.tx = Math.max(pad, Math.min(r.width - pad, clientX - r.left));
+          ls.ty = Math.max(pad, Math.min(r.height - pad, clientY - r.top));
+        };
+
+        ls.stage.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'touch' && !ls.dragging) return;
+          ls.active = true;
+          setGoal(e.clientX, e.clientY);
+        });
+
+        ls.stage.addEventListener('pointerleave', () => {
+          if (!ls.dragging) ls.active = false;
+        });
+
+        ls.loupe.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          ls.dragging = true;
+          ls.active = true;
+          ls.loupe.setPointerCapture(e.pointerId);
+          setGoal(e.clientX, e.clientY);
+        });
+        ls.loupe.addEventListener('pointermove', (e) => {
+          if (!ls.dragging) return;
+          e.stopPropagation();
+          setGoal(e.clientX, e.clientY);
+        });
+        const stopLoupe = () => {
+          ls.dragging = false;
+        };
+        ls.loupe.addEventListener('pointerup', stopLoupe);
+        ls.loupe.addEventListener('pointercancel', stopLoupe);
+      });
+
+      // ---- Toolbar buttons ----
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const m = btn.dataset.inscMode as 'accordion' | 'deck';
+          if (m) setMode(m);
+        });
+      });
+
+      deckDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const idx = Number(dot.dataset.deckJump || '0');
+          setActive(idx);
+        });
+      });
+
+      deckSteps.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const delta = Number(btn.dataset.deckStep || '1');
+          setActive(activeIdx + delta);
+        });
+      });
+
+      playBtn?.addEventListener('click', () => {
+        demoPlaying = !demoPlaying;
+        playBtn.classList.toggle('is-running', demoPlaying);
+        playBtn.setAttribute('aria-pressed', String(demoPlaying));
+        playBtn.setAttribute('aria-label', demoPlaying ? 'Stop inscriptions tour' : 'Play inscriptions tour');
+        if (demoPlaying) {
+          demoStart = performance.now();
+          startLoop();
+        } else {
+          loupes.forEach((l) => (l.active = false));
+        }
+      });
+
+      const onResize = () => {
+        updateModePill();
+        paintCompare();
+        loupes.forEach((ls) => paintLoupe(ls));
+      };
+      window.addEventListener('resize', onResize, { passive: true });
+      requestAnimationFrame(() => {
+        updateModePill();
+        paintCompare();
+        loupes.forEach((ls) => paintLoupe(ls));
+      });
+
+      const teardown = () => {
+        cancelAnimationFrame(raf);
+        io.disconnect();
+        window.removeEventListener('resize', onResize);
+        document.removeEventListener('astro:before-swap', teardown);
+      };
+      document.addEventListener('astro:before-swap', teardown);
+    });
+  }
+
+  document.addEventListener('astro:page-load', initInscriptionsStage);
+</script>

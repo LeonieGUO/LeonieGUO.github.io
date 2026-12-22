@@ -1,0 +1,439 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CityClock from '../components/CityClock.astro';
+import GuoXiajieCalligraphy from '../components/GuoXiajieCalligraphy.astro';
+import VyutpattiFeature from '../components/VyutpattiFeature.astro';
+import Odometer from '../components/Odometer.astro';
+import ScriptSphere from '../components/ScriptSphere.astro';
+import ConcertinaFolio from '../components/ConcertinaFolio.astro';
+import InscriptionsStage from '../components/InscriptionsStage.astro';
+import { siteConfig } from '../data/site';
+import { withBase } from '../utils/paths';
+import { TOPIC_TAGS, classifyTags } from '../utils/tags';
+import readingNotes from '../data/douban/reading-notes.json';
+import statuses from '../data/douban/statuses.json';
+import moments from '../data/moments.json';
+import booksData from '../data/douban/books.json';
+
+const allPosts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+type HomeFeedItem = {
+  dateSort: string;
+  dateDisplay: string;
+  title: string;
+  kind: string;
+  tag?: string;
+  href: string;
+  subtitle?: string;
+};
+
+const unifiedHomeFeed: HomeFeedItem[] = [
+  ...allPosts.map((post) => {
+    const iso = post.data.date.toISOString().slice(0, 10);
+    const tags = classifyTags([post.data.title, post.data.bookTitle, post.data.summary], post.id);
+    return {
+      dateSort: `${iso} 23:59:59`,
+      dateDisplay: iso.slice(0, 7).replace('-', '.'),
+      title: post.data.bookTitle ? `${post.data.title} — 《${post.data.bookTitle}》` : post.data.title,
+      kind: post.data.category,
+      tag: tags[0],
+      href: withBase(`/marginalia/${post.id}`),
+    };
+  }),
+  ...readingNotes.slice(0, 12).map((n) => {
+    const tags = classifyTags([n.bookTitle, n.title, n.text], n.id);
+    return {
+      dateSort: n.date,
+      dateDisplay: n.date.slice(0, 7).replace('-', '.'),
+      title: n.title ? `${n.bookTitle} · ${n.title}` : `《${n.bookTitle}》讀書筆記`,
+      kind: 'Reading Note',
+      tag: tags[0],
+      href: withBase('/marginalia?tab=notes'),
+    };
+  }),
+  ...statuses.slice(0, 12).map((s) => {
+    const snippet = s.title || (s.text.length > 52 ? `${s.text.slice(0, 52)}…` : s.text);
+    const tags = classifyTags([s.title, s.text, s.quotedText], s.id);
+    return {
+      dateSort: s.date,
+      dateDisplay: s.date.slice(0, 7).replace('-', '.'),
+      title: snippet,
+      kind: s.action === 'Repost' ? 'Broadcast · Repost' : 'Broadcast',
+      tag: tags[0],
+      href: withBase('/marginalia?tab=statuses'),
+    };
+  }),
+  ...moments.map((m) => {
+    const tags = classifyTags([m.title, m.text], m.id);
+    return {
+      dateSort: m.date,
+      dateDisplay: m.date.slice(0, 7).replace('-', '.'),
+      title: m.title || (m.text.length > 52 ? `${m.text.slice(0, 52)}…` : m.text),
+      kind: m.category || 'Journal Note',
+      tag: tags[0],
+      href: withBase('/marginalia?tab=statuses'),
+    };
+  }),
+]
+  .sort((a, b) => b.dateSort.localeCompare(a.dateSort))
+  .slice(0, 8);
+
+const homeTopicCounts: Record<string, number> = {};
+for (const p of allPosts) {
+  for (const tg of classifyTags([p.data.title, p.data.bookTitle, p.data.summary], p.id)) {
+    homeTopicCounts[tg] = (homeTopicCounts[tg] || 0) + 1;
+  }
+}
+for (const n of readingNotes) {
+  for (const tg of classifyTags([n.bookTitle, n.title, n.text], n.id)) {
+    homeTopicCounts[tg] = (homeTopicCounts[tg] || 0) + 1;
+  }
+}
+for (const s of statuses) {
+  for (const tg of classifyTags([s.title, s.text, s.quotedText], s.id)) {
+    homeTopicCounts[tg] = (homeTopicCounts[tg] || 0) + 1;
+  }
+}
+for (const m of moments) {
+  for (const tg of classifyTags([m.title, m.text], m.id)) {
+    homeTopicCounts[tg] = (homeTopicCounts[tg] || 0) + 1;
+  }
+}
+const homeTopics = TOPIC_TAGS.map((t) => ({
+  id: t.id,
+  label: t.label,
+  en: t.en,
+  count: homeTopicCounts[t.id] || 0,
+})).filter((t) => t.count > 0);
+
+const totalArchiveCount = allPosts.length + readingNotes.length + statuses.length + moments.length;
+---
+
+<BaseLayout transparentHeader={true}>
+  <!-- Right-Edge Architectural Scroll Chapter Rail (Desktop) -->
+  <aside class="chapter-rail" aria-label="Section index">
+    <a class="chapter-dot is-active" href="#top" data-chapter-link="top">
+      <span class="chapter-label">Intro</span>
+      <span class="chapter-pip" aria-hidden="true"></span>
+    </a>
+    <a class="chapter-dot" href="#inscriptions" data-chapter-link="inscriptions">
+      <span class="chapter-label">00 Inscriptions</span>
+      <span class="chapter-pip" aria-hidden="true"></span>
+    </a>
+    <a class="chapter-dot" href="#studies" data-chapter-link="studies">
+      <span class="chapter-label">01 Studies</span>
+      <span class="chapter-pip" aria-hidden="true"></span>
+    </a>
+    <a class="chapter-dot" href="#atelier" data-chapter-link="atelier">
+      <span class="chapter-label">02 Atelier</span>
+      <span class="chapter-pip" aria-hidden="true"></span>
+    </a>
+    <a class="chapter-dot" href="#marginalia" data-chapter-link="marginalia">
+      <span class="chapter-label">03 Marginalia</span>
+      <span class="chapter-pip" aria-hidden="true"></span>
+    </a>
+    <a class="chapter-dot" href="#vita" data-chapter-link="vita">
+      <span class="chapter-label">04 Vita</span>
+      <span class="chapter-pip" aria-hidden="true"></span>
+    </a>
+  </aside>
+
+  <!-- Museum Exhibition Hero: Vyutpatti Typography + Tangut Woodblock Frontispiece -->
+  <section id="top" class="hero-stage" aria-label="Introduction">
+    <canvas class="hero-dots" data-hero-dots aria-hidden="true"></canvas>
+    <div class="frame hero-grid">
+      <div class="hero-copy" data-hero-copy>
+        <p class="eyebrow">{siteConfig.role}</p>
+
+        <h1 class="hero-title">
+          {siteConfig.name}<span class="dot">.</span>
+        </h1>
+
+        <div class="hero-cjk" lang="zh-Hant">
+          <GuoXiajieCalligraphy class="hero-cjk-svg" />
+        </div>
+
+        <p class="hero-lead">
+          {siteConfig.introLeadBefore}<span class="serif-accent">{siteConfig.introLeadAccent}</span>{siteConfig.introLeadAfter}
+        </p>
+
+        <div class="hero-actions">
+          <a class="editorial-link" href="#studies">
+            <span>Philological inquiries</span>
+            <span class="arrow" aria-hidden="true">↘</span>
+          </a>
+          <a class="editorial-link" href="#atelier">
+            <span>Digital atelier</span>
+            <span class="arrow" aria-hidden="true">↘</span>
+          </a>
+          <a class="hero-email" href={`mailto:${siteConfig.email}`}>
+            {siteConfig.email}
+          </a>
+        </div>
+      </div>
+
+      <figure class="hero-plate-col" style="margin: 0;">
+        <div class="plate-frame" data-cover-parallax>
+          <div
+            class="plate-flipper"
+            data-plate-flip
+            role="button"
+            tabindex="0"
+            aria-pressed="false"
+            aria-label="Turn the frontispiece over to read its catalogue card"
+          >
+            <div class="plate-face plate-front">
+              <div class="plate-inner">
+                <img
+                  class="plate-img"
+                  src={withBase(siteConfig.coverImage)}
+                  alt={siteConfig.coverAlt}
+                  width="882"
+                  height="1270"
+                  fetchpriority="high"
+                />
+              </div>
+              <span class="plate-turn-hint" aria-hidden="true">Turn over ↻</span>
+            </div>
+            <div class="plate-face plate-back" aria-hidden="true">
+              <div class="plate-card">
+                <p class="plate-card-eyebrow">Catalogue card · Plate I</p>
+                <h2 class="plate-card-title">Tangut Woodblock<br /><span class="serif-accent">Frontispiece</span></h2>
+                <dl class="plate-card-meta">
+                  <div><dt>Medium</dt><dd>Woodblock print on paper</dd></div>
+                  <div><dt>Script</dt><dd>Tangut (西夏文) cartouches</dd></div>
+                  <div><dt>Subject</dt><dd>Wrathful guardian with attendant deities</dd></div>
+                  <div><dt>Holding</dt><dd>National Library of China</dd></div>
+                </dl>
+                <a
+                  class="plate-card-link"
+                  href="http://read.nlc.cn/OutOpenBook/OpenObjectPic?aid=495&bid=115.0&lid=656294&did=512002000101"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tabindex="-1"
+                  data-plate-link
+                >
+                  View in NLC reading room ↗
+                </a>
+                <span class="plate-turn-hint is-back">Turn back ↺</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="plate-caption">{siteConfig.coverCaption}</figcaption>
+      </figure>
+    </div>
+
+    <div class="frame">
+      <div class="cover-caption">
+        <div class="cover-identity">
+          <span class="cover-name">{siteConfig.affiliation}</span>
+          <span class="cover-role">{siteConfig.year}</span>
+        </div>
+
+        <CityClock cities={siteConfig.cities} />
+
+        <a class="cover-scroll" href="#inscriptions">
+          <span>Scroll</span>
+          <span class="scroll-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 00 — Inscriptions (Bencho-Inspired Accordion · 3D Deck · Elastic Compare · Optical Loupe) -->
+  {siteConfig.sections.inscriptions && (
+    <section id="inscriptions" class="section-block section-inscriptions">
+      <div class="frame">
+        <InscriptionsStage />
+      </div>
+    </section>
+  )}
+
+  <!-- 01 — Studies -->
+  {siteConfig.sections.studies && (
+    <section id="studies" class="section-block">
+      <div class="frame">
+        <p class="eyebrow" data-reveal="fade">01 — Studies</p>
+        <h2 class="section-heading">
+          <span class="mask">
+            <span data-reveal="mask">
+              Philological <span class="serif-accent">inquiries</span><span class="dot">.</span>
+            </span>
+          </span>
+        </h2>
+
+        <ol class="work-list">
+          {siteConfig.research.map((item, idx) => (
+            <li class="work-row" data-reveal="fade" data-delay={String(idx * 60)}>
+              <a
+                class="work-link"
+                href={item.external ? item.href : withBase(item.href)}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+              >
+                <span class="work-index">{item.index}</span>
+                <div class="work-main">
+                  <h3 class="work-title">{item.title}</h3>
+                  <p class="work-summary">{item.summary}</p>
+                </div>
+                <span class="work-discipline">{item.discipline}</span>
+                <span class="work-year">{item.year}</span>
+                <span class="work-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+
+        <div class="folio-solo" data-reveal="scale" data-delay="80">
+          <ConcertinaFolio />
+        </div>
+
+        <div class="section-footer-action" data-reveal="fade">
+          <a class="editorial-link" href={withBase('/studies')}>
+            <span>All studies &amp; thesis notes</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 02 — Atelier (Digital Philology Instruments & Vyutpatti) -->
+  {siteConfig.sections.atelier && (
+    <section id="atelier" class="section-block">
+      <div class="frame">
+        <p class="eyebrow" data-reveal="fade">02 — Atelier</p>
+        <h2 class="section-heading">
+          <span class="mask">
+            <span data-reveal="mask">
+              Digital <span class="serif-accent">atelier</span><span class="dot">.</span>
+            </span>
+          </span>
+        </h2>
+
+        <p class="writing-lead" data-reveal="fade" data-delay="70">
+          {siteConfig.atelierLead}
+        </p>
+
+        <VyutpattiFeature />
+
+        <div class="section-footer-action" data-reveal="fade">
+          <a class="editorial-link" href={withBase('/atelier')}>
+            <span>Enter atelier</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 03 — Marginalia -->
+  {siteConfig.sections.marginalia && (
+    <section id="marginalia" class="section-block">
+      <div class="frame">
+        <p class="eyebrow" data-reveal="fade">03 — Marginalia</p>
+        <h2 class="section-heading">
+          <span class="mask">
+            <span data-reveal="mask">
+              Reading &amp; <span class="serif-accent">marginalia</span><span class="dot">.</span>
+            </span>
+          </span>
+        </h2>
+
+        <p class="writing-lead" data-reveal="fade" data-delay="90">
+          {siteConfig.writingLead}
+        </p>
+
+        <nav class="home-topic-strip" aria-label="Filter notes by topic" data-reveal="fade" data-delay="110">
+          {homeTopics.map((t) => (
+            <a
+              class="home-topic-link"
+              href={withBase(`/marginalia?tag=${encodeURIComponent(t.id)}`)}
+              title={t.en}
+            >
+              <span class="tag-hash" aria-hidden="true">#</span>
+              <span>{t.label}</span>
+              <span class="tag-btn-count">{t.count}</span>
+            </a>
+          ))}
+        </nav>
+
+        {unifiedHomeFeed.length > 0 && (
+          <ul class="post-list">
+            {unifiedHomeFeed.map((item, idx) => (
+              <li class="post-row" data-reveal="fade" data-delay={String(idx * 45)}>
+                <a class="post-link" href={item.href}>
+                  <span class="post-date">{item.dateDisplay}</span>
+                  <span class="post-title">{item.title}</span>
+                  <span class="post-meta">
+                    {item.tag && <span class="post-tag-pill">#{item.tag}</span>}
+                    <span>{item.kind}</span>
+                  </span>
+                  <span class="post-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div class="section-footer-action section-footer-row" data-reveal="fade">
+          <a class="editorial-link" href={withBase('/marginalia')}>
+            <span>Explore full archive (<Odometer value={totalArchiveCount} /> entries)</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="editorial-link" href={withBase('/marginalia?tab=reviews')}>
+            <span>Book reviews (<Odometer value={allPosts.length - 1} />)</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="editorial-link" href={withBase('/marginalia?tab=books')}>
+            <span>Reading list (<Odometer value={booksData.totalCount} /> books)</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="editorial-link" href={siteConfig.doubanUrl} target="_blank" rel="noopener noreferrer">
+            <span>Douban profile</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 04 — Vita -->
+  {siteConfig.sections.vita && (
+    <section id="vita" class="section-block">
+      <div class="frame">
+        <p class="eyebrow" data-reveal="fade">04 — Vita</p>
+        <h2 class="section-heading">
+          <span class="mask">
+            <span data-reveal="mask">
+              Curriculum &amp; <span class="serif-accent">vita</span><span class="dot">.</span>
+            </span>
+          </span>
+        </h2>
+
+        <div class="vita-grid">
+          <div class="vita-copy">
+            <p class="about-statement" data-reveal="fade" data-delay="90">
+              {siteConfig.aboutPrimary}<em>{siteConfig.aboutSecondary}</em>
+            </p>
+
+            <div data-reveal="fade" data-delay="150">
+              <a class="cta-circle-link" href={withBase('/vita')}>
+                <span>Curriculum &amp; languages</span>
+                <span class="cta-circle" aria-hidden="true"><span>→</span></span>
+              </a>
+            </div>
+          </div>
+
+          <div class="vita-sphere" data-reveal="scale" data-delay="120">
+            <ScriptSphere />
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

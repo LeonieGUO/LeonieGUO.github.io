@@ -1,0 +1,84 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteConfig } from '../../data/site';
+import { formatDate, withBase } from '../../utils/paths';
+import { classifyTags } from '../../utils/tags';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('writing', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { bookTitle, bookAuthor, doubanBookUrl, goodreadsUrl, doubanSourceUrl } = post.data;
+const postTags = classifyTags([post.data.title, bookTitle, post.data.summary], post.id);
+---
+
+<BaseLayout title={`${post.data.title} — ${siteConfig.name}`} description={post.data.summary}>
+  <article id="top">
+    <header class="article-header">
+      <div class="frame">
+        <a class="article-back" href={withBase('/marginalia')}>
+          <span aria-hidden="true">←</span>
+          <span>All marginalia</span>
+        </a>
+        <h1 class="article-title">{post.data.title}</h1>
+        <div class="article-meta-bar">
+          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+          <span aria-hidden="true">/</span>
+          <span>{post.data.category}</span>
+          <span aria-hidden="true">/</span>
+          <span>{post.data.readingTime} read</span>
+        </div>
+
+        {postTags.length > 0 && (
+          <div class="entry-tags article-tags" aria-label="Topics">
+            {postTags.map((tg) => (
+              <a class="entry-tag" href={withBase(`/marginalia?tag=${encodeURIComponent(tg)}`)}>
+                <span class="tag-hash" aria-hidden="true">#</span>{tg}
+              </a>
+            ))}
+          </div>
+        )}
+
+        {bookTitle && (
+          <div class="article-book-strip">
+            <div class="article-book-info">
+              <span class="article-book-label">Book</span>
+              <span class="article-book-title">《{bookTitle}》</span>
+              {bookAuthor && <span class="article-book-author">— {bookAuthor}</span>}
+            </div>
+            <div class="ext-links">
+              {doubanBookUrl && (
+                <a class="ext-chip" href={doubanBookUrl} target="_blank" rel="noopener noreferrer">
+                  Douban <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {goodreadsUrl && (
+                <a class="ext-chip" href={goodreadsUrl} target="_blank" rel="noopener noreferrer">
+                  Goodreads <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {doubanSourceUrl && (
+                <a class="ext-chip is-muted" href={doubanSourceUrl} target="_blank" rel="noopener noreferrer">
+                  Original review <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </header>
+
+    <div class="frame article-body">
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+</BaseLayout>

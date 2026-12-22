@@ -1,0 +1,161 @@
+---
+/**
+ * Halftone Himalayan ridge (Bencho footer homage) — antique-gold dot
+ * mountains whose dots dissolve into Tangut glyphs (from 《碎金》) around the cursor.
+ */
+import suijin from '../data/suijin-columns.json';
+
+const glyphs = Array.from(new Set(Array.from(suijin.columns.map((c) => c.text).join('')).filter((ch) => /\p{Script=Tangut}/u.test(ch)))).join('');
+---
+
+<div class="ridge-wrap" aria-hidden="true">
+  <canvas class="ridge-canvas" data-ridge data-glyphs={glyphs}></canvas>
+</div>
+
+<script>
+  const TANGUT_FONT = '"TangutN4694", serif';
+  const hash = (a: number, b: number, c: number) => {
+    let v = (a * 73856093) ^ (b * 19349663) ^ (c * 83492791);
+    v = (v ^ (v >>> 13)) * 1274126177;
+    return Math.abs(v ^ (v >>> 16));
+  };
+
+  // Deterministic Trans-Himalayan silhouette: [centre, height, half-width]
+  const PEAKS: [number, number, number][] = [
+    [0.05, 0.34, 0.07],
+    [0.15, 0.58, 0.1],
+    [0.36, 0.97, 0.15],
+    [0.5, 0.52, 0.08],
+    [0.58, 0.64, 0.09],
+    [0.7, 0.38, 0.07],
+    [0.85, 0.86, 0.13],
+    [0.97, 0.7, 0.08],
+  ];
+
+  function ridgeAt(fx: number) {
+    let h = 0.16 + Math.sin(fx * 41) * 0.012;
+    for (const [c, ph, hw] of PEAKS) {
+      const v = ph * (1 - Math.abs(fx - c) / hw);
+      if (v > h) h = v;
+    }
+    return h + Math.sin(fx * 97) * 0.008;
+  }
+
+  function initRidge() {
+    const canvas = document.querySelector<HTMLCanvasElement>('[data-ridge]');
+    if (!canvas || canvas.dataset.bound === 'true') return;
+    canvas.dataset.bound = 'true';
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const glyphs = Array.from(canvas.dataset.glyphs || '𗆧𗰖𗵒𗭭');
+    document.fonts.load(`16px ${TANGUT_FONT}`, glyphs.slice(0, 8).join('')).catch(() => {});
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w = 0;
+    let h = 0;
+    let gap = 10;
+    let raf = 0;
+    let heat = 0;
+    const p = { x: -999, y: -999, tx: -999, ty: -999 };
+
+    const resize = () => {
+      const r = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = r.width;
+      h = r.height;
+      gap = w < 640 ? 8 : 10;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    };
+
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      p.x += (p.tx - p.x) * 0.22;
+      p.y += (p.ty - p.y) * 0.22;
+      const R = Math.max(60, gap * 7);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = `${Math.round(gap * 1.75)}px ${TANGUT_FONT}`;
+      const tick = Math.floor(performance.now() / 160);
+
+      let ci = 0;
+      for (let x = gap / 2; x < w; x += gap, ci++) {
+        const top = h - ridgeAt(x / w) * h;
+        let ri = 0;
+        for (let y = h - gap / 2; y > top; y -= gap, ri++) {
+          const depth = Math.min(1, (y - top) / (h * 0.42));
+          const fadeBottom = 1 - Math.pow(y / h, 6) * 0.55;
+          const radius = 0.45 + depth * 2.15;
+          let alpha = (0.14 + depth * 0.42) * fadeBottom;
+
+          const dx = x - p.x;
+          const dy = y - p.y;
+          const d = Math.sqrt(dx * dx + dy * dy);
+          const f = heat > 0.02 && d < R ? (1 - d / R) * heat : 0;
+
+          if (f > 0.18) {
+            // sparser 2×2 lattice so each Tangut glyph stays legible
+            if (ci % 2 === 0 && ri % 2 === 0) {
+              const g = glyphs[hash(ci, ri, tick) % glyphs.length];
+              ctx.fillStyle = `rgba(243, 223, 181, ${Math.min(0.95, alpha + f * 0.75).toFixed(3)})`;
+              ctx.fillText(g, x + gap / 2, y - gap / 2);
+            }
+          } else {
+            if (f > 0) alpha += f * 0.5;
+            ctx.fillStyle = `rgba(231, 201, 138, ${alpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+    };
+
+    const loop = () => {
+      draw();
+      heat *= p.tx < -900 ? 0.9 : 1;
+      if (heat > 0.01 || Math.abs(p.tx - p.x) > 0.5) {
+        raf = requestAnimationFrame(loop);
+      } else {
+        raf = 0;
+      }
+    };
+
+    const kick = () => {
+      if (!raf && !reduce) raf = requestAnimationFrame(loop);
+    };
+
+    const onMove = (e: PointerEvent) => {
+      const r = canvas.getBoundingClientRect();
+      p.tx = e.clientX - r.left;
+      p.ty = e.clientY - r.top;
+      if (p.x < -900) {
+        p.x = p.tx;
+        p.y = p.ty;
+      }
+      heat = 1;
+      kick();
+    };
+    const onLeave = () => {
+      p.tx = -999;
+      kick();
+    };
+
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+    canvas.addEventListener('pointermove', onMove, { passive: true });
+    canvas.addEventListener('pointerleave', onLeave);
+
+    const teardown = () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      document.removeEventListener('astro:before-swap', teardown);
+    };
+    document.addEventListener('astro:before-swap', teardown);
+  }
+
+  document.addEventListener('astro:page-load', initRidge);
+</script>

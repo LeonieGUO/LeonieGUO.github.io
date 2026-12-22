@@ -1,0 +1,99 @@
+import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
+import { siteConfig } from '../data/site';
+import { withBase } from '../utils/paths';
+import { TOPIC_TAGS, classifyTags } from '../utils/tags';
+import readingNotes from '../data/douban/reading-notes.json';
+import statuses from '../data/douban/statuses.json';
+import moments from '../data/moments.json';
+import booksData from '../data/douban/books.json';
+
+/**
+ * Static search index for the ⌘K command palette.
+ * Fetched lazily on first open so it never weighs on initial page load.
+ */
+
+type Entry = {
+  g: 'page' | 'writing' | 'note' | 'broadcast' | 'book' | 'link';
+  t: string; // title
+  s?: string; // subtitle / meta
+  h: string; // href
+  x?: 1; // external
+  k?: string; // extra keywords
+};
+
+const clean = (v: string, n = 90) => {
+  const chars = Array.from((v || '').replace(/\s+/g, ' ').trim());
+  return chars.length > n ? `${chars.slice(0, n).join('')}…` : chars.join('');
+};
+
+const seed = (v: string) => Array.from((v || '').replace(/\s+/g, ' ').trim()).slice(0, 14).join('');
+
+export const GET: APIRoute = async () => {
+  const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+  );
+
+  const entries: Entry[] = [];
+
+  entries.push(
+    ...TOPIC_TAGS.map<Entry>((t) => ({
+      g: 'page',
+      t: `#${t.label}`,
+      s: `Marginalia Topic · ${t.en}`,
+      h: withBase(`/marginalia?tag=${encodeURIComponent(t.id)}`),
+      k: `${t.label} ${t.en} tag topic 標籤`,
+    }))
+  );
+
+  entries.push(
+    ...posts.map<Entry>((p) => ({
+      g: 'writing',
+      t: p.data.title,
+      s: `${p.data.category} · ${p.data.date.toISOString().slice(0, 7).replace('-', '.')}`,
+      h: withBase(`/marginalia/${p.id}`),
+      k: [p.data.bookTitle, p.data.bookAuthor, p.data.summary, ...classifyTags([p.data.title, p.data.bookTitle, p.data.summary], p.id)].filter(Boolean).join(' '),
+    }))
+  );
+
+  entries.push(
+    ...readingNotes.map<Entry>((n) => ({
+      g: 'note',
+      t: n.title ? `${n.bookTitle} · ${n.title}` : `《${n.bookTitle}》`,
+      s: `Reading Note · ${n.dateDisplay || n.date.slice(0, 10)}`,
+      h: withBase(`/marginalia?tab=notes&q=${encodeURIComponent(n.title || n.bookTitle)}`),
+      k: [clean(n.text, 120), ...classifyTags([n.bookTitle, n.title, n.text], n.id)].join(' '),
+    }))
+  );
+
+  entries.push(
+    ...[...moments, ...statuses].map<Entry>((st: any) => ({
+      g: 'broadcast',
+      t: clean(st.title || st.text, 64),
+      s: `${st.category || 'Broadcast'} · ${st.dateDisplay || (st.date || '').slice(0, 10)}`,
+      h: withBase(`/marginalia?tab=statuses&q=${encodeURIComponent(seed(st.title || st.text))}`),
+      k: [clean(st.text, 140), ...classifyTags([st.title, st.text, st.quotedText], st.id)].join(' '),
+    }))
+  );
+
+  entries.push(
+    ...booksData.books.map<Entry>((b: any) => ({
+      g: 'book',
+      t: b.title,
+      s: `${b.status === 'read' ? 'Read' : 'Reading'}${b.pub ? ` · ${clean(b.pub, 48)}` : ''}`,
+      h: withBase(`/marginalia?tab=books&q=${encodeURIComponent(b.title)}`),
+    }))
+  );
+
+  entries.push(
+    { g: 'link', t: 'Vyutpatti — Live Web App', s: 'leonieguo.github.io/vyutpatti', h: siteConfig.vyutpatti.appUrl, x: 1, k: 'tangut lexicon reader ime' },
+    { g: 'link', t: 'Vyutpatti — GitHub Repository', s: 'github.com/LeonieGUO/vyutpatti', h: siteConfig.vyutpatti.repoUrl, x: 1 },
+    { g: 'link', t: 'Vyutpatti — Zenodo DOI', s: '10.5281/zenodo.25386035', h: siteConfig.vyutpatti.doiUrl, x: 1 },
+    { g: 'link', t: 'GitHub Profile', s: 'github.com/LeonieGUO', h: 'https://github.com/LeonieGUO', x: 1 },
+    { g: 'link', t: 'Douban Profile', s: 'douban.com/people/ESAurora0726', h: siteConfig.doubanUrl, x: 1, k: '豆瓣' }
+  );
+
+  return new Response(JSON.stringify(entries), {
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+  });
+};

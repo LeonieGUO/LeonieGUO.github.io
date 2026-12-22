@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import VyutpattiFeature from '../components/VyutpattiFeature.astro';
+import { siteConfig } from '../data/site';
+---
+
+<BaseLayout title={`Atelier — ${siteConfig.name}`}>
+  <section id="top" class="frame page-hero">
+    <p class="eyebrow">02 — Atelier</p>
+    <h1 class="page-title">
+      Digital <span class="serif-accent">atelier</span><span class="dot">.</span>
+    </h1>
+    <p class="page-lead">{siteConfig.atelierLead}</p>
+  </section>
+
+  <section class="subpage-section">
+    <div class="frame">
+      <VyutpattiFeature />
+    </div>
+  </section>
+</BaseLayout>

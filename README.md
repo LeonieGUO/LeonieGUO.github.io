@@ -1,0 +1,59 @@
+# Guo Xiajie · 郭夏婕
+
+個人學術主頁源碼倉庫，部署於 **[https://leonieguo.github.io/](https://leonieguo.github.io/)**。
+
+網站記錄我在藏學（Tibetology）、印度學（Indology）與西夏學（Tangutology）領域的研究、數位語文學專案、讀書筆記與日常學術札記，整體視覺延續個人開源專案 [Vyutpatti](https://leonieguo.github.io/vyutpatti/) 的黑曜石與古金色調，並整合藏文烏梅體、天城文、西夏文（Unicode N4694）與繁體中文襯線排版。
+
+## 網站板塊
+
+### 首屏 · Introduction
+- 個人研究定位、學術聯絡信箱與多城市即時時鐘（Hamburg / Nanjing / Vienna / Dublin，點擊切換）。
+- 右側為中國國家圖書館藏西夏文木刻佛經扉畫，點擊可 3D 翻轉檢視背面館藏卡片與閱覽連結。
+- 全站底層融入 Vyutpatti 藏文藍底泥金寫本氛圍背景，首屏搭配隨指標微亮的古金點陣。
+
+### 00 — Inscriptions
+- 以 3D 疊層輪播（Deck）呈現四則個人治學銘言，支援左右拖曳、點選側翼卡片與底部細金葉序軌道切換：
+  - **01**：薩迦班智達（Sa skya Paṇḍita）《薩迦格言》藏文烏梅體偈頌，內建可拖曳的彈性捲簾，於素石墨拓與古金光澤間切換。
+  - **I – III**：三則漢文治學語錄，懸停字句時顯示具折射光暈的圓形放大鏡。
+
+### 01 — Studies（`/studies`）
+- 收錄代表性研究與論文介紹，包括 IATS XVII 入選論文暨本科畢業論文 *Cāṇḍī Practice in the Tangut State*（黑水城西夏文文獻 Инв. No. 6776 之對勘與傳承考述）。
+- 下方附有以 Vyutpatti《碎金》豎排西夏文版式呈現的互動摺本，支援任意方向 3D 拖曳旋轉、摺疊展開與深色／宣紙版式切換。
+
+### 02 — Atelier（`/atelier`）
+- 數位語文學工具與開源工作流展示，核心呈現 **[Vyutpatti（ཚིག་དོན་རིག་པ།）](https://leonieguo.github.io/vyutpatti/)** 的四大模組（線上西夏文字典與擬音、多語種閱讀與萊比錫逐詞標註、線上西夏文輸入法與字體轉換、居庸關多語對勘與黑水城目錄），附互動導覽示範及 Live App、GitHub 與 Zenodo DOI 連結。
+
+### 03 — Marginalia（`/marginalia`）
+- 按時間倒序整合論文摘要、書評、讀書筆記、學術札記與書單（含已讀／在讀書目，附豆瓣與 Goodreads 連結及個人豆瓣主頁入口）。
+- 支援依六大研究標籤篩選：**`#古文字學`**、**`#藏學`**、**`#西夏學`**、**`#印度學`**、**`#語言學`**、**`#數位人文`**，並可搭配分類分頁、年份與即時關鍵字檢索。
+
+### 04 — Vita（`/vita`）
+- 個人學術簡介、教育背景（漢堡大學印度與西藏文化歷史系碩士在讀、南京大學歷史學院學士）、暑期學校與研討會經歷、研究方向、古今語言能力及數位語文學工具清單。
+- 首頁板塊右側附有隨滑鼠劃過浮現《碎金》西夏文字跡的點陣球體。
+
+### Colophon 與全站檢索
+- **全站快速檢索（`⌘K`）**：於任意頁面按 `⌘K`（Windows/Linux 為 `Ctrl K`）、`/` 或直接輸入文字，即可開啟檢索面板，即時篩選頁面、主題標籤、書評、筆記、廣播與書單。
+- **頁尾（Colophon）**：收錄信箱、GitHub、Vyutpatti 與站內導覽連結、藏文瑪尼石影像，以及懸停時浮現西夏文字跡的古金點陣山脈。
+
+## 專案結構
+
+```text
+src/
+├── components/     # 導覽列、頁尾、⌘K 檢索、3D 銘言輪播、《碎金》摺本、西夏點陣球與山脈等元件
+├── content/        # Markdown 論文摘要與書評（writing collection）
+├── data/           # site.ts 全站設定、douban/ 讀書筆記與書單、moments.json 札記、suijin-columns.json
+├── layouts/        # BaseLayout.astro（字型載入、寫本背景、視差與滾動互動）
+├── pages/          # 首頁、/studies、/atelier、/marginalia、/vita 與 /search-index.json
+├── styles/         # global.css 全站樣式
+└── utils/          # 路徑工具與 tags.ts 主題標籤分類規則
+```
+
+## 本地預覽與部署
+
+本網站使用 **Astro 5** 建置為靜態站點，推送至 `main` 分支後由 `.github/workflows/deploy.yml` 自動建置並部署至 GitHub Pages。
+
+```bash
+npm install
+npm run dev      # 本地開發預覽（http://localhost:4321）
+npm run build    # 建置靜態檔案至 dist/
+```

@@ -1,0 +1,509 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@fontsource/eb-garamond/400.css';
+import '@fontsource/eb-garamond/400-italic.css';
+import '@fontsource/eb-garamond/500.css';
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/cormorant-garamond/400-italic.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/inter-tight/400.css';
+import '@fontsource/inter-tight/500.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '../styles/global.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CommandPalette from '../components/CommandPalette.astro';
+import { siteConfig } from '../data/site';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  title?: string;
+  description?: string;
+  transparentHeader?: boolean;
+}
+
+const {
+  title = siteConfig.metaTitle,
+  description = siteConfig.metaDescription,
+  transparentHeader = false,
+} = Astro.props;
+
+const vyutpattiFontFaces = `
+@font-face {
+  font-family: "QomolangmaUme";
+  src: url("${withBase('/fonts/Qomolangma-Betsu.woff2')}") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "VyutpattiTibetan";
+  src: url("${withBase('/fonts/Qomolangma-Betsu.woff2')}") format("woff2");
+  unicode-range: U+0F00-0FFF;
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "VyutpattiDevanagari";
+  src: url("${withBase('/fonts/TiroDevanagariSanskrit-Regular.woff2')}") format("woff2");
+  unicode-range: U+0900-097F, U+A8E0-A8FF, U+1CD0-1CFF;
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "CharisSIL";
+  src: url("${withBase('/fonts/CharisSIL-Regular.woff2')}") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "CharisSIL";
+  src: url("${withBase('/fonts/CharisSIL-Italic.woff2')}") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TangutN4694";
+  src: url("${withBase('/fonts/Tangut_N4694_V17.woff2')}") format("woff2");
+  unicode-range: U+17000-187FF, U+18800-18AFF, U+18D00-18D7F;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+`;
+---
+
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#09090b" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+    <style set:html={vyutpattiFontFaces}></style>
+    <ClientRouter />
+    <script is:inline>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-ready');
+      }
+    </script>
+  </head>
+  <body>
+    <div class="bg-stage" aria-hidden="true">
+      <div
+        class="bg-manuscript"
+        data-bg-manuscript
+        style={`background-image: url("${withBase('/images/vyutpatti-manuscript-bg.jpg')}");`}
+      ></div>
+      <div class="bg-aurora"></div>
+    </div>
+    <div class="arch-grid" aria-hidden="true">
+      <div class="arch-grid-inner">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+    <Header transparent={transparentHeader} />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <CommandPalette />
+
+    <script>
+      let scrollHandler: (() => void) | null = null;
+      let resizeHandler: (() => void) | null = null;
+      let revealObserver: IntersectionObserver | null = null;
+      let rafPending = false;
+      let spotlightCleanups: (() => void)[] = [];
+
+      function teardownPageEffects() {
+        if (scrollHandler) {
+          window.removeEventListener('scroll', scrollHandler);
+          scrollHandler = null;
+        }
+        if (resizeHandler) {
+          window.removeEventListener('resize', resizeHandler);
+          resizeHandler = null;
+        }
+        if (revealObserver) {
+          revealObserver.disconnect();
+          revealObserver = null;
+        }
+        spotlightCleanups.forEach((fn) => fn());
+        spotlightCleanups = [];
+        rafPending = false;
+      }
+
+      function initPageEffects() {
+        teardownPageEffects();
+
+        const header = document.querySelector<HTMLElement>('[data-site-header]');
+        const progressBar = document.querySelector<HTMLElement>('[data-scroll-progress]');
+        const coverImg = document.querySelector<HTMLElement>('[data-cover-parallax]');
+        const heroCopy = document.querySelector<HTMLElement>('[data-hero-copy]');
+        const bgManuscript = document.querySelector<HTMLElement>('[data-bg-manuscript]');
+        const footerPlate = document.querySelector<HTMLElement>('[data-footer-parallax]');
+        const inscriptionTrack = document.querySelector<HTMLElement>('[data-inscription-track]');
+        const inscriptionProgress = document.querySelector<HTMLElement>('[data-inscription-progress]');
+        const mottoRows = Array.from(document.querySelectorAll<HTMLElement>('[data-motto-item]'));
+        const chapterLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-chapter-link]'));
+        const chapters = chapterLinks
+          .map((link) => {
+            const id = link.dataset.chapterLink || '';
+            return { link, section: document.getElementById(id) };
+          })
+          .filter((item): item is { link: HTMLAnchorElement; section: HTMLElement } => Boolean(item.section));
+
+        const isTransparent = header?.dataset.transparent === 'true';
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Bencho-style rolling odometer counters
+        const odometers = Array.from(document.querySelectorAll<HTMLElement>('[data-odometer]'));
+        if (odometers.length) {
+          if (reduceMotion || !('IntersectionObserver' in window)) {
+            odometers.forEach((el) => el.classList.add('is-rolled'));
+          } else {
+            const odoObserver = new IntersectionObserver(
+              (entries) => {
+                for (const entry of entries) {
+                  if (entry.isIntersecting) {
+                    window.setTimeout(() => entry.target.classList.add('is-rolled'), 180);
+                    odoObserver.unobserve(entry.target);
+                  }
+                }
+              },
+              { threshold: 0.6 }
+            );
+            odometers.forEach((el) => odoObserver.observe(el));
+            spotlightCleanups.push(() => odoObserver.disconnect());
+          }
+        }
+
+        // Turn-over 3D flip for the Tangut frontispiece plate
+        const flipper = document.querySelector<HTMLElement>('[data-plate-flip]');
+        if (flipper) {
+          const backLink = flipper.querySelector<HTMLAnchorElement>('[data-plate-link]');
+          const backFace = flipper.querySelector<HTMLElement>('.plate-back');
+          const toggleFlip = () => {
+            const flipped = !flipper.classList.contains('is-flipped');
+            flipper.classList.toggle('is-flipped', flipped);
+            flipper.setAttribute('aria-pressed', String(flipped));
+            backFace?.setAttribute('aria-hidden', String(!flipped));
+            if (backLink) backLink.tabIndex = flipped ? 0 : -1;
+          };
+          const onClick = (e: MouseEvent) => {
+            if ((e.target as HTMLElement).closest('[data-plate-link]')) return;
+            toggleFlip();
+          };
+          const onKey = (e: KeyboardEvent) => {
+            if (e.target !== flipper) return;
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleFlip();
+            }
+          };
+          flipper.addEventListener('click', onClick);
+          flipper.addEventListener('keydown', onKey);
+          spotlightCleanups.push(() => {
+            flipper.removeEventListener('click', onClick);
+            flipper.removeEventListener('keydown', onKey);
+          });
+        }
+
+        // Cursor-reactive antique-gold halftone dot field behind the hero
+        const dotsCanvas = document.querySelector<HTMLCanvasElement>('[data-hero-dots]');
+        if (dotsCanvas) {
+          const ctx = dotsCanvas.getContext('2d');
+          const host = dotsCanvas.parentElement as HTMLElement;
+          const GAP = 22;
+          let w = 0;
+          let h = 0;
+          let dpr = 1;
+          let raf = 0;
+          let visible = true;
+          const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999, energy: 0 };
+          const start = performance.now();
+
+          const resize = () => {
+            const rect = host.getBoundingClientRect();
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            w = rect.width;
+            h = rect.height;
+            dotsCanvas.width = Math.round(w * dpr);
+            dotsCanvas.height = Math.round(h * dpr);
+            dotsCanvas.style.width = `${w}px`;
+            dotsCanvas.style.height = `${h}px`;
+            ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+          };
+
+          const draw = (now: number) => {
+            if (!ctx) return;
+            const t = (now - start) / 1000;
+            mouse.x += (mouse.tx - mouse.x) * 0.14;
+            mouse.y += (mouse.ty - mouse.y) * 0.14;
+            mouse.energy *= 0.965;
+            ctx.clearRect(0, 0, w, h);
+            const R = 170;
+            for (let y = GAP / 2; y < h; y += GAP) {
+              for (let x = GAP / 2; x < w; x += GAP) {
+                const wave = Math.sin(x * 0.012 + t * 0.9) * Math.cos(y * 0.016 - t * 0.6);
+                let a = 0.05 + wave * 0.03;
+                let r = 0.85 + wave * 0.25;
+                const dx = x - mouse.x;
+                const dy = y - mouse.y;
+                const d = Math.sqrt(dx * dx + dy * dy);
+                if (d < R) {
+                  const f = 1 - d / R;
+                  const ease = f * f * (0.55 + mouse.energy * 0.45);
+                  a += ease * 0.62;
+                  r += ease * 1.9;
+                }
+                if (a <= 0.01) continue;
+                ctx.fillStyle = `rgba(231, 201, 138, ${Math.min(a, 0.78).toFixed(3)})`;
+                ctx.beginPath();
+                ctx.arc(x, y, r, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+          };
+
+          const loop = (now: number) => {
+            draw(now);
+            if (visible && !reduceMotion) raf = window.requestAnimationFrame(loop);
+          };
+
+          const onMove = (e: PointerEvent) => {
+            const rect = host.getBoundingClientRect();
+            mouse.tx = e.clientX - rect.left;
+            mouse.ty = e.clientY - rect.top;
+            if (mouse.x < -999) {
+              mouse.x = mouse.tx;
+              mouse.y = mouse.ty;
+            }
+            mouse.energy = Math.min(1, mouse.energy + 0.08);
+          };
+          const onLeave = () => {
+            mouse.tx = -9999;
+            mouse.ty = -9999;
+          };
+
+          resize();
+          const ro = new ResizeObserver(resize);
+          ro.observe(host);
+          const io = new IntersectionObserver((entries) => {
+            const nowVisible = entries[0]?.isIntersecting ?? true;
+            if (nowVisible && !visible && !reduceMotion) {
+              visible = true;
+              raf = window.requestAnimationFrame(loop);
+            }
+            visible = nowVisible;
+          });
+          io.observe(host);
+          host.addEventListener('pointermove', onMove, { passive: true });
+          host.addEventListener('pointerleave', onLeave);
+          raf = window.requestAnimationFrame(loop);
+          if (reduceMotion) draw(performance.now());
+
+          spotlightCleanups.push(() => {
+            window.cancelAnimationFrame(raf);
+            ro.disconnect();
+            io.disconnect();
+            host.removeEventListener('pointermove', onMove);
+            host.removeEventListener('pointerleave', onLeave);
+          });
+        }
+
+        // Pointer-tracking subtle antique-gold spotlight for Atelier cards
+        const spotlights = Array.from(document.querySelectorAll<HTMLElement>('[data-spotlight]'));
+        if (!reduceMotion) {
+          for (const card of spotlights) {
+            const onMove = (e: PointerEvent) => {
+              const rect = card.getBoundingClientRect();
+              const x = ((e.clientX - rect.left) / rect.width) * 100;
+              const y = ((e.clientY - rect.top) / rect.height) * 100;
+              card.style.setProperty('--mx', `${x.toFixed(1)}%`);
+              card.style.setProperty('--my', `${y.toFixed(1)}%`);
+            };
+            card.addEventListener('pointermove', onMove, { passive: true });
+            spotlightCleanups.push(() => card.removeEventListener('pointermove', onMove));
+          }
+        }
+
+        const revealNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+        const revealNode = (el: HTMLElement) => {
+          if (el.classList.contains('is-visible')) return;
+          const delay = el.dataset.delay;
+          if (delay) {
+            el.style.transitionDelay = `${delay}ms`;
+          }
+          el.classList.add('is-visible');
+          revealObserver?.unobserve(el);
+        };
+
+        const revealVisibleInViewport = () => {
+          const triggerY = window.innerHeight * 0.96;
+          for (const el of revealNodes) {
+            if (!el.classList.contains('is-visible')) {
+              const rect = el.getBoundingClientRect();
+              if (rect.top <= triggerY) {
+                revealNode(el);
+              }
+            }
+          }
+        };
+
+        const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+
+        const updateOnScroll = () => {
+          rafPending = false;
+          const y = window.scrollY;
+          const vh = window.innerHeight || 1;
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+          const docProgress = clamp01(y / maxScroll);
+
+          // 1. Revio-style collapsing glass header + reading progress hairline
+          if (header) {
+            header.classList.toggle('is-scrolled', y > 24);
+            if (isTransparent) {
+              header.classList.toggle('solid', y > 24);
+            }
+          }
+          if (progressBar) {
+            progressBar.style.transform = `scaleX(${docProgress.toFixed(4)})`;
+          }
+          if (bgManuscript && !reduceMotion) {
+            const driftY = (docProgress - 0.5) * -36;
+            const driftScale = 1.05 + docProgress * 0.025;
+            bgManuscript.style.transform = `translate3d(0, ${driftY.toFixed(1)}px, 0) scale(${driftScale.toFixed(4)})`;
+          }
+
+          // 2. Hero depth parallax (woodblock plate + subtle editorial copy drift)
+          if (!reduceMotion && y < vh * 1.25) {
+            const heroRatio = clamp01(y / vh);
+            if (coverImg) {
+              const offset = y * 0.085;
+              const scale = 1 + heroRatio * 0.03;
+              coverImg.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+            }
+            if (heroCopy) {
+              const copyDrift = -y * 0.04;
+              const copyOpacity = Math.max(0.28, 1 - heroRatio * 0.62);
+              heroCopy.style.transform = `translate3d(0, ${copyDrift.toFixed(1)}px, 0)`;
+              heroCopy.style.opacity = copyOpacity.toFixed(3);
+            }
+          }
+
+          // 3. Scroll-scrubbed Inscriptions sticky reading focus (desktop)
+          if (inscriptionTrack) {
+            const rect = inscriptionTrack.getBoundingClientRect();
+            const trackSpan = Math.max(1, rect.height - vh * 0.45);
+            const p = clamp01((vh * 0.35 - rect.top) / trackSpan);
+            if (inscriptionProgress) {
+              inscriptionProgress.style.transform = `scaleY(${p.toFixed(4)})`;
+            }
+            if (!reduceMotion && window.innerWidth >= 960 && mottoRows.length > 0) {
+              const focusLine = vh * 0.46;
+              let closestIdx = 0;
+              let closestDist = Infinity;
+              mottoRows.forEach((row, idx) => {
+                const r = row.getBoundingClientRect();
+                const center = r.top + r.height * 0.45;
+                const dist = Math.abs(center - focusLine);
+                if (dist < closestDist) {
+                  closestDist = dist;
+                  closestIdx = idx;
+                }
+              });
+              mottoRows.forEach((row, idx) => {
+                row.classList.toggle('is-active-motto', idx === closestIdx);
+              });
+            } else {
+              mottoRows.forEach((row) => row.classList.add('is-active-motto'));
+            }
+          }
+
+          // 4. Footer mani stone gentle parallax reveal
+          if (footerPlate && !reduceMotion) {
+            const rect = footerPlate.getBoundingClientRect();
+            if (rect.top < vh && rect.bottom > 0) {
+              const progress = clamp01((vh - rect.top) / (vh + rect.height));
+              const shift = (progress - 0.5) * -28;
+              footerPlate.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.06)`;
+            }
+          }
+
+          // 5. Right-edge chapter rail active tracking
+          if (chapters.length > 0) {
+            const probe = vh * 0.36;
+            let activeIndex = 0;
+            chapters.forEach((ch, idx) => {
+              if (ch.section.getBoundingClientRect().top <= probe) {
+                activeIndex = idx;
+              }
+            });
+            chapters.forEach((ch, idx) => {
+              ch.link.classList.toggle('is-active', idx === activeIndex);
+            });
+          }
+
+          revealVisibleInViewport();
+        };
+
+        const scheduleUpdate = () => {
+          if (rafPending) return;
+          rafPending = true;
+          window.requestAnimationFrame(updateOnScroll);
+        };
+
+        if (revealNodes.length > 0) {
+          if (reduceMotion || !('IntersectionObserver' in window)) {
+            revealNodes.forEach((el) => el.classList.add('is-visible'));
+          } else {
+            revealObserver = new IntersectionObserver(
+              (entries) => {
+                for (const entry of entries) {
+                  if (entry.isIntersecting) {
+                    revealNode(entry.target as HTMLElement);
+                  }
+                }
+              },
+              { threshold: 0.04, rootMargin: '0px 0px -4% 0px' }
+            );
+            revealNodes.forEach((el) => revealObserver?.observe(el));
+          }
+        }
+
+        updateOnScroll();
+        scrollHandler = scheduleUpdate;
+        resizeHandler = scheduleUpdate;
+        window.addEventListener('scroll', scrollHandler, { passive: true });
+        window.addEventListener('resize', resizeHandler, { passive: true });
+      }
+
+      document.addEventListener('astro:page-load', initPageEffects);
+      document.addEventListener('astro:before-swap', teardownPageEffects);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../data/site';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout title={`Vita — ${siteConfig.name}`}>
+  <section id="top" class="frame page-hero">
+    <p class="eyebrow">04 — Vita</p>
+    <h1 class="page-title">
+      Curriculum &amp; <span class="serif-accent">vita</span><span class="dot">.</span>
+    </h1>
+    <p class="page-lead">{siteConfig.tagline}</p>
+  </section>
+
+  <section class="subpage-section">
+    <div class="frame about-grid">
+      <div class="about-col-label">Overview</div>
+      <div class="about-prose" data-reveal="fade">
+        {siteConfig.aboutBio.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="subpage-section">
+    <div class="frame about-grid">
+      <div class="about-col-label">Academic Path</div>
+      <ol class="timeline-list">
+        {siteConfig.experience.map((item, idx) => (
+          <li class="timeline-item" data-reveal="fade" data-delay={String(idx * 45)}>
+            <span class="timeline-period">{item.period}</span>
+            <div>
+              <h2 class="timeline-role">{item.role}</h2>
+              <p class="timeline-org">{item.organization}</p>
+              <p class="timeline-detail">{item.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="subpage-section">
+    <div class="frame about-grid">
+      <div class="about-col-label">Research Areas</div>
+      <ul class="interest-list" data-reveal="fade">
+        {siteConfig.interests.map((topic) => (
+          <li class="interest-item">{topic}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="subpage-section">
+    <div class="frame about-grid">
+      <div class="about-col-label">Languages &amp; Tools</div>
+      <dl class="lang-list" data-reveal="fade">
+        {siteConfig.languages.map((entry) => (
+          <div class="lang-row">
+            <dt class="lang-group">{entry.group}</dt>
+            <dd class="lang-items">{entry.items}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="subpage-section">
+    <div class="frame about-grid">
+      <div class="about-col-label">Contact</div>
+      <div class="footer-links" data-reveal="fade">
+        <a class="editorial-link" href={`mailto:${siteConfig.email}`}>
+          <span>{siteConfig.email}</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        {siteConfig.socials
+          .filter((item) => item.label !== 'Email')
+          .map((item) => (
+            <a
+              class="editorial-link"
+              href={item.external ? item.href : withBase(item.href)}
+              target={item.external ? '_blank' : undefined}
+              rel={item.external ? 'noopener noreferrer' : undefined}
+            >
+              <span>{item.label}</span>
+              {item.external && <span class="arrow" aria-hidden="true">↗</span>}
+            </a>
+          ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

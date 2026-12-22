@@ -1,0 +1,418 @@
+---
+import { siteConfig } from '../data/site';
+import { withBase } from '../utils/paths';
+
+/**
+ * ⌘K Command Palette — Bencho-style global type-to-search.
+ * Static pages/actions are inlined; the full archive index is fetched lazily
+ * from /search-index.json the first time the palette opens.
+ */
+const staticEntries = [
+  { g: 'page', t: 'Home', s: 'Introduction', h: withBase('/'), k: 'top start' },
+  { g: 'page', t: '00 — Inscriptions', s: 'Tibetan Ume verse & Classical Chinese mottos', h: withBase('/#inscriptions'), k: 'motto epigraph 銘 藏文' },
+  { g: 'page', t: '01 — Studies', s: 'Philological inquiries', h: withBase('/studies'), k: 'research thesis' },
+  { g: 'page', t: '02 — Atelier', s: 'Digital atelier · Vyutpatti', h: withBase('/atelier'), k: 'tools digital philology' },
+  { g: 'page', t: '03 — Marginalia', s: 'Reading & marginalia archive', h: withBase('/marginalia'), k: 'writing notes douban 豆瓣' },
+  { g: 'page', t: 'Reading List', s: 'Books read & currently reading', h: withBase('/marginalia?tab=books'), k: 'books 書' },
+  { g: 'page', t: 'Book Reviews', s: 'Thesis & reviews', h: withBase('/marginalia?tab=reviews'), k: 'review 書評' },
+  { g: 'page', t: '04 — Vita', s: 'Curriculum & languages', h: withBase('/vita'), k: 'cv about languages' },
+  { g: 'action', t: 'Copy email address', s: siteConfig.email, h: 'action:copy-email', k: 'mail contact' },
+  { g: 'action', t: 'Write an email', s: `mailto:${siteConfig.email}`, h: `mailto:${siteConfig.email}`, k: 'mail contact' },
+  { g: 'action', t: 'Back to top', s: 'Scroll to the beginning', h: 'action:top', k: 'scroll up' },
+];
+
+const config = {
+  indexUrl: withBase('/search-index.json'),
+  marginaliaUrl: withBase('/marginalia'),
+  email: siteConfig.email,
+  staticEntries,
+};
+---
+
+<div class="cmdk" data-cmdk hidden aria-hidden="true">
+  <div class="cmdk-scrim" data-cmdk-close></div>
+  <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="Search the site">
+    <div class="cmdk-input-row">
+      <svg class="cmdk-glyph" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
+        <path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+      </svg>
+      <input
+        class="cmdk-input"
+        data-cmdk-input
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="Search studies, notes, books, broadcasts…"
+        aria-label="Search"
+        aria-controls="cmdk-results"
+      />
+      <kbd class="cmdk-kbd" data-cmdk-close>esc</kbd>
+    </div>
+
+    <div class="cmdk-chips" role="tablist" aria-label="Filter results" data-cmdk-chips></div>
+
+    <ul id="cmdk-results" class="cmdk-results" role="listbox" data-cmdk-results></ul>
+
+    <div class="cmdk-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+      <span><kbd>↵</kbd> open</span>
+      <span><kbd>tab</kbd> filter</span>
+      <span class="cmdk-foot-mark" lang="bo">ཚིག་དོན་རིག་པ།</span>
+    </div>
+  </div>
+</div>
+
+<div class="cmdk-toast" data-cmdk-toast role="status" aria-live="polite"></div>
+
+<script type="application/json" data-cmdk-config set:html={JSON.stringify(config)}></script>
+
+<script>
+  import { navigate } from 'astro:transitions/client';
+
+  type Entry = { g: string; t: string; s?: string; h: string; x?: 1; k?: string };
+
+  const GROUPS: { id: string; label: string }[] = [
+    { id: 'all', label: 'All' },
+    { id: 'page', label: 'Pages' },
+    { id: 'writing', label: 'Writing' },
+    { id: 'note', label: 'Notes' },
+    { id: 'broadcast', label: 'Broadcasts' },
+    { id: 'book', label: 'Books' },
+    { id: 'link', label: 'Links' },
+  ];
+  const GROUP_LABEL: Record<string, string> = {
+    page: 'Jump to',
+    action: 'Actions',
+    writing: 'Thesis & Reviews',
+    note: 'Reading Notes',
+    broadcast: 'Notes & Broadcasts',
+    book: 'Reading List',
+    link: 'Elsewhere',
+  };
+  const GROUP_ORDER = ['page', 'action', 'writing', 'note', 'broadcast', 'book', 'link'];
+
+  const w = window as any;
+  w.__cmdkIndex = w.__cmdkIndex || null;
+
+  const esc = (v: string) =>
+    (v || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  function highlight(text: string, tokens: string[]) {
+    let html = esc(text);
+    for (const tok of tokens) {
+      if (!tok) continue;
+      const safe = esc(tok).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      html = html.replace(new RegExp(`(${safe})`, 'ig'), '<mark>$1</mark>');
+    }
+    return html;
+  }
+
+  function initCommandPalette() {
+    const root = document.querySelector<HTMLElement>('[data-cmdk]');
+    const input = document.querySelector<HTMLInputElement>('[data-cmdk-input]');
+    const list = document.querySelector<HTMLElement>('[data-cmdk-results]');
+    const chipsEl = document.querySelector<HTMLElement>('[data-cmdk-chips]');
+    const toast = document.querySelector<HTMLElement>('[data-cmdk-toast]');
+    const cfgEl = document.querySelector<HTMLElement>('[data-cmdk-config]');
+    if (!root || !input || !list || !chipsEl || !toast || !cfgEl) return;
+
+    const cfg = JSON.parse(cfgEl.textContent || '{}');
+    const staticEntries: Entry[] = cfg.staticEntries || [];
+    let activeGroup = 'all';
+    let activeIdx = 0;
+    let flat: Entry[] = [];
+    let toastTimer = 0;
+
+    const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+    document.querySelectorAll<HTMLElement>('[data-cmdk-hotkey]').forEach((el) => {
+      el.textContent = isMac ? '⌘K' : 'Ctrl K';
+    });
+
+    const showToast = (msg: string) => {
+      toast.textContent = msg;
+      toast.classList.add('is-on');
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove('is-on'), 1900);
+    };
+
+    async function loadIndex() {
+      if (w.__cmdkIndex) return w.__cmdkIndex as Entry[];
+      try {
+        const res = await fetch(cfg.indexUrl);
+        w.__cmdkIndex = (await res.json()) as Entry[];
+      } catch {
+        w.__cmdkIndex = [];
+      }
+      return w.__cmdkIndex as Entry[];
+    }
+
+    function score(e: Entry, tokens: string[]) {
+      const title = e.t.toLowerCase();
+      const rest = `${e.s || ''} ${e.k || ''}`.toLowerCase();
+      let total = 0;
+      for (const tok of tokens) {
+        if (title.startsWith(tok)) total += 6;
+        else if (title.includes(tok)) total += 4;
+        else if (rest.includes(tok)) total += 1;
+        else return 0;
+      }
+      return total + (e.g === 'page' || e.g === 'action' ? 2 : 0);
+    }
+
+    function render() {
+      const q = input!.value.trim().toLowerCase();
+      const tokens = q.split(/\s+/).filter(Boolean);
+      const pool: Entry[] = [...staticEntries, ...((w.__cmdkIndex as Entry[]) || [])];
+
+      let matched: { e: Entry; sc: number }[];
+      if (!tokens.length) {
+        const idx = (w.__cmdkIndex as Entry[]) || [];
+        matched = [
+          ...staticEntries,
+          ...idx.filter((e) => e.g === 'writing').slice(0, 4),
+          ...idx.filter((e) => e.g === 'link'),
+        ].map((e) => ({ e, sc: 1 }));
+      } else {
+        matched = pool
+          .map((e) => ({ e, sc: score(e, tokens) }))
+          .filter((m) => m.sc > 0)
+          .sort((a, b) => b.sc - a.sc);
+      }
+
+      // chip counts
+      const counts: Record<string, number> = { all: matched.length };
+      for (const m of matched) {
+        const gid = m.e.g === 'action' ? 'page' : m.e.g;
+        counts[gid] = (counts[gid] || 0) + 1;
+      }
+      chipsEl!.innerHTML = GROUPS.filter((g) => g.id === 'all' || counts[g.id] || activeGroup === g.id)
+        .map(
+          (g) =>
+            `<button type="button" role="tab" class="cmdk-chip${g.id === activeGroup ? ' is-active' : ''}" data-chip="${g.id}" aria-selected="${g.id === activeGroup}">${g.label}<span>${counts[g.id] || 0}</span></button>`
+        )
+        .join('');
+
+      const filtered = matched.filter(
+        (m) => activeGroup === 'all' || m.e.g === activeGroup || (activeGroup === 'page' && m.e.g === 'action')
+      );
+
+      // group, cap per group
+      const cap = activeGroup === 'all' ? (tokens.length ? 6 : 12) : 40;
+      const buckets: Record<string, Entry[]> = {};
+      for (const m of filtered) {
+        (buckets[m.e.g] ||= []);
+        if (buckets[m.e.g].length < cap) buckets[m.e.g].push(m.e);
+      }
+
+      flat = [];
+      let html = '';
+      for (const gid of GROUP_ORDER) {
+        const items = buckets[gid];
+        if (!items || !items.length) continue;
+        html += `<li class="cmdk-group" role="presentation">${GROUP_LABEL[gid]}</li>`;
+        for (const e of items) {
+          const i = flat.length;
+          flat.push(e);
+          html += `<li class="cmdk-item" role="option" id="cmdk-opt-${i}" data-idx="${i}" style="--i:${Math.min(i, 14)}">
+            <span class="cmdk-item-main">
+              <span class="cmdk-item-title">${highlight(e.t, tokens)}</span>
+              ${e.s ? `<span class="cmdk-item-sub">${highlight(e.s, tokens)}</span>` : ''}
+            </span>
+            <span class="cmdk-item-hint" aria-hidden="true">${e.x ? '↗' : '↵'}</span>
+          </li>`;
+        }
+      }
+
+      if (tokens.length) {
+        const i = flat.length;
+        const href = `${cfg.marginaliaUrl}?q=${encodeURIComponent(input!.value.trim())}`;
+        flat.push({ g: 'action', t: `Search the full archive for “${input!.value.trim()}”`, h: href });
+        html += `<li class="cmdk-group" role="presentation">Archive</li>
+          <li class="cmdk-item is-archive" role="option" id="cmdk-opt-${i}" data-idx="${i}" style="--i:${Math.min(i, 14)}">
+            <span class="cmdk-item-main"><span class="cmdk-item-title">Search the full archive for “${esc(input!.value.trim())}”</span>
+            <span class="cmdk-item-sub">Marginalia · thesis, reviews, notes, broadcasts</span></span>
+            <span class="cmdk-item-hint" aria-hidden="true">↵</span>
+          </li>`;
+      }
+
+      if (!flat.length) {
+        html = `<li class="cmdk-empty">No entries found · <span lang="bo">མ་རྙེད།</span></li>`;
+      }
+
+      list!.innerHTML = html;
+      activeIdx = Math.min(activeIdx, Math.max(0, flat.length - 1));
+      paintActive(false);
+    }
+
+    function paintActive(scroll = true) {
+      list!.querySelectorAll<HTMLElement>('.cmdk-item').forEach((el) => {
+        const on = Number(el.dataset.idx) === activeIdx;
+        el.classList.toggle('is-active', on);
+        el.setAttribute('aria-selected', String(on));
+        if (on && scroll) el.scrollIntoView({ block: 'nearest' });
+      });
+      input!.setAttribute('aria-activedescendant', flat.length ? `cmdk-opt-${activeIdx}` : '');
+    }
+
+    function open(seedText = '') {
+      if (!root!.hidden) return;
+      root!.hidden = false;
+      root!.setAttribute('aria-hidden', 'false');
+      document.documentElement.classList.add('cmdk-open');
+      input!.value = seedText;
+      activeGroup = 'all';
+      activeIdx = 0;
+      render();
+      requestAnimationFrame(() => {
+        root!.classList.add('is-open');
+        input!.focus();
+        const len = input!.value.length;
+        input!.setSelectionRange(len, len);
+      });
+      loadIndex().then(() => {
+        if (!root!.hidden) render();
+      });
+    }
+
+    function close() {
+      if (root!.hidden) return;
+      root!.classList.remove('is-open');
+      document.documentElement.classList.remove('cmdk-open');
+      window.setTimeout(() => {
+        root!.hidden = true;
+        root!.setAttribute('aria-hidden', 'true');
+      }, 260);
+    }
+
+    async function choose(e: Entry | undefined, newTab = false) {
+      if (!e) return;
+      if (e.h === 'action:copy-email') {
+        try {
+          await navigator.clipboard.writeText(cfg.email);
+          showToast('Email address copied');
+        } catch {
+          showToast(cfg.email);
+        }
+        close();
+        return;
+      }
+      if (e.h === 'action:top') {
+        close();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      close();
+      if (e.x || newTab) {
+        window.open(e.h, '_blank', 'noopener');
+      } else if (e.h.startsWith('mailto:')) {
+        window.location.href = e.h;
+      } else {
+        const target = new URL(e.h, window.location.href);
+        if (target.pathname === window.location.pathname && target.hash && !target.search) {
+          document.querySelector(target.hash)?.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          navigate(target.pathname + target.search + target.hash);
+        }
+      }
+    }
+
+    // ---- element-level bindings (re-bound on every page swap) ----
+    input.addEventListener('input', () => {
+      activeIdx = 0;
+      render();
+    });
+
+    input.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowDown') {
+        ev.preventDefault();
+        activeIdx = flat.length ? (activeIdx + 1) % flat.length : 0;
+        paintActive();
+      } else if (ev.key === 'ArrowUp') {
+        ev.preventDefault();
+        activeIdx = flat.length ? (activeIdx - 1 + flat.length) % flat.length : 0;
+        paintActive();
+      } else if (ev.key === 'Enter') {
+        ev.preventDefault();
+        choose(flat[activeIdx], ev.metaKey || ev.ctrlKey);
+      } else if (ev.key === 'Tab') {
+        ev.preventDefault();
+        const chips = Array.from(chipsEl!.querySelectorAll<HTMLElement>('[data-chip]')).map((c) => c.dataset.chip!);
+        const at = chips.indexOf(activeGroup);
+        activeGroup = chips[(at + (ev.shiftKey ? -1 : 1) + chips.length) % chips.length] || 'all';
+        activeIdx = 0;
+        render();
+      }
+    });
+
+    chipsEl.addEventListener('click', (ev) => {
+      const chip = (ev.target as HTMLElement).closest<HTMLElement>('[data-chip]');
+      if (!chip) return;
+      activeGroup = chip.dataset.chip || 'all';
+      activeIdx = 0;
+      render();
+      input!.focus();
+    });
+
+    list.addEventListener('mousemove', (ev) => {
+      const item = (ev.target as HTMLElement).closest<HTMLElement>('.cmdk-item');
+      if (!item) return;
+      const idx = Number(item.dataset.idx);
+      if (idx !== activeIdx) {
+        activeIdx = idx;
+        paintActive(false);
+      }
+    });
+
+    list.addEventListener('click', (ev) => {
+      const item = (ev.target as HTMLElement).closest<HTMLElement>('.cmdk-item');
+      if (!item) return;
+      choose(flat[Number(item.dataset.idx)], ev.metaKey || ev.ctrlKey);
+    });
+
+    root.querySelectorAll('[data-cmdk-close]').forEach((el) => el.addEventListener('click', close));
+    document.querySelectorAll('[data-cmdk-open]').forEach((el) =>
+      el.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        open();
+      })
+    );
+
+    // ---- document-level hotkeys (bound once, resolved through window hooks) ----
+    w.__cmdkOpen = open;
+    w.__cmdkClose = close;
+    w.__cmdkIsOpen = () => !root!.hidden;
+
+    if (!w.__cmdkKeysBound) {
+      w.__cmdkKeysBound = true;
+      document.addEventListener('keydown', (ev) => {
+        const isOpen = w.__cmdkIsOpen?.();
+        if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 'k') {
+          ev.preventDefault();
+          isOpen ? w.__cmdkClose?.() : w.__cmdkOpen?.();
+          return;
+        }
+        if (isOpen) {
+          if (ev.key === 'Escape') {
+            ev.preventDefault();
+            w.__cmdkClose?.();
+          }
+          return;
+        }
+        if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.isComposing) return;
+        const t = ev.target as HTMLElement | null;
+        if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+        if (document.documentElement.classList.contains('menu-open')) return;
+        if (ev.key === '/') {
+          ev.preventDefault();
+          w.__cmdkOpen?.('');
+        } else if (ev.key.length === 1 && /[\p{L}\p{N}?]/u.test(ev.key)) {
+          ev.preventDefault();
+          w.__cmdkOpen?.(ev.key === '?' ? '' : ev.key);
+        }
+      });
+    }
+  }
+
+  document.addEventListener('astro:page-load', initCommandPalette);
+</script>

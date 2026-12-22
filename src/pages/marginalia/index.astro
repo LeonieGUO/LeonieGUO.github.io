@@ -1,0 +1,669 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteConfig } from '../../data/site';
+import { withBase } from '../../utils/paths';
+import { TOPIC_TAGS, classifyTags } from '../../utils/tags';
+import readingNotes from '../../data/douban/reading-notes.json';
+import statuses from '../../data/douban/statuses.json';
+import moments from '../../data/moments.json';
+import booksData from '../../data/douban/books.json';
+import Odometer from '../../components/Odometer.astro';
+
+const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const essayItems = posts.map((post) => {
+  const iso = post.data.date.toISOString().slice(0, 10);
+  return {
+    type: post.data.category === 'Book Review' ? 'review' : 'thesis',
+    date: `${iso} 23:59:59`,
+    dateDisplay: iso.replace(/-/g, '.'),
+    category: post.data.category,
+    title: post.data.title,
+    summary: post.data.summary,
+    readingTime: post.data.readingTime,
+    href: withBase(`/marginalia/${post.id}`),
+    bookTitle: post.data.bookTitle || '',
+    bookAuthor: post.data.bookAuthor || '',
+    doubanBookUrl: post.data.doubanBookUrl || '',
+    goodreadsUrl: post.data.goodreadsUrl || '',
+    tags: classifyTags([post.data.title, post.data.bookTitle, post.data.summary], post.id),
+  };
+});
+
+const noteItems = readingNotes.map((n) => ({
+  type: 'note',
+  id: n.id,
+  date: n.date,
+  dateDisplay: n.dateDisplay,
+  category: 'Reading Note',
+  bookTitle: n.bookTitle,
+  title: n.title,
+  text: n.text,
+  doubanBookUrl: n.bookUrl,
+  goodreadsUrl: n.goodreadsUrl,
+  sourceUrl: n.noteUrl,
+  tags: classifyTags([n.bookTitle, n.title, n.text], n.id),
+}));
+
+const statusItems = statuses.map((s) => ({
+  type: 'status',
+  id: s.id,
+  date: s.date,
+  dateDisplay: s.dateDisplay,
+  category:
+    s.action === 'Repost'
+      ? 'Broadcast · Repost'
+      : s.action === 'Media Note'
+        ? 'Media Note'
+        : s.action === 'Review'
+          ? 'Review'
+          : 'Broadcast',
+  title: s.title,
+  text: s.text,
+  quotedAuthor: s.quotedAuthor,
+  quotedText: s.quotedText,
+  quotedUrl: s.quotedUrl,
+  attachmentUrl: s.attachmentUrl,
+  goodreadsUrl: s.goodreadsUrl,
+  sourceUrl: s.statusUrl,
+  tags: classifyTags([s.title, s.text, s.quotedText], s.id),
+}));
+
+const momentItems = moments.map((m) => ({
+  type: 'status',
+  id: m.id,
+  date: m.date,
+  dateDisplay: m.dateDisplay,
+  category: m.category || 'Journal Note',
+  title: m.title || '',
+  text: m.text,
+  quotedAuthor: '',
+  quotedText: '',
+  quotedUrl: '',
+  attachmentUrl: '',
+  goodreadsUrl: '',
+  sourceUrl: '',
+  tags: classifyTags([m.title, m.text], m.id),
+}));
+
+const taggedBooks = booksData.books.map((b: any) => ({
+  ...b,
+  tags: classifyTags([b.title, b.pub, b.comment]),
+}));
+
+const unifiedTimeline = [...essayItems, ...noteItems, ...statusItems, ...momentItems].sort((a, b) =>
+  b.date.localeCompare(a.date)
+);
+
+const availableYears = Array.from(
+  new Set([
+    ...unifiedTimeline.map((item) => item.date.slice(0, 4)),
+    ...booksData.books.map((b) => b.date.slice(0, 4)),
+  ])
+)
+  .filter((y) => /^\d{4}$/.test(y))
+  .sort((a, b) => b.localeCompare(a));
+
+const tagCounts: Record<string, number> = {};
+for (const item of unifiedTimeline) {
+  for (const tg of item.tags || []) {
+    tagCounts[tg] = (tagCounts[tg] || 0) + 1;
+  }
+}
+
+const orderedTags = TOPIC_TAGS.map((t) => ({
+  id: t.id,
+  label: t.label,
+  en: t.en,
+  count: tagCounts[t.id] || 0,
+})).filter((t) => t.count > 0);
+
+const archivePayload = {
+  timeline: unifiedTimeline,
+  books: taggedBooks,
+  tags: orderedTags.map((t) => ({ id: t.id, label: t.label, en: t.en })),
+  counts: {
+    all: unifiedTimeline.length,
+    reviews: essayItems.length,
+    notes: noteItems.length,
+    statuses: statusItems.length + momentItems.length,
+    books: booksData.totalCount,
+    read: booksData.readCount,
+    reading: booksData.readingCount,
+  },
+};
+
+// Pre-render the first 12 items for instant SSR / no-JS fallback
+const initialItems = unifiedTimeline.slice(0, 12);
+---
+
+<BaseLayout title={`Marginalia — ${siteConfig.name}`}>
+  <section id="top" class="frame page-hero">
+    <p class="eyebrow">03 — Marginalia</p>
+    <h1 class="page-title">
+      Reading &amp; <span class="serif-accent">marginalia</span><span class="dot">.</span>
+    </h1>
+    <p class="page-lead">
+      Chronological archive of thesis notes, book reviews, reading annotations, broadcasts, and books read — cross-linked to Douban &amp; Goodreads.
+    </p>
+    <div style="margin-top: 24px;">
+      <a class="editorial-link" href={siteConfig.doubanUrl} target="_blank" rel="noopener noreferrer">
+        <span>Douban profile (ESAurora0726)</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="subpage-section archive-section">
+    <div class="frame">
+      <!-- Category Filter Tabs + Search -->
+      <div class="archive-controls">
+        <div class="archive-tabs" role="tablist" aria-label="Writing archive categories">
+          <button type="button" class="archive-tab is-active" role="tab" aria-selected="true" data-tab="all">
+            All <span class="tab-count"><Odometer value={archivePayload.counts.all} /></span>
+          </button>
+          <button type="button" class="archive-tab" role="tab" aria-selected="false" data-tab="reviews">
+            Thesis &amp; Reviews <span class="tab-count"><Odometer value={archivePayload.counts.reviews} /></span>
+          </button>
+          <button type="button" class="archive-tab" role="tab" aria-selected="false" data-tab="notes">
+            Reading Notes <span class="tab-count"><Odometer value={archivePayload.counts.notes} /></span>
+          </button>
+          <button type="button" class="archive-tab" role="tab" aria-selected="false" data-tab="statuses">
+            Notes &amp; Broadcasts <span class="tab-count"><Odometer value={archivePayload.counts.statuses} /></span>
+          </button>
+          <button type="button" class="archive-tab" role="tab" aria-selected="false" data-tab="books">
+            Reading List <span class="tab-count"><Odometer value={archivePayload.counts.books} /></span>
+          </button>
+        </div>
+
+        <div class="archive-toolbar">
+          <div class="toolbar-filters">
+            <div class="book-subfilters" data-book-subfilters hidden>
+              <button type="button" class="subfilter-btn is-active" data-book-status="all">
+                All ({archivePayload.counts.books})
+              </button>
+              <button type="button" class="subfilter-btn" data-book-status="read">
+                Read ({archivePayload.counts.read})
+              </button>
+              <button type="button" class="subfilter-btn" data-book-status="reading">
+                Currently Reading ({archivePayload.counts.reading})
+              </button>
+            </div>
+
+            <div class="year-filters" role="group" aria-label="Filter by year">
+              <button type="button" class="year-btn is-active" data-year="all">All Years</button>
+              {availableYears.map((yr) => (
+                <button type="button" class="year-btn" data-year={yr}>
+                  {yr}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <label class="archive-search-wrap">
+            <span class="sr-only">Filter archive</span>
+            <input
+              type="search"
+              class="archive-search"
+              data-archive-search
+              placeholder="Search title, book, tag, or keyword…"
+              autocomplete="off"
+            />
+          </label>
+        </div>
+
+        <div class="tag-filters" role="group" aria-label="Filter by topic tag" data-tag-filters>
+          <button type="button" class="tag-filter-btn is-active" data-tag-filter="all">
+            <span>All Topics</span>
+          </button>
+          {orderedTags.map((t) => (
+            <button type="button" class="tag-filter-btn" data-tag-filter={t.id} title={t.en}>
+              <span class="tag-hash" aria-hidden="true">#</span>
+              <span>{t.label}</span>
+              <span class="tag-btn-count" data-tag-count={t.id}>{t.count}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <p class="archive-status-line" data-archive-status>
+        Showing newest first · {archivePayload.counts.all} entries
+      </p>
+
+      <!-- Stream Container (SSR initial slice, enhanced seamlessly by client script) -->
+      <div class="archive-feed" data-archive-feed>
+        {initialItems.map((item) => (
+          <article class="feed-entry">
+            <div class="feed-meta-col">
+              <time class="feed-date">{item.dateDisplay}</time>
+              <span class="feed-kind">{item.category}</span>
+            </div>
+            <div class="feed-body-col">
+              {'href' in item && item.href ? (
+                <>
+                  <a class="feed-title-link" href={item.href}>
+                    {item.title}
+                    <span class="arrow" aria-hidden="true">↗</span>
+                  </a>
+                  {item.bookTitle && (
+                    <p class="feed-book-ref">
+                      《{item.bookTitle}》{item.bookAuthor ? ` · ${item.bookAuthor}` : ''}
+                    </p>
+                  )}
+                  <p class="feed-text">{item.summary}</p>
+                </>
+              ) : (
+                <>
+                  {'bookTitle' in item && item.bookTitle && (
+                    <p class="feed-book-ref">
+                      《{item.bookTitle}》{item.title ? ` · ${item.title}` : ''}
+                    </p>
+                  )}
+                  {!('bookTitle' in item && item.bookTitle) && item.title && (
+                    <p class="feed-entry-heading">{item.title}</p>
+                  )}
+                  {'text' in item && item.text && <p class="feed-text">{item.text}</p>}
+                </>
+              )}
+              <div class="ext-links">
+                {'doubanBookUrl' in item && item.doubanBookUrl && (
+                  <a class="ext-chip" href={item.doubanBookUrl} target="_blank" rel="noopener noreferrer">
+                    Douban ↗
+                  </a>
+                )}
+                {'goodreadsUrl' in item && item.goodreadsUrl && (
+                  <a class="ext-chip" href={item.goodreadsUrl} target="_blank" rel="noopener noreferrer">
+                    Goodreads ↗
+                  </a>
+                )}
+              </div>
+              {item.tags && item.tags.length > 0 && (
+                <div class="entry-tags" aria-label="Topics">
+                  {item.tags.map((tg) => (
+                    <button type="button" class="entry-tag" data-tag-click={tg}>
+                      <span class="tag-hash" aria-hidden="true">#</span>{tg}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="archive-more-wrap" data-archive-more-wrap hidden>
+        <button type="button" class="archive-more-btn" data-archive-more>
+          Load more entries
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script
+    type="application/json"
+    id="writing-archive-data"
+    set:html={JSON.stringify(archivePayload).replace(/</g, '\\u003c')}
+  ></script>
+
+  <script>
+    function escapeHtml(str: string): string {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatParagraphs(text: string): string {
+      return escapeHtml(text)
+        .replace(/\n{2,}/g, '<br /><br />')
+        .replace(/\n/g, '<br />');
+    }
+
+    function renderStars(n: number): string {
+      if (!n) return '';
+      return '★'.repeat(n) + '☆'.repeat(5 - n);
+    }
+
+    function initWritingArchive() {
+      const dataEl = document.getElementById('writing-archive-data');
+      const feedEl = document.querySelector<HTMLElement>('[data-archive-feed]');
+      const statusEl = document.querySelector<HTMLElement>('[data-archive-status]');
+      const moreWrap = document.querySelector<HTMLElement>('[data-archive-more-wrap]');
+      const moreBtn = document.querySelector<HTMLButtonElement>('[data-archive-more]');
+      const searchInput = document.querySelector<HTMLInputElement>('[data-archive-search]');
+      const bookSubfilters = document.querySelector<HTMLElement>('[data-book-subfilters]');
+      const tabButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tab]'));
+      const subfilterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-book-status]'));
+      const yearButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-year]'));
+      const tagButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tag-filter]'));
+
+      if (!dataEl || !feedEl || !statusEl || !moreWrap || !moreBtn || !searchInput) return;
+
+      const payload = JSON.parse(dataEl.textContent || '{}');
+      const PAGE_SIZE = 30;
+
+      const params = new URLSearchParams(window.location.search);
+      const initialTab = params.get('tab');
+      const initialYear = params.get('year');
+      const initialTag = params.get('tag');
+      const validTabs = new Set(['all', 'reviews', 'notes', 'statuses', 'books']);
+      const validTags = new Set<string>((payload.tags || []).map((t: any) => t.id));
+      let activeTab = initialTab && validTabs.has(initialTab) ? initialTab : 'all';
+      let activeYear = initialYear && /^\d{4}$/.test(initialYear) ? initialYear : 'all';
+      let activeTag = initialTag && validTags.has(initialTag) ? initialTag : 'all';
+      let activeBookStatus = 'all';
+      let query = params.get('q') || '';
+      if (query) searchInput.value = query;
+      let visibleLimit = PAGE_SIZE;
+
+      function getBaseScopeItems() {
+        const q = query.trim().toLowerCase();
+        if (activeTab === 'books') {
+          return (payload.books || []).filter((b: any) => {
+            if (activeBookStatus !== 'all' && b.status !== activeBookStatus) return false;
+            if (activeYear !== 'all' && !(b.date || '').startsWith(activeYear)) return false;
+            if (!q) return true;
+            return (
+              (b.title || '').toLowerCase().includes(q) ||
+              (b.pub || '').toLowerCase().includes(q) ||
+              (b.comment || '').toLowerCase().includes(q) ||
+              (b.tags || []).join(' ').toLowerCase().includes(q)
+            );
+          });
+        }
+
+        return (payload.timeline || []).filter((item: any) => {
+          if (activeTab === 'reviews' && item.type !== 'review' && item.type !== 'thesis') return false;
+          if (activeTab === 'notes' && item.type !== 'note') return false;
+          if (activeTab === 'statuses' && item.type !== 'status') return false;
+          if (activeYear !== 'all' && !(item.date || '').startsWith(activeYear)) return false;
+          if (!q) return true;
+          const haystack = [
+            item.title,
+            item.bookTitle,
+            item.bookAuthor,
+            item.summary,
+            item.text,
+            item.quotedText,
+            item.category,
+            ...(item.tags || []),
+          ]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase();
+          return haystack.includes(q);
+        });
+      }
+
+      function getFilteredItems() {
+        const base = getBaseScopeItems();
+        if (activeTag === 'all') return base;
+        return base.filter((item: any) => Array.isArray(item.tags) && item.tags.includes(activeTag));
+      }
+
+      function renderTagsRow(tags: string[] | undefined): string {
+        if (!tags || tags.length === 0) return '';
+        return `<div class="entry-tags" aria-label="Topics">${tags
+          .map(
+            (tg) =>
+              `<button type="button" class="entry-tag${tg === activeTag ? ' is-active' : ''}" data-tag-click="${escapeHtml(tg)}"><span class="tag-hash" aria-hidden="true">#</span>${escapeHtml(tg)}</button>`
+          )
+          .join('')}</div>`;
+      }
+
+      function renderTimelineEntry(item: any): string {
+        const isEssay = item.type === 'review' || item.type === 'thesis';
+        const rawBody = isEssay ? item.summary : item.text || '';
+        const isLong = !isEssay && rawBody.length > 260;
+
+        let bodyHtml = '';
+        if (isEssay) {
+          bodyHtml += `<a class="feed-title-link" href="${escapeHtml(item.href)}">${escapeHtml(item.title)} <span class="arrow" aria-hidden="true">↗</span></a>`;
+          if (item.bookTitle) {
+            bodyHtml += `<p class="feed-book-ref">《${escapeHtml(item.bookTitle)}》${item.bookAuthor ? ` · ${escapeHtml(item.bookAuthor)}` : ''}</p>`;
+          }
+          if (item.summary) {
+            bodyHtml += `<p class="feed-text">${escapeHtml(item.summary)}</p>`;
+          }
+        } else {
+          if (item.bookTitle) {
+            bodyHtml += `<p class="feed-book-ref">《${escapeHtml(item.bookTitle)}》${item.title ? ` · ${escapeHtml(item.title)}` : ''}</p>`;
+          } else if (item.title) {
+            bodyHtml += `<p class="feed-entry-heading">${escapeHtml(item.title)}</p>`;
+          }
+          if (rawBody) {
+            bodyHtml += `<div class="feed-text${isLong ? ' is-clamped' : ''}" data-expandable>${formatParagraphs(rawBody)}</div>`;
+            if (isLong) {
+              bodyHtml += `<button type="button" class="expand-toggle" data-expand-btn>Read full note ↓</button>`;
+            }
+          }
+          if (item.quotedText) {
+            bodyHtml += `<blockquote class="feed-quote">${
+              item.quotedAuthor ? `<span class="feed-quote-author">${escapeHtml(item.quotedAuthor)}</span>` : ''
+            }<p>${formatParagraphs(item.quotedText)}</p></blockquote>`;
+          }
+        }
+
+        const chips: string[] = [];
+        if (item.doubanBookUrl) {
+          chips.push(`<a class="ext-chip" href="${escapeHtml(item.doubanBookUrl)}" target="_blank" rel="noopener noreferrer">Douban ↗</a>`);
+        }
+        if (item.goodreadsUrl) {
+          chips.push(`<a class="ext-chip" href="${escapeHtml(item.goodreadsUrl)}" target="_blank" rel="noopener noreferrer">Goodreads ↗</a>`);
+        }
+        if (item.attachmentUrl && item.attachmentUrl !== item.doubanBookUrl) {
+          chips.push(`<a class="ext-chip" href="${escapeHtml(item.attachmentUrl)}" target="_blank" rel="noopener noreferrer">Link ↗</a>`);
+        }
+        if (item.sourceUrl) {
+          chips.push(`<a class="ext-chip is-muted" href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">Douban Post ↗</a>`);
+        }
+        if (chips.length > 0) {
+          bodyHtml += `<div class="ext-links">${chips.join('')}</div>`;
+        }
+        bodyHtml += renderTagsRow(item.tags);
+
+        return `
+          <article class="feed-entry">
+            <div class="feed-meta-col">
+              <time class="feed-date">${escapeHtml(item.dateDisplay)}</time>
+              <span class="feed-kind">${escapeHtml(item.category)}</span>
+            </div>
+            <div class="feed-body-col">${bodyHtml}</div>
+          </article>
+        `;
+      }
+
+      function renderBookEntry(book: any): string {
+        const statusLabel = book.status === 'read' ? 'Read' : 'Reading';
+        const stars = renderStars(book.rating);
+        return `
+          <article class="feed-entry book-entry">
+            <div class="feed-meta-col">
+              <time class="feed-date">${escapeHtml(book.dateDisplay)}</time>
+              <span class="feed-kind${book.status === 'read' ? ' is-gold' : ''}">${statusLabel}</span>
+              ${stars ? `<span class="book-stars" aria-label="${book.rating} out of 5 stars">${stars}</span>` : ''}
+            </div>
+            <div class="feed-body-col">
+              <h3 class="book-title-heading">${escapeHtml(book.title)}</h3>
+              ${book.pub ? `<p class="book-pub">${escapeHtml(book.pub)}</p>` : ''}
+              ${book.comment ? `<p class="feed-text book-comment">${formatParagraphs(book.comment)}</p>` : ''}
+              <div class="ext-links">
+                <a class="ext-chip" href="${escapeHtml(book.doubanUrl)}" target="_blank" rel="noopener noreferrer">Douban ↗</a>
+                <a class="ext-chip" href="${escapeHtml(book.goodreadsUrl)}" target="_blank" rel="noopener noreferrer">Goodreads ↗</a>
+              </div>
+              ${renderTagsRow(book.tags)}
+            </div>
+          </article>
+        `;
+      }
+
+      function render() {
+        tabButtons.forEach((btn) => {
+          const isCurrent = btn.dataset.tab === activeTab;
+          btn.classList.toggle('is-active', isCurrent);
+          btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+        });
+
+        if (bookSubfilters) {
+          bookSubfilters.hidden = activeTab !== 'books';
+        }
+        subfilterButtons.forEach((btn) => {
+          btn.classList.toggle('is-active', btn.dataset.bookStatus === activeBookStatus);
+        });
+        yearButtons.forEach((btn) => {
+          btn.classList.toggle('is-active', btn.dataset.year === activeYear);
+        });
+
+        // Update live per-tag counts for the active tab/year/search scope
+        const baseItems = getBaseScopeItems();
+        const liveTagCounts: Record<string, number> = {};
+        for (const it of baseItems) {
+          for (const tg of it.tags || []) {
+            liveTagCounts[tg] = (liveTagCounts[tg] || 0) + 1;
+          }
+        }
+        tagButtons.forEach((btn) => {
+          const id = btn.dataset.tagFilter || 'all';
+          btn.classList.toggle('is-active', id === activeTag);
+          if (id !== 'all') {
+            const cnt = liveTagCounts[id] || 0;
+            const countEl = btn.querySelector<HTMLElement>('[data-tag-count]');
+            if (countEl) countEl.textContent = String(cnt);
+            btn.classList.toggle('is-empty', cnt === 0 && id !== activeTag);
+          }
+        });
+
+        const filtered = getFilteredItems();
+        const slice = filtered.slice(0, visibleLimit);
+
+        if (filtered.length === 0) {
+          statusEl!.textContent = activeTag !== 'all' ? `No matching entries under #${activeTag}.` : 'No matching entries found.';
+          feedEl!.innerHTML = `<p class="archive-empty">No entries match your current filter.</p>`;
+          moreWrap!.hidden = true;
+          return;
+        }
+
+        const tagSuffix = activeTag !== 'all' ? ` · #${activeTag}` : '';
+        statusEl!.textContent = `Showing ${slice.length} of ${filtered.length} ${
+          activeTab === 'books' ? 'books' : 'entries'
+        }${tagSuffix} · reverse chronological`;
+
+        feedEl!.innerHTML =
+          activeTab === 'books'
+            ? slice.map(renderBookEntry).join('')
+            : slice.map(renderTimelineEntry).join('');
+
+        const remaining = filtered.length - slice.length;
+        if (remaining > 0) {
+          moreWrap!.hidden = false;
+          moreBtn!.textContent = `Load ${Math.min(PAGE_SIZE, remaining)} more (${remaining} remaining)`;
+        } else {
+          moreWrap!.hidden = true;
+        }
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.dataset.tab || 'all';
+          visibleLimit = PAGE_SIZE;
+          const url = new URL(window.location.href);
+          if (activeTab === 'all') {
+            url.searchParams.delete('tab');
+          } else {
+            url.searchParams.set('tab', activeTab);
+          }
+          window.history.replaceState({}, '', url.toString());
+          render();
+        });
+      });
+
+      subfilterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeBookStatus = btn.dataset.bookStatus || 'all';
+          visibleLimit = PAGE_SIZE;
+          render();
+        });
+      });
+
+      yearButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeYear = btn.dataset.year || 'all';
+          visibleLimit = PAGE_SIZE;
+          const url = new URL(window.location.href);
+          if (activeYear === 'all') {
+            url.searchParams.delete('year');
+          } else {
+            url.searchParams.set('year', activeYear);
+          }
+          window.history.replaceState({}, '', url.toString());
+          render();
+        });
+      });
+
+      searchInput.addEventListener('input', () => {
+        query = searchInput.value;
+        visibleLimit = PAGE_SIZE;
+        const url = new URL(window.location.href);
+        if (query.trim()) {
+          url.searchParams.set('q', query.trim());
+        } else {
+          url.searchParams.delete('q');
+        }
+        window.history.replaceState({}, '', url.toString());
+        render();
+      });
+
+      moreBtn.addEventListener('click', () => {
+        visibleLimit += PAGE_SIZE;
+        render();
+      });
+
+      function setActiveTag(nextTag: string) {
+        activeTag = nextTag;
+        visibleLimit = PAGE_SIZE;
+        const url = new URL(window.location.href);
+        if (activeTag === 'all') {
+          url.searchParams.delete('tag');
+        } else {
+          url.searchParams.set('tag', activeTag);
+        }
+        window.history.replaceState({}, '', url.toString());
+        render();
+      }
+
+      tagButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const clicked = btn.dataset.tagFilter || 'all';
+          setActiveTag(clicked !== 'all' && clicked === activeTag ? 'all' : clicked);
+        });
+      });
+
+      feedEl.addEventListener('click', (event) => {
+        const target = event.target as HTMLElement | null;
+        const tagBtn = target?.closest<HTMLButtonElement>('[data-tag-click]');
+        if (tagBtn) {
+          const tg = tagBtn.dataset.tagClick || 'all';
+          setActiveTag(tg === activeTag ? 'all' : tg);
+          document.querySelector('.archive-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        const btn = target?.closest<HTMLButtonElement>('[data-expand-btn]');
+        if (!btn) return;
+        const textBox = btn.previousElementSibling as HTMLElement | null;
+        if (!textBox) return;
+        const expanded = !textBox.classList.contains('is-clamped');
+        textBox.classList.toggle('is-clamped', expanded);
+        btn.textContent = expanded ? 'Read full note ↓' : 'Collapse ↑';
+      });
+
+      render();
+    }
+
+    document.addEventListener('astro:page-load', initWritingArchive);
+  </script>
+</BaseLayout>

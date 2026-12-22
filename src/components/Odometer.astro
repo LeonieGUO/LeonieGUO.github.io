@@ -1,0 +1,33 @@
+---
+/**
+ * Rolling odometer digits (Bencho-style counter). Each digit column rolls
+ * from 0 to its target once scrolled into view. Without JS / with reduced
+ * motion the final number is shown immediately.
+ */
+interface Props {
+  value: number | string;
+  class?: string;
+}
+
+const { value, class: className } = Astro.props;
+const chars = String(value).split('');
+---
+
+<span class:list={['odometer', className]} data-odometer aria-label={String(value)} role="text">
+  {
+    chars.map((ch, i) =>
+      /\d/.test(ch) ? (
+        <span class="odo-digit" style={`--d:${ch};--i:${i}`} aria-hidden="true">
+          <span class="odo-ghost">{ch}</span>
+          <span class="odo-strip">
+            {Array.from({ length: 10 }, (_, n) => (
+              <span>{n}</span>
+            ))}
+          </span>
+        </span>
+      ) : (
+        <span aria-hidden="true">{ch}</span>
+      )
+    )
+  }
+</span>
