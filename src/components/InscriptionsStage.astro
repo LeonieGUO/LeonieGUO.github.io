@@ -9,7 +9,9 @@
 import { siteConfig } from '../data/site';
 
 const tibetanLines = siteConfig.tibetanEpigraph;
+const tangutLines = siteConfig.tangutEpigraph;
 const mottos = siteConfig.chineseEpigraphs;
+const totalCards = 2 + mottos.length;
 
 const spineSnippet = (text: string) => {
   const clean = text.replace(/[「」]/g, '');
@@ -96,10 +98,50 @@ const spineSnippet = (text: string) => {
         </div>
       </article>
 
-      <!-- Cards 1–3: Classical Chinese Mottos with Bencho Optical Glass Bubble Loupe -->
+      <!-- Card 1: Tangut Verse with Optical Glass Bubble Loupe -->
+      <article
+        class="insc-card is-tangut"
+        data-insc-card="1"
+        data-tilt-rest="3.2"
+        tabindex="0"
+        aria-label="Tangut epigraph"
+      >
+        <div class="insc-card-shell" data-insc-shell>
+          <div class="insc-sheen" aria-hidden="true"></div>
+
+          <div class="insc-body insc-loupe-stage" data-loupe-stage>
+            <div class="insc-loupe-base" data-loupe-base>
+              <div class="insc-meta-row">
+                <span class="insc-card-idx">02</span>
+              </div>
+              <blockquote class="insc-tangut-verse" lang="txg">
+                {tangutLines.map((line) => (
+                  <span class="tangut-line">{line}</span>
+                ))}
+              </blockquote>
+            </div>
+
+            <div class="insc-loupe" data-loupe aria-hidden="true">
+              <div class="insc-loupe-mirror" data-loupe-mirror>
+                <div class="insc-meta-row">
+                  <span class="insc-card-idx">02</span>
+                </div>
+                <blockquote class="insc-tangut-verse is-magnified" lang="txg">
+                  {tangutLines.map((line) => (
+                    <span class="tangut-line">{line}</span>
+                  ))}
+                </blockquote>
+              </div>
+              <div class="insc-loupe-rim"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cards 2–4: Classical Chinese Mottos with Bencho Optical Glass Bubble Loupe -->
       {mottos.map((item, idx) => {
-        const cardIndex = idx + 1;
-        const rests = ['3.6', '-2.4', '-3.8'];
+        const cardIndex = idx + 2;
+        const rests = ['-2.6', '2.8', '-3.6'];
         return (
           <article
             class:list={['insc-card', 'is-motto', { 'is-emphasis': item.emphasis }, { 'is-long': item.text.length > 60 }]}
@@ -152,11 +194,12 @@ const spineSnippet = (text: string) => {
         </svg>
       </button>
 
-      <div class="insc-rail" data-insc-rail>
+      <div class="insc-rail" data-insc-rail style={`--n: ${totalCards};`}>
         <div class="insc-rail-stops">
           <button type="button" class="insc-dot-btn is-active" data-deck-jump="0">01</button>
+          <button type="button" class="insc-dot-btn" data-deck-jump="1">02</button>
           {mottos.map((m, idx) => (
-            <button type="button" class="insc-dot-btn" data-deck-jump={String(idx + 1)}>
+            <button type="button" class="insc-dot-btn" data-deck-jump={String(idx + 2)}>
               {m.index}
             </button>
           ))}
@@ -190,7 +233,7 @@ const spineSnippet = (text: string) => {
       const deckDots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-deck-jump]'));
       const deckSteps = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-deck-step]'));
       const railNeedle = root.querySelector<HTMLElement>('[data-insc-needle]');
-      if (!viewport || !track || cards.length !== 4) return;
+      if (!viewport || !track || cards.length < 2) return;
 
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const N = cards.length;
@@ -203,7 +246,7 @@ const spineSnippet = (text: string) => {
 
       // ---- 1. Accordion Spring Physics (Open + Reach + Bounce) ----
       const accWeights = cards.map((_, i) => (i === 0 ? 4.2 : i === 1 ? 1.25 : 0.85));
-      const accVel = [0, 0, 0, 0];
+      const accVel = cards.map(() => 0);
 
       // ---- 2. Carousel 3D Ring Physics (Drag + Throw + Settle) ----
       let ringPos = 0; // continuous cyclic index (0..N)

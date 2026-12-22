@@ -1518,9 +1518,26 @@ button {
   will-change: transform;
 }
 
-.insc-card .insc-motto-text.is-magnified {
+.insc-card .insc-motto-text.is-magnified,
+.insc-card .insc-tangut-verse.is-magnified {
   color: var(--accent-soft);
   text-shadow: 0 0 22px rgba(231, 201, 138, 0.48);
+}
+
+.insc-tangut-verse {
+  margin: 0;
+  font-family: 'TangutN4694', 'Noto Serif TC', serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(24px, 2.7vw, 38px);
+  line-height: 1.78;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  text-shadow: 0 2px 20px rgba(9, 9, 11, 0.85);
+}
+
+.tangut-line {
+  display: block;
 }
 
 .insc-loupe-rim {
@@ -1639,13 +1656,13 @@ button {
 .insc-rail {
   display: flex;
   flex-direction: column;
-  width: 216px;
+  width: 260px;
   gap: 9px;
 }
 
 .insc-rail-stops {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(var(--n, 5), 1fr);
   align-items: baseline;
 }
 
@@ -1690,7 +1707,7 @@ button {
   position: absolute;
   top: -0.5px;
   left: 0;
-  width: 25%;
+  width: calc(100% / var(--n, 5));
   height: 2px;
   border-radius: 999px;
   background: linear-gradient(90deg, transparent 8%, var(--accent) 50%, transparent 92%);
@@ -1782,6 +1799,12 @@ button {
   .insc-tibetan-verse {
     font-size: clamp(19px, 5.2vw, 26px);
     line-height: 1.78;
+  }
+
+  .insc-tangut-verse {
+    font-size: clamp(20px, 6vw, 28px);
+    line-height: 1.72;
+    letter-spacing: 0.1em;
   }
 
   .insc-card.is-long .insc-motto-text {
