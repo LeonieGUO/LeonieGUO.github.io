@@ -4797,7 +4797,17 @@ html.cmdk-open {
   pointer-events: none;
 }
 
-/* ---------- 1. Curtain Wipe Transition ---------- */
+/* ---------- 1. Curtain Wipe Transition & First-Visit Exhibition Ceremony ---------- */
+html.is-curtain-hold main {
+  transform: scale(1.032);
+  transform-origin: center top;
+  transition: transform 0.95s var(--ease-expo);
+}
+
+html.is-curtain-reveal main {
+  transform: scale(1);
+}
+
 .curtain-stage {
   position: fixed;
   inset: 0;
@@ -4812,10 +4822,15 @@ html.cmdk-open {
   visibility: visible;
 }
 
+.curtain-stage.is-intro {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
 .curtain-under {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(179, 20, 30, 0.92) 0%, #b3141e 35%, #e7c98a 100%);
+  background: linear-gradient(180deg, rgba(179, 20, 30, 0.96) 0%, #b3141e 38%, #e7c98a 100%);
   transform-origin: bottom center;
   transform: scaleY(0);
   will-change: transform;
@@ -4825,8 +4840,9 @@ html.cmdk-open {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(60% 50% at 50% 45%, rgba(231, 201, 138, 0.08), transparent 72%),
-    #070709;
+    radial-gradient(54% 48% at 50% 46%, rgba(231, 201, 138, 0.095), transparent 72%),
+    radial-gradient(40% 34% at 50% 54%, rgba(179, 20, 30, 0.08), transparent 70%),
+    #060608;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -4835,8 +4851,246 @@ html.cmdk-open {
   transform-origin: bottom center;
   transform: scaleY(0);
   will-change: transform;
+  overflow: hidden;
 }
 
+.curtain-grid {
+  position: absolute;
+  inset: 0;
+  width: min(100%, var(--frame-max));
+  margin-inline: auto;
+  padding-inline: var(--frame-pad);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  pointer-events: none;
+}
+
+.curtain-grid span {
+  border-left: 1px solid rgba(231, 201, 138, 0.045);
+}
+
+.curtain-grid span:last-child {
+  border-right: 1px solid rgba(231, 201, 138, 0.045);
+}
+
+/* First-visit full archival ceremony layout */
+.curtain-ceremony {
+  position: absolute;
+  inset: 0;
+  width: min(100%, var(--frame-max));
+  margin-inline: auto;
+  padding: clamp(22px, 3vw, 40px) var(--frame-pad);
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+.curtain-stage.is-intro .curtain-ceremony {
+  display: flex;
+}
+
+.curtain-stage.is-intro .curtain-mark,
+.curtain-stage.is-intro .curtain-rule.is-route {
+  display: none;
+}
+
+.curtain-meta-top,
+.curtain-meta-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.55s var(--ease-out), transform 0.65s var(--ease-expo);
+}
+
+.curtain-stage.is-ceremony-ready .curtain-meta-top,
+.curtain-stage.is-ceremony-ready .curtain-meta-bottom {
+  opacity: 1;
+  transform: none;
+}
+
+.curtain-corner-meta,
+.curtain-skip-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244, 236, 227, 0.56);
+}
+
+.curtain-skip-hint {
+  color: rgba(231, 201, 138, 0.72);
+}
+
+.curtain-counter {
+  font-family: var(--mono);
+  font-size: clamp(13px, 1.3vw, 16px);
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.curtain-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.curtain-aperture {
+  position: relative;
+  width: clamp(134px, 15vw, 176px);
+  height: clamp(134px, 15vw, 176px);
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+}
+
+.curtain-aperture-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.curtain-ring-ghost {
+  stroke: rgba(244, 236, 227, 0.11);
+  stroke-width: 1;
+}
+
+.curtain-ring-draw {
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 10px rgba(231, 201, 138, 0.42));
+}
+
+.curtain-ring-inner {
+  stroke: rgba(231, 201, 138, 0.18);
+  stroke-width: 0.8;
+  stroke-dasharray: 2 5;
+}
+
+.curtain-script-stack {
+  position: relative;
+  width: 100%;
+  height: 60px;
+  display: grid;
+  place-items: center;
+}
+
+.curtain-script-item {
+  position: absolute;
+  color: var(--accent-soft);
+  opacity: 0;
+  filter: blur(6px);
+  transform: scale(0.92);
+  transition: opacity 0.34s var(--ease-out), filter 0.38s var(--ease-expo), transform 0.38s var(--ease-expo);
+  white-space: nowrap;
+  text-shadow: 0 0 24px rgba(231, 201, 138, 0.36);
+}
+
+.curtain-script-item.is-active {
+  opacity: 1;
+  filter: blur(0);
+  transform: scale(1);
+}
+
+.curtain-script-item.is-txg {
+  font-family: 'TangutN4694', serif;
+  font-size: clamp(28px, 3vw, 38px);
+  letter-spacing: 0.12em;
+}
+
+.curtain-script-item.is-bo {
+  font-family: var(--ume);
+  font-size: clamp(20px, 2.1vw, 26px);
+}
+
+.curtain-script-item.is-sa {
+  font-family: 'VyutpattiDevanagari', serif;
+  font-size: clamp(24px, 2.6vw, 32px);
+}
+
+.curtain-title-mask {
+  overflow: hidden;
+  padding-bottom: 4px;
+}
+
+.curtain-hero-title {
+  margin: 0;
+  font-family: var(--display-editorial);
+  font-size: clamp(48px, 6.4vw, 94px);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  transform: translateY(110%);
+  opacity: 0;
+  transition: transform 0.82s var(--ease-expo) 0.12s, opacity 0.6s var(--ease-out) 0.12s;
+}
+
+.curtain-stage.is-ceremony-ready .curtain-hero-title {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.curtain-hero-italic {
+  font-style: italic;
+  background: linear-gradient(180deg, #fffdf8 18%, #e7c98a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.curtain-hero-dot {
+  color: var(--seal-soft);
+  text-shadow: 0 0 20px var(--seal-glow);
+}
+
+.curtain-cjk-wrap {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.65s var(--ease-out) 0.28s, transform 0.72s var(--ease-expo) 0.28s;
+}
+
+.curtain-stage.is-ceremony-ready .curtain-cjk-wrap {
+  opacity: 1;
+  transform: none;
+}
+
+.curtain-cjk-svg {
+  height: clamp(28px, 3vw, 38px);
+  width: auto;
+  filter: drop-shadow(0 0 18px rgba(231, 201, 138, 0.24));
+}
+
+.curtain-subtitle {
+  margin: 2px 0 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.6s var(--ease-out) 0.36s, transform 0.7s var(--ease-expo) 0.36s;
+}
+
+.curtain-stage.is-ceremony-ready .curtain-subtitle {
+  opacity: 1;
+  transform: none;
+}
+
+/* Compact route-to-route crest */
 .curtain-mark {
   display: inline-flex;
   align-items: center;
@@ -4848,14 +5102,16 @@ html.cmdk-open {
   opacity: 0;
   transform: translateY(12px);
   transition: opacity 0.28s var(--ease-out), transform 0.36s var(--ease-expo);
+  z-index: 2;
 }
 
 .curtain-seal {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background-color: var(--seal);
-  box-shadow: 0 0 16px var(--seal-glow);
+  box-shadow: 0 0 14px var(--seal-glow);
+  flex-shrink: 0;
 }
 
 .curtain-sep {
@@ -4871,11 +5127,12 @@ html.cmdk-open {
 }
 
 .curtain-rule {
-  width: min(220px, 42vw);
+  width: min(240px, 46vw);
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--accent), transparent);
   transform: scaleX(0);
-  transition: transform 0.36s var(--ease-expo);
+  transition: transform 0.72s var(--ease-expo) 0.22s;
+  z-index: 2;
 }
 
 .curtain-stage.is-intro .curtain-under,
@@ -4884,12 +5141,7 @@ html.cmdk-open {
   transform: scaleY(1);
 }
 
-.curtain-stage.is-intro .curtain-mark {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.curtain-stage.is-intro .curtain-rule {
+.curtain-stage.is-ceremony-ready .curtain-rule {
   transform: scaleX(1);
 }
 
@@ -4911,7 +5163,7 @@ html.cmdk-open {
   transition-delay: 0.1s;
 }
 
-.curtain-stage.is-entering .curtain-rule {
+.curtain-stage.is-entering .curtain-rule.is-route {
   transform: scaleX(1);
   transition-delay: 0.12s;
 }
@@ -4919,18 +5171,34 @@ html.cmdk-open {
 .curtain-stage.is-lifting .curtain-panel {
   transform-origin: top center;
   transform: scaleY(0);
-  transition: transform 0.72s var(--ease-curtain);
+  transition: transform 0.76s var(--ease-curtain);
 }
 
 .curtain-stage.is-lifting .curtain-under {
   transform-origin: top center;
   transform: scaleY(0);
-  transition: transform 0.72s var(--ease-curtain) 0.07s;
+  transition: transform 0.76s var(--ease-curtain) 0.08s;
 }
 
+.curtain-stage.is-lifting .curtain-ceremony,
 .curtain-stage.is-lifting .curtain-mark {
   opacity: 0;
-  transform: translateY(-10px);
+  transform: translateY(-16px);
+  transition: opacity 0.28s var(--ease-out), transform 0.42s var(--ease-expo);
+}
+
+@media (max-width: 640px) {
+  .curtain-meta-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .curtain-corner-meta,
+  .curtain-skip-hint {
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+  }
 }
 
 /* ---------- 2. Fluid Mask Reveal (Organic Ink-Bloom Aperture) ---------- */

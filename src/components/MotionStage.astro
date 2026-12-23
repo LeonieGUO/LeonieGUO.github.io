@@ -1,11 +1,12 @@
 ---
 /**
  * Global Motion Stage:
- * 1. Curtain Wipe Transition (initial editorial reveal + Astro ClientRouter page sweeps)
+ * 1. First-Visit Archival Curtain Ceremony + Crisp Astro ClientRouter Curtain Wipes
  * 2. Difference-Blend Magnetic Editorial Cursor (mix-blend-mode: difference)
  * 3. Shared SVG Fluid-Ink Displacement Filter for organic Fluid Mask Reveals
  */
 import { siteConfig } from '../data/site';
+import GuoXiajieCalligraphy from './GuoXiajieCalligraphy.astro';
 ---
 
 <!-- Shared SVG Fluid Ink Edge Filter (used by fluid-mask reveals) -->
@@ -34,13 +35,66 @@ import { siteConfig } from '../data/site';
 <div class="curtain-stage" data-curtain-stage transition:persist="curtain-stage" aria-hidden="true">
   <div class="curtain-under" data-curtain-under></div>
   <div class="curtain-panel" data-curtain-panel>
-    <div class="curtain-mark">
+    <!-- Archival subtle vertical grid lines matching main page -->
+    <div class="curtain-grid" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- First-Visit Full Archival Exhibition Ceremony -->
+    <div class="curtain-ceremony" data-curtain-ceremony>
+      <div class="curtain-meta-top">
+        <span class="curtain-corner-meta">
+          <span class="curtain-seal" aria-hidden="true"></span>
+          <span>EDITION {siteConfig.year} · HAMBURG — NANJING</span>
+        </span>
+        <span class="curtain-counter" data-curtain-counter>000</span>
+      </div>
+
+      <div class="curtain-center">
+        <!-- SVG Aperture Ring + Cycling Tri-Script Philological Seal -->
+        <div class="curtain-aperture" aria-hidden="true">
+          <svg class="curtain-aperture-svg" viewBox="0 0 180 180" fill="none">
+            <circle class="curtain-ring-ghost" cx="90" cy="90" r="82" />
+            <circle class="curtain-ring-draw" data-curtain-ring cx="90" cy="90" r="82" />
+            <circle class="curtain-ring-inner" cx="90" cy="90" r="66" />
+          </svg>
+          <div class="curtain-script-stack" data-curtain-scripts>
+            <span class="curtain-script-item is-txg is-active" lang="txg">𗼇𗟲</span>
+            <span class="curtain-script-item is-bo" lang="bo">ཚིག་དོན་རིག་པ།</span>
+            <span class="curtain-script-item is-sa" lang="sa">व्युत्पत्ति</span>
+          </div>
+        </div>
+
+        <!-- Masked Monumental Display Title -->
+        <div class="curtain-title-mask">
+          <p class="curtain-hero-title">
+            Guo <span class="curtain-hero-italic">Xiajie</span><span class="curtain-hero-dot">.</span>
+          </p>
+        </div>
+
+        <div class="curtain-cjk-wrap" lang="zh-Hant">
+          <GuoXiajieCalligraphy class="curtain-cjk-svg" idPrefix="curtain" />
+        </div>
+
+        <div class="curtain-rule" aria-hidden="true"></div>
+
+        <p class="curtain-subtitle">{siteConfig.role}</p>
+      </div>
+
+      <div class="curtain-meta-bottom">
+        <span class="curtain-corner-meta">{siteConfig.affiliation}</span>
+        <span class="curtain-skip-hint">CLICK OR ESC TO ENTER ↘</span>
+      </div>
+    </div>
+
+    <!-- Compact Route-to-Route Transition Crest -->
+    <div class="curtain-mark" data-curtain-route-mark>
       <span class="curtain-seal" aria-hidden="true"></span>
       <span class="curtain-wordmark">{siteConfig.name}</span>
       <span class="curtain-sep" aria-hidden="true">·</span>
       <span class="curtain-cjk" lang="zh-Hant">{siteConfig.cjkName}</span>
     </div>
-    <div class="curtain-rule" aria-hidden="true"></div>
+    <div class="curtain-rule is-route" aria-hidden="true"></div>
   </div>
 </div>
 
@@ -60,9 +114,106 @@ import { siteConfig } from '../data/site';
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const curtainStage = document.querySelector<HTMLElement>('[data-curtain-stage]');
+    const counterEl = document.querySelector<HTMLElement>('[data-curtain-counter]');
+    const ringEl = document.querySelector<SVGCircleElement>('[data-curtain-ring]');
+    const scriptItems = Array.from(document.querySelectorAll<HTMLElement>('[data-curtain-scripts] .curtain-script-item'));
 
-    // ---- 1. Curtain Wipe: Initial Entrance + Astro ClientRouter Transitions ----
+    // ---- 1. First-Visit Archival Ceremony + Astro Route Curtain Wipe ----
     if (curtainStage) {
+      let introRaf = 0;
+      let liftTimer = 0;
+      let finishTimer = 0;
+      let introActive = false;
+
+      const finishIntro = () => {
+        if (!introActive) return;
+        introActive = false;
+        cancelAnimationFrame(introRaf);
+        window.clearTimeout(liftTimer);
+        window.clearTimeout(finishTimer);
+
+        if (counterEl) counterEl.textContent = '100';
+        document.documentElement.classList.add('is-curtain-reveal');
+        curtainStage.classList.add('is-lifting');
+
+        finishTimer = window.setTimeout(() => {
+          curtainStage.classList.remove('is-intro', 'is-lifting', 'is-ceremony-ready');
+          document.documentElement.classList.remove('is-curtain-hold', 'is-curtain-reveal');
+        }, 880);
+      };
+
+      const playFirstVisitCeremony = () => {
+        if (reduceMotion) return;
+        cancelAnimationFrame(introRaf);
+        window.clearTimeout(liftTimer);
+        window.clearTimeout(finishTimer);
+
+        introActive = true;
+        document.documentElement.classList.add('is-curtain-hold');
+        curtainStage.classList.remove('is-entering', 'is-lifting', 'is-ceremony-ready');
+        curtainStage.classList.add('is-intro');
+
+        // Reset script ring & counter
+        const circumference = 2 * Math.PI * 82;
+        if (ringEl) {
+          ringEl.style.strokeDasharray = `${circumference.toFixed(2)}`;
+          ringEl.style.strokeDashoffset = `${circumference.toFixed(2)}`;
+        }
+        if (counterEl) counterEl.textContent = '000';
+        scriptItems.forEach((el, i) => el.classList.toggle('is-active', i === 0));
+
+        // Kick off staggered reveal on next paint
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            curtainStage.classList.add('is-ceremony-ready');
+          });
+        });
+
+        const DURATION = 1650;
+        const start = performance.now();
+
+        const tickIntro = (now: number) => {
+          if (!introActive) return;
+          const raw = Math.min(1, (now - start) / DURATION);
+          // Smooth editorial ease-in-out curve
+          const eased = raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2;
+
+          if (counterEl) {
+            counterEl.textContent = String(Math.round(eased * 100)).padStart(3, '0');
+          }
+          if (ringEl) {
+            ringEl.style.strokeDashoffset = `${(circumference * (1 - eased)).toFixed(2)}`;
+          }
+
+          // Cycle Tangut -> Tibetan -> Sanskrit across the progress arc
+          const activeScript = raw < 0.34 ? 0 : raw < 0.68 ? 1 : 2;
+          scriptItems.forEach((el, idx) => el.classList.toggle('is-active', idx === activeScript));
+
+          if (raw < 1) {
+            introRaf = requestAnimationFrame(tickIntro);
+          } else {
+            liftTimer = window.setTimeout(finishIntro, 180);
+          }
+        };
+
+        introRaf = requestAnimationFrame(tickIntro);
+      };
+
+      // Allow instant dismiss on click or Escape during first-visit ceremony
+      curtainStage.addEventListener('click', () => {
+        if (introActive) finishIntro();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (introActive && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          finishIntro();
+        }
+      });
+
+      // Expose replay hook (used by Footer colophon "Replay intro" & ?intro=1)
+      win.__replayIntroCurtain = playFirstVisitCeremony;
+
+      const forceIntro = new URLSearchParams(window.location.search).get('intro') === '1';
       const hasVisited = (() => {
         try {
           return sessionStorage.getItem('xiajie_curtain_seen') === '1';
@@ -71,19 +222,13 @@ import { siteConfig } from '../data/site';
         }
       })();
 
-      if (!reduceMotion && !hasVisited) {
-        curtainStage.classList.add('is-intro');
+      if (!reduceMotion && (forceIntro || !hasVisited)) {
         try {
           sessionStorage.setItem('xiajie_curtain_seen', '1');
         } catch {
           /* ignore */
         }
-        window.setTimeout(() => {
-          curtainStage.classList.add('is-lifting');
-          window.setTimeout(() => {
-            curtainStage.classList.remove('is-intro', 'is-lifting');
-          }, 860);
-        }, 380);
+        playFirstVisitCeremony();
       }
 
       if (!reduceMotion) {
@@ -95,12 +240,14 @@ import { siteConfig } from '../data/site';
 
           ev.loader = async () => {
             window.clearTimeout(curtainTimer);
-            curtainStage.classList.remove('is-lifting', 'is-intro');
+            introActive = false;
+            cancelAnimationFrame(introRaf);
+            curtainStage.classList.remove('is-lifting', 'is-intro', 'is-ceremony-ready');
             curtainStage.classList.add('is-entering');
 
             await Promise.all([
               originalLoader(),
-              new Promise<void>((resolve) => window.setTimeout(resolve, 360)),
+              new Promise<void>((resolve) => window.setTimeout(resolve, 340)),
             ]);
           };
         });
@@ -117,6 +264,21 @@ import { siteConfig } from '../data/site';
         });
       }
     }
+
+    // Bind footer replay button on each page load
+    const bindReplayButtons = () => {
+      document.querySelectorAll<HTMLElement>('[data-replay-intro]').forEach((btn) => {
+        if (btn.dataset.bound === 'true') return;
+        btn.dataset.bound = 'true';
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+          win.__replayIntroCurtain?.();
+        });
+      });
+    };
+    bindReplayButtons();
+    document.addEventListener('astro:page-load', bindReplayButtons);
 
     // ---- 5. Difference-Blend Editorial Cursor (Fine Pointer Only) ----
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
