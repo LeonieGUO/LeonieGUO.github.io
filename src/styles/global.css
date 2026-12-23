@@ -4582,8 +4582,25 @@ html.cmdk-open {
   align-items: center;
 }
 
+.marginalia-header-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(260px, 0.82fr);
+  gap: clamp(28px, 4.5vw, 72px);
+  align-items: center;
+  margin-bottom: clamp(28px, 3.2vw, 44px);
+}
+
+.marginalia-header-copy .home-topic-strip {
+  margin-bottom: 0;
+}
+
+.marginalia-sphere .bench-stage {
+  height: clamp(280px, 27vw, 370px);
+}
+
 @media (max-width: 960px) {
-  .vita-grid {
+  .vita-grid,
+  .marginalia-header-grid {
     grid-template-columns: 1fr;
   }
 }

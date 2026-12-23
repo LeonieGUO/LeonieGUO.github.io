@@ -6,6 +6,7 @@ import GuoXiajieCalligraphy from '../components/GuoXiajieCalligraphy.astro';
 import VyutpattiFeature from '../components/VyutpattiFeature.astro';
 import Odometer from '../components/Odometer.astro';
 import ScriptSphere from '../components/ScriptSphere.astro';
+import TangutSphere from '../components/TangutSphere.astro';
 import ConcertinaFolio from '../components/ConcertinaFolio.astro';
 import InscriptionsStage from '../components/InscriptionsStage.astro';
 import { siteConfig } from '../data/site';
@@ -380,32 +381,41 @@ const totalArchiveCount = allPosts.length + readingNotes.length + statuses.lengt
         <svg class="chapter-draw-rule" viewBox="0 0 1200 18" preserveAspectRatio="none" aria-hidden="true">
           <path data-svg-draw d="M 0 9 L 510 9 Q 600 1, 690 9 L 1200 9" />
         </svg>
-        <p class="eyebrow" data-reveal="fade">03 — Marginalia</p>
-        <h2 class="section-heading">
-          <span class="mask">
-            <span data-reveal="mask">
-              Reading &amp; <span class="serif-accent">marginalia</span><span class="dot">.</span>
-            </span>
-          </span>
-        </h2>
 
-        <p class="writing-lead" data-reveal="fade" data-delay="90">
-          {siteConfig.writingLead}
-        </p>
+        <div class="marginalia-header-grid">
+          <div class="marginalia-header-copy">
+            <p class="eyebrow" data-reveal="fade">03 — Marginalia</p>
+            <h2 class="section-heading">
+              <span class="mask">
+                <span data-reveal="mask">
+                  Reading &amp; <span class="serif-accent">marginalia</span><span class="dot">.</span>
+                </span>
+              </span>
+            </h2>
 
-        <nav class="home-topic-strip" aria-label="Filter notes by topic" data-reveal="fade" data-delay="110">
-          {homeTopics.map((t) => (
-            <a
-              class="home-topic-link"
-              href={withBase(`/marginalia?tag=${encodeURIComponent(t.id)}`)}
-              title={t.en}
-            >
-              <span class="tag-hash" aria-hidden="true">#</span>
-              <span>{t.label}</span>
-              <span class="tag-btn-count">{t.count}</span>
-            </a>
-          ))}
-        </nav>
+            <p class="writing-lead" data-reveal="fade" data-delay="90">
+              {siteConfig.writingLead}
+            </p>
+
+            <nav class="home-topic-strip" aria-label="Filter notes by topic" data-reveal="fade" data-delay="110">
+              {homeTopics.map((t) => (
+                <a
+                  class="home-topic-link"
+                  href={withBase(`/marginalia?tag=${encodeURIComponent(t.id)}`)}
+                  title={t.en}
+                >
+                  <span class="tag-hash" aria-hidden="true">#</span>
+                  <span>{t.label}</span>
+                  <span class="tag-btn-count">{t.count}</span>
+                </a>
+              ))}
+            </nav>
+          </div>
+
+          <div class="marginalia-sphere" data-reveal="scale" data-delay="100">
+            <TangutSphere />
+          </div>
+        </div>
 
         {unifiedHomeFeed.length > 0 && (
           <ul class="post-list">

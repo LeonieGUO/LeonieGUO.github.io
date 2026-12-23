@@ -1,0 +1,191 @@
+---
+/**
+ * Tangut-wake dot sphere (Bencho "ASCII wake" homage).
+ * A slowly lit antique-gold dot globe; the pointer leaves a wake of Tangut
+ * glyphs drawn from the 《碎金》 text used in Vyutpatti.
+ */
+import suijin from '../data/suijin-columns.json';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const glyphs = Array.from(new Set(Array.from(suijin.columns.map((c) => c.text).join('')).filter((ch) => /\p{Script=Tangut}/u.test(ch)))).join('');
+---
+
+<figure class:list={['bench-card', 'sphere-card', className]} data-sphere-card data-glyphs={glyphs}>
+  <div class="bench-stage" data-cursor="WAKE">
+    <canvas class="sphere-canvas" data-sphere-canvas aria-hidden="true"></canvas>
+  </div>
+  <div class="bench-controls">
+    <button type="button" class="bench-btn" data-sphere-play aria-label="Play the wake demo" aria-pressed="false">
+      <span class="bench-play-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</figure>
+
+<script>
+  const TANGUT_FONT = '"TangutN4694", serif';
+
+  function initSphere() {
+    document.querySelectorAll<HTMLElement>('[data-sphere-card]').forEach((card) => {
+      if (card.dataset.bound === 'true') return;
+      card.dataset.bound = 'true';
+
+      const canvas = card.querySelector<HTMLCanvasElement>('[data-sphere-canvas]');
+      const playBtn = card.querySelector<HTMLButtonElement>('[data-sphere-play]');
+      const ctx = canvas?.getContext('2d');
+      if (!canvas || !ctx || !playBtn) return;
+      const glyphs = Array.from(card.dataset.glyphs || '𗆧𗰖𗵒𗭭');
+      document.fonts.load(`16px ${TANGUT_FONT}`, glyphs.slice(0, 8).join('')).catch(() => {});
+
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let w = 0;
+      let h = 0;
+      let raf = 0;
+      let visible = false;
+      let demoUntil = 0;
+      const trail: { x: number; y: number; t: number }[] = [];
+      const t0 = performance.now();
+
+      const resize = () => {
+        const r = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = r.width;
+        h = r.height;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (!raf) draw(performance.now());
+      };
+
+      const push = (x: number, y: number, now: number) => {
+        const last = trail[trail.length - 1];
+        if (!last || Math.hypot(last.x - x, last.y - y) > 4) trail.push({ x, y, t: now });
+      };
+
+      const hash = (a: number, b: number, c: number) => {
+        let v = (a * 73856093) ^ (b * 19349663) ^ (c * 83492791);
+        v = (v ^ (v >>> 13)) * 1274126177;
+        return Math.abs(v ^ (v >>> 16));
+      };
+
+      const draw = (now: number) => {
+        const t = (now - t0) / 1000;
+        ctx.clearRect(0, 0, w, h);
+        const R = Math.min(w * 0.38, h * 0.34);
+        const gap = Math.max(9, Math.round(R / 13));
+        const cx = w / 2;
+        const cy = h * 0.44;
+
+        // ghost demo path (Lissajous) when playing
+        if (now < demoUntil) {
+          const k = (demoUntil - now) / 1000;
+          push(cx + Math.sin(k * 2.1) * R * 0.85, cy + Math.sin(k * 3.3 + 0.6) * R * 0.7, now);
+        }
+        while (trail.length && now - trail[0].t > 1100) trail.shift();
+
+        const la = t * 0.42;
+        const L = [Math.cos(la), -0.32, Math.sin(la)];
+        const ln = Math.hypot(L[0], L[1], L[2]);
+        const tick = Math.floor(now / 110);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `${Math.round(gap * 1.8)}px ${TANGUT_FONT}`;
+
+        for (let gy = -R; gy <= R; gy += gap) {
+          for (let gx = -R; gx <= R; gx += gap) {
+            const nx = gx / R;
+            const ny = gy / R;
+            const rr = nx * nx + ny * ny;
+            if (rr > 1) continue;
+            const nz = Math.sqrt(1 - rr);
+            const b = (nx * L[0] + ny * L[1] + nz * L[2]) / ln;
+            const lit = Math.min(1, Math.max(0, (b + 0.2) / 0.62));
+            const lam = Math.atan2(nx, nz) + t * 0.35;
+            const phi = Math.asin(ny);
+            const tex = 0.5 + 0.5 * Math.sin(lam * 5) * Math.cos(phi * 3);
+            const px = cx + gx;
+            const py = cy + gy;
+
+            let wake = 0;
+            for (let i = trail.length - 1; i >= 0; i--) {
+              const tr = trail[i];
+              const d = Math.hypot(px - tr.x, py - tr.y);
+              if (d < gap * 2.6) {
+                const v = (1 - d / (gap * 2.6)) * (1 - (now - tr.t) / 1100);
+                if (v > wake) wake = v;
+              }
+            }
+
+            if (wake > 0.16) {
+              // sparser 2×2 lattice so each Tangut glyph stays legible
+              const ix = Math.round((gx + R) / gap);
+              const iy = Math.round((gy + R) / gap);
+              if (ix % 2 === 0 && iy % 2 === 0) {
+                const g = glyphs[hash(ix, iy, tick) % glyphs.length];
+                ctx.fillStyle = `rgba(243, 223, 181, ${Math.min(1, 0.35 + wake).toFixed(3)})`;
+                ctx.fillText(g, px + gap / 2, py + gap / 2);
+              }
+            } else {
+              const radius = 0.7 + (gap * 0.34) * (0.25 + 0.75 * lit) * (0.78 + 0.22 * tex);
+              const alpha = 0.16 + 0.8 * lit;
+              ctx.fillStyle = `rgba(231, 201, 138, ${alpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(px, py, radius, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+
+        if (now >= demoUntil && playBtn.classList.contains('is-running')) {
+          playBtn.classList.remove('is-running');
+          playBtn.setAttribute('aria-pressed', 'false');
+        }
+      };
+
+      const loop = (now: number) => {
+        draw(now);
+        raf = visible && !reduce ? requestAnimationFrame(loop) : 0;
+      };
+
+      const start = () => {
+        if (!raf && !reduce) raf = requestAnimationFrame(loop);
+      };
+
+      const io = new IntersectionObserver((entries) => {
+        visible = entries[0]?.isIntersecting ?? false;
+        if (visible) start();
+      });
+      io.observe(card);
+
+      const onMove = (e: PointerEvent) => {
+        const r = canvas.getBoundingClientRect();
+        push(e.clientX - r.left, e.clientY - r.top, performance.now());
+        if (reduce) draw(performance.now());
+      };
+      canvas.addEventListener('pointermove', onMove, { passive: true });
+
+      playBtn.addEventListener('click', () => {
+        const running = playBtn.classList.toggle('is-running');
+        playBtn.setAttribute('aria-pressed', String(running));
+        demoUntil = running ? performance.now() + 5200 : 0;
+        start();
+      });
+
+      resize();
+      const ro = new ResizeObserver(resize);
+      ro.observe(canvas);
+
+      const teardown = () => {
+        cancelAnimationFrame(raf);
+        io.disconnect();
+        ro.disconnect();
+        document.removeEventListener('astro:before-swap', teardown);
+      };
+      document.addEventListener('astro:before-swap', teardown);
+    });
+  }
+
+  document.addEventListener('astro:page-load', initSphere);
+</script>
