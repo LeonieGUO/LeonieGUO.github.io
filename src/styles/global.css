@@ -4941,16 +4941,24 @@ html.is-curtain-reveal main {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 14px;
+  gap: 11px;
 }
 
 .curtain-aperture {
   position: relative;
-  width: clamp(134px, 15vw, 176px);
-  height: clamp(134px, 15vw, 176px);
+  width: clamp(216px, 24vw, 296px);
+  height: clamp(216px, 24vw, 296px);
   display: grid;
   place-items: center;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+  transform: scale(0.92);
+  opacity: 0;
+  transition: transform 0.9s var(--ease-expo), opacity 0.65s var(--ease-out);
+}
+
+.curtain-stage.is-ceremony-ready .curtain-aperture {
+  transform: scale(1);
+  opacity: 1;
 }
 
 .curtain-aperture-svg {
@@ -4958,44 +4966,105 @@ html.is-curtain-reveal main {
   inset: 0;
   width: 100%;
   height: 100%;
-  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+.curtain-ring-outer {
+  stroke: rgba(244, 236, 227, 0.13);
+  stroke-width: 0.65;
+}
+
+.curtain-compass-ticks line {
+  stroke: rgba(231, 201, 138, 0.52);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+
+.curtain-diagonals rect {
+  fill: rgba(231, 201, 138, 0.56);
+}
+
+.curtain-ring-dial {
+  stroke: rgba(231, 201, 138, 0.34);
+  stroke-width: 1.2;
+  stroke-dasharray: 1.2 9.4;
+  transform-origin: 140px 140px;
+  animation: curtain-orbit-cw 22s linear infinite;
+}
+
+.curtain-ring-arcs {
+  transform-origin: 140px 140px;
+  animation: curtain-orbit-ccw 18s linear infinite;
+}
+
+.curtain-ring-arcs path {
+  stroke: rgba(244, 236, 227, 0.34);
+  stroke-width: 0.85;
+  stroke-linecap: round;
+}
+
+.curtain-ring-inner {
+  stroke: rgba(231, 201, 138, 0.22);
+  stroke-width: 0.7;
+}
+
+.curtain-polar-dot {
+  fill: var(--seal-soft);
+  filter: drop-shadow(0 0 6px var(--seal-glow));
 }
 
 .curtain-ring-ghost {
-  stroke: rgba(244, 236, 227, 0.11);
+  stroke: rgba(244, 236, 227, 0.09);
   stroke-width: 1;
 }
 
 .curtain-ring-draw {
-  stroke: var(--accent);
-  stroke-width: 1.4;
+  stroke: url(#curtainRingGrad);
+  stroke-width: 1.65;
   stroke-linecap: round;
-  filter: drop-shadow(0 0 10px rgba(231, 201, 138, 0.42));
+  filter: drop-shadow(0 0 12px rgba(231, 201, 138, 0.45));
 }
 
-.curtain-ring-inner {
-  stroke: rgba(231, 201, 138, 0.18);
-  stroke-width: 0.8;
-  stroke-dasharray: 2 5;
+.curtain-orb-halo {
+  fill: rgba(231, 201, 138, 0.22);
+}
+
+.curtain-orb-tip {
+  fill: #fff6e0;
+  filter: drop-shadow(0 0 8px rgba(231, 201, 138, 0.85));
+}
+
+@keyframes curtain-orbit-cw {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes curtain-orbit-ccw {
+  to {
+    transform: rotate(-360deg);
+  }
 }
 
 .curtain-script-stack {
   position: relative;
-  width: 100%;
-  height: 60px;
+  width: 72%;
+  height: 92px;
   display: grid;
   place-items: center;
 }
 
 .curtain-script-item {
   position: absolute;
-  color: var(--accent-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
   opacity: 0;
-  filter: blur(6px);
-  transform: scale(0.92);
-  transition: opacity 0.34s var(--ease-out), filter 0.38s var(--ease-expo), transform 0.38s var(--ease-expo);
+  filter: blur(7px);
+  transform: scale(0.91);
+  transition: opacity 0.36s var(--ease-out), filter 0.42s var(--ease-expo), transform 0.42s var(--ease-expo);
   white-space: nowrap;
-  text-shadow: 0 0 24px rgba(231, 201, 138, 0.36);
 }
 
 .curtain-script-item.is-active {
@@ -5004,20 +5073,34 @@ html.is-curtain-reveal main {
   transform: scale(1);
 }
 
-.curtain-script-item.is-txg {
+.curtain-script-glyph {
+  color: var(--accent-soft);
+  text-shadow: 0 0 28px rgba(231, 201, 138, 0.42);
+  line-height: 1.15;
+}
+
+.curtain-script-cap {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(244, 236, 227, 0.56);
+}
+
+.curtain-script-item.is-txg .curtain-script-glyph {
   font-family: 'TangutN4694', serif;
-  font-size: clamp(28px, 3vw, 38px);
-  letter-spacing: 0.12em;
+  font-size: clamp(36px, 4vw, 52px);
+  letter-spacing: 0.14em;
 }
 
-.curtain-script-item.is-bo {
+.curtain-script-item.is-bo .curtain-script-glyph {
   font-family: var(--ume);
-  font-size: clamp(20px, 2.1vw, 26px);
+  font-size: clamp(24px, 2.7vw, 34px);
 }
 
-.curtain-script-item.is-sa {
+.curtain-script-item.is-sa .curtain-script-glyph {
   font-family: 'VyutpattiDevanagari', serif;
-  font-size: clamp(24px, 2.6vw, 32px);
+  font-size: clamp(32px, 3.5vw, 44px);
 }
 
 .curtain-title-mask {

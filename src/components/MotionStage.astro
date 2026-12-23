@@ -51,17 +51,80 @@ import GuoXiajieCalligraphy from './GuoXiajieCalligraphy.astro';
       </div>
 
       <div class="curtain-center">
-        <!-- SVG Aperture Ring + Cycling Tri-Script Philological Seal -->
+        <!-- Larger Sculptural Astronomical / Philological Seal Aperture -->
         <div class="curtain-aperture" aria-hidden="true">
-          <svg class="curtain-aperture-svg" viewBox="0 0 180 180" fill="none">
-            <circle class="curtain-ring-ghost" cx="90" cy="90" r="82" />
-            <circle class="curtain-ring-draw" data-curtain-ring cx="90" cy="90" r="82" />
-            <circle class="curtain-ring-inner" cx="90" cy="90" r="66" />
+          <svg class="curtain-aperture-svg" viewBox="0 0 280 280" fill="none">
+            <defs>
+              <linearGradient id="curtainRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff6e0" />
+                <stop offset="52%" stop-color="#e7c98a" />
+                <stop offset="100%" stop-color="#d94a48" />
+              </linearGradient>
+              <radialGradient id="curtainCoreGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(231, 201, 138, 0.14)" />
+                <stop offset="68%" stop-color="rgba(231, 201, 138, 0.03)" />
+                <stop offset="100%" stop-color="rgba(231, 201, 138, 0)" />
+              </radialGradient>
+            </defs>
+
+            <!-- Soft luminous inner aura -->
+            <circle cx="140" cy="140" r="108" fill="url(#curtainCoreGlow)" />
+
+            <!-- Outer fine whisper ring + cardinal compass hairlines -->
+            <circle class="curtain-ring-outer" cx="140" cy="140" r="132" />
+            <g class="curtain-compass-ticks">
+              <line x1="140" y1="2" x2="140" y2="13" />
+              <line x1="140" y1="267" x2="140" y2="278" />
+              <line x1="2" y1="140" x2="13" y2="140" />
+              <line x1="267" y1="140" x2="278" y2="140" />
+            </g>
+
+            <!-- Diagonal micro-diamond registration pips -->
+            <g class="curtain-diagonals">
+              <rect x="232.2" y="45.6" width="3.2" height="3.2" transform="rotate(45 233.8 47.2)" />
+              <rect x="232.2" y="231.2" width="3.2" height="3.2" transform="rotate(45 233.8 232.8)" />
+              <rect x="44.6" y="231.2" width="3.2" height="3.2" transform="rotate(45 46.2 232.8)" />
+              <rect x="44.6" y="45.6" width="3.2" height="3.2" transform="rotate(45 46.2 47.2)" />
+            </g>
+
+            <!-- Slowly rotating precision degree dial -->
+            <circle class="curtain-ring-dial" cx="140" cy="140" r="111" />
+
+            <!-- Counter-rotating twin architectural quarter-arcs -->
+            <g class="curtain-ring-arcs">
+              <path d="M 140 37 A 103 103 0 0 1 243 140" />
+              <path d="M 140 243 A 103 103 0 0 1 37 140" />
+            </g>
+
+            <!-- Inner delicate sanctuary halo + polar cinnabar pips -->
+            <circle class="curtain-ring-inner" cx="140" cy="140" r="95" />
+            <circle class="curtain-polar-dot" cx="140" cy="45" r="2.1" />
+            <circle class="curtain-polar-dot" cx="140" cy="235" r="2.1" />
+
+            <!-- Primary live-drawn golden progress orbit (starts at 12 o'clock) -->
+            <g transform="rotate(-90 140 140)">
+              <circle class="curtain-ring-ghost" cx="140" cy="140" r="122" />
+              <circle class="curtain-ring-draw" data-curtain-ring cx="140" cy="140" r="122" />
+            </g>
+
+            <!-- Orbiting luminous tracer nib synchronized to drawn arc tip -->
+            <circle class="curtain-orb-halo" data-curtain-orb-halo cx="140" cy="18" r="8" />
+            <circle class="curtain-orb-tip" data-curtain-orb-tip cx="140" cy="18" r="2.6" />
           </svg>
+
           <div class="curtain-script-stack" data-curtain-scripts>
-            <span class="curtain-script-item is-txg is-active" lang="txg">𗼇𗟲</span>
-            <span class="curtain-script-item is-bo" lang="bo">ཚིག་དོན་རིག་པ།</span>
-            <span class="curtain-script-item is-sa" lang="sa">व्युत्पत्ति</span>
+            <div class="curtain-script-item is-txg is-active">
+              <span class="curtain-script-glyph" lang="txg">𗼇𗟲</span>
+              <span class="curtain-script-cap">TANGUT · 西夏</span>
+            </div>
+            <div class="curtain-script-item is-bo">
+              <span class="curtain-script-glyph" lang="bo">ཚིག་དོན་རིག་པ།</span>
+              <span class="curtain-script-cap">TIBETAN · བོད</span>
+            </div>
+            <div class="curtain-script-item is-sa">
+              <span class="curtain-script-glyph" lang="sa">व्युत्पत्ति</span>
+              <span class="curtain-script-cap">SANSKRIT · संस्कृतम्</span>
+            </div>
           </div>
         </div>
 
@@ -116,6 +179,8 @@ import GuoXiajieCalligraphy from './GuoXiajieCalligraphy.astro';
     const curtainStage = document.querySelector<HTMLElement>('[data-curtain-stage]');
     const counterEl = document.querySelector<HTMLElement>('[data-curtain-counter]');
     const ringEl = document.querySelector<SVGCircleElement>('[data-curtain-ring]');
+    const orbTip = document.querySelector<SVGCircleElement>('[data-curtain-orb-tip]');
+    const orbHalo = document.querySelector<SVGCircleElement>('[data-curtain-orb-halo]');
     const scriptItems = Array.from(document.querySelectorAll<HTMLElement>('[data-curtain-scripts] .curtain-script-item'));
 
     // ---- 1. First-Visit Archival Ceremony + Astro Route Curtain Wipe ----
@@ -153,12 +218,27 @@ import GuoXiajieCalligraphy from './GuoXiajieCalligraphy.astro';
         curtainStage.classList.remove('is-entering', 'is-lifting', 'is-ceremony-ready');
         curtainStage.classList.add('is-intro');
 
-        // Reset script ring & counter
-        const circumference = 2 * Math.PI * 82;
+        // Reset script ring, orbiting nib & counter
+        const RING_R = 122;
+        const circumference = 2 * Math.PI * RING_R;
         if (ringEl) {
           ringEl.style.strokeDasharray = `${circumference.toFixed(2)}`;
           ringEl.style.strokeDashoffset = `${circumference.toFixed(2)}`;
         }
+        const positionOrb = (p: number) => {
+          const angle = p * Math.PI * 2 - Math.PI / 2;
+          const ox = 140 + RING_R * Math.cos(angle);
+          const oy = 140 + RING_R * Math.sin(angle);
+          if (orbTip) {
+            orbTip.setAttribute('cx', ox.toFixed(2));
+            orbTip.setAttribute('cy', oy.toFixed(2));
+          }
+          if (orbHalo) {
+            orbHalo.setAttribute('cx', ox.toFixed(2));
+            orbHalo.setAttribute('cy', oy.toFixed(2));
+          }
+        };
+        positionOrb(0);
         if (counterEl) counterEl.textContent = '000';
         scriptItems.forEach((el, i) => el.classList.toggle('is-active', i === 0));
 
@@ -169,7 +249,7 @@ import GuoXiajieCalligraphy from './GuoXiajieCalligraphy.astro';
           });
         });
 
-        const DURATION = 1650;
+        const DURATION = 1750;
         const start = performance.now();
 
         const tickIntro = (now: number) => {
@@ -184,6 +264,7 @@ import GuoXiajieCalligraphy from './GuoXiajieCalligraphy.astro';
           if (ringEl) {
             ringEl.style.strokeDashoffset = `${(circumference * (1 - eased)).toFixed(2)}`;
           }
+          positionOrb(eased);
 
           // Cycle Tangut -> Tibetan -> Sanskrit across the progress arc
           const activeScript = raw < 0.34 ? 0 : raw < 0.68 ? 1 : 2;
