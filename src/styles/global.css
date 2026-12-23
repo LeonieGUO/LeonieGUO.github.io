@@ -7,13 +7,13 @@
   --elevated: #16161a;
   --footer-bg: #050507;
 
-  /* Archival Ink & Warm Ivory Foreground */
-  --ink: #f4f2ec;
-  --ink-soft: rgba(244, 242, 236, 0.86);
-  --on-image: #f7f4ec;
+  /* Archival Ink & Warm Ivory Foreground (Gizem cream warmth) */
+  --ink: #f4ece3;
+  --ink-soft: rgba(244, 236, 227, 0.86);
+  --on-image: #f7f2eb;
   --on-accent: #09090b;
-  --muted: #ada89f;
-  --muted-dim: rgba(244, 242, 236, 0.54);
+  --muted: #b0a99f;
+  --muted-dim: rgba(244, 236, 227, 0.54);
 
   /* Obsidian-Glass Surface Tokens */
   --glass-bg: rgba(12, 12, 16, 0.72);
@@ -21,17 +21,21 @@
   --glass-border: rgba(231, 201, 138, 0.16);
 
   /* Structural Hairlines */
-  --line: rgba(244, 242, 236, 0.095);
-  --line-soft: rgba(244, 242, 236, 0.07);
-  --line-gold: rgba(231, 201, 138, 0.26);
+  --line: rgba(244, 236, 227, 0.11);
+  --line-soft: rgba(244, 236, 227, 0.075);
+  --line-gold: rgba(231, 201, 138, 0.28);
 
-  /* Vyutpatti Signature Antique Gold Accent */
+  /* Signature Antique Gold + Cinnabar Seal Accent (朱砂印 / Gizem lip pop) */
   --accent: #e7c98a;
-  --accent-soft: #f3dfb5;
+  --accent-soft: #f5e2ba;
   --accent-dim: rgba(231, 201, 138, 0.14);
   --accent-glow: rgba(231, 201, 138, 0.26);
+  --seal: #b3141e;
+  --seal-soft: #d94a48;
+  --seal-glow: rgba(179, 20, 30, 0.36);
 
-  /* Vyutpatti Typography System */
+  /* Editorial & Philological Typography System */
+  --display-editorial: 'Instrument Serif', 'Cormorant Garamond', 'CharisSIL', 'Noto Serif TC', Georgia, serif;
   --display: 'Cormorant Garamond', 'CharisSIL', 'Noto Serif TC', 'Songti TC', Georgia, serif;
   --editorial: 'VyutpattiTibetan', 'VyutpattiDevanagari', 'TangutN4694', 'CharisSIL', 'Cormorant Garamond', 'Noto Serif TC', 'Songti TC', 'Source Han Serif TC', Georgia, serif;
   --cjk-serif: 'VyutpattiTibetan', 'VyutpattiDevanagari', 'TangutN4694', 'Noto Serif TC', 'Songti TC', 'Songti SC', 'STSong', 'Source Han Serif TC', serif;
@@ -44,9 +48,11 @@
   --frame-pad: clamp(24px, 7vw, 116px);
   --header-h: 72px;
 
-  /* Motion */
+  /* Motion Curves */
   --ease-out: cubic-bezier(0.2, 0.7, 0, 1);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-fluid: cubic-bezier(0.7, 0, 0.2, 1);
 }
 
 *,
@@ -171,16 +177,28 @@ main,
   border-right: 1px solid rgba(231, 201, 138, 0.042);
 }
 
-/* Subtle archival film grain */
+/* Living analog lithograph film grain (Gizem-inspired tactile print jitter) */
 body::after {
   content: '';
   position: fixed;
-  inset: 0;
+  inset: -4%;
   z-index: 90;
   pointer-events: none;
-  opacity: 0.036;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 240px 240px;
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  animation: analog-grain 1.35s steps(6) infinite;
+}
+
+@keyframes analog-grain {
+  0% { transform: translate(0, 0); }
+  17% { transform: translate(-1.8%, 1.2%); }
+  33% { transform: translate(1.4%, -1.6%); }
+  50% { transform: translate(-1.2%, -1.4%); }
+  67% { transform: translate(1.8%, 1.1%); }
+  83% { transform: translate(-0.8%, 1.9%); }
+  100% { transform: translate(0, 0); }
 }
 
 ::selection {
@@ -276,17 +294,20 @@ button {
 
 .section-heading {
   margin: 0 0 clamp(42px, 4.8vw, 68px);
-  font-family: var(--display);
-  font-size: clamp(46px, 6.2vw, 92px);
-  font-weight: 500;
-  line-height: 0.96;
-  letter-spacing: -0.025em;
+  font-family: var(--display-editorial);
+  font-size: clamp(50px, 6.8vw, 106px);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
 
 .section-heading .serif-accent {
-  font-size: 1.02em;
-  background: linear-gradient(180deg, #fffdf7 20%, #e7c98a 100%);
+  font-family: var(--display-editorial);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.03em;
+  background: linear-gradient(180deg, #fffdf7 18%, #e7c98a 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -446,16 +467,21 @@ button {
   position: fixed;
   inset: 0;
   z-index: 65;
-  background-color: rgba(7, 7, 9, 0.96);
+  background-color: rgba(8, 8, 12, 0.97);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
   display: flex;
   align-items: center;
+  clip-path: circle(0px at var(--fx, 92vw) var(--fy, 36px));
   opacity: 0;
-  transition: opacity 0.35s var(--ease-expo);
+  transition:
+    clip-path 0.68s var(--ease-fluid),
+    opacity 0.35s var(--ease-out);
+  will-change: clip-path, opacity;
 }
 
 .menu-drawer.is-open {
+  clip-path: circle(var(--fr, 140vmax) at var(--fx, 92vw) var(--fy, 36px));
   opacity: 1;
 }
 
@@ -614,10 +640,10 @@ button {
 }
 
 .wordmark {
-  font-family: var(--display);
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-family: var(--display-editorial);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
   color: var(--ink);
   display: inline-flex;
   align-items: baseline;
@@ -631,50 +657,65 @@ button {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: clamp(22px, 3vw, 44px);
+  gap: 8px;
 }
 
-.nav-link {
+/* Gizem Akdağ-inspired editorial pill navigation */
+.nav-pill {
   position: relative;
-  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid rgba(244, 236, 227, 0.22);
+  border-radius: 999px;
+  background-color: rgba(12, 12, 16, 0.36);
+  font-family: var(--mono);
+  font-size: 11px;
   font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: 0.01em;
-  color: rgba(244, 242, 236, 0.72);
-  padding-block: 4px;
-  transition: color 0.3s var(--ease-out);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(244, 236, 227, 0.82);
+  transition:
+    background-color 0.28s var(--ease-out),
+    border-color 0.28s var(--ease-out),
+    color 0.28s var(--ease-out),
+    transform 0.32s var(--ease-expo);
 }
 
-.nav-link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background-color: var(--accent);
-  transform: scaleX(0);
-  transform-origin: right center;
-  transition: transform 0.42s var(--ease-out);
+.nav-pill-idx {
+  font-size: 9.5px;
+  color: rgba(231, 201, 138, 0.72);
+  transition: color 0.28s var(--ease-out);
 }
 
-.nav-link:hover,
-.nav-link[aria-current='page'] {
-  color: var(--ink);
+.nav-pill:hover,
+.nav-pill[aria-current='page'] {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-accent);
+  transform: translateY(-1px);
 }
 
-.nav-link:hover::after,
-.nav-link[aria-current='page']::after {
-  transform: scaleX(1);
-  transform-origin: left center;
+.nav-pill:hover .nav-pill-idx,
+.nav-pill[aria-current='page'] .nav-pill-idx {
+  color: var(--seal);
 }
 
-.nav-link-accent {
-  color: var(--accent);
+.nav-pill-solid {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-accent);
+  font-weight: 500;
+  padding: 0 16px;
 }
 
-.nav-link-accent:hover {
-  color: var(--accent-soft);
+.nav-pill-solid:hover {
+  background-color: var(--seal);
+  border-color: var(--seal);
+  color: #fffaf5;
+  box-shadow: 0 8px 24px -8px var(--seal-glow);
 }
 
 /* ============================================================
@@ -686,8 +727,8 @@ button {
   min-height: 100svh;
   display: grid;
   grid-template-rows: 1fr auto;
-  padding-top: calc(var(--header-h) + clamp(24px, 3.5vw, 48px));
-  padding-bottom: clamp(24px, 3.2vw, 38px);
+  padding-top: calc(var(--header-h) + clamp(16px, 2.2vw, 32px));
+  padding-bottom: clamp(18px, 2.4vw, 28px);
   overflow: hidden;
   background:
     radial-gradient(62% 58% at 72% 46%, rgba(231, 201, 138, 0.085) 0%, rgba(9, 9, 11, 0) 70%),
@@ -699,8 +740,8 @@ button {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(290px, 0.85fr);
   align-items: center;
-  gap: clamp(36px, 5vw, 88px);
-  padding-block: clamp(16px, 3vw, 40px);
+  gap: clamp(32px, 4.5vw, 80px);
+  padding-block: clamp(8px, 1.8vw, 24px);
 }
 
 .hero-copy {
@@ -712,21 +753,26 @@ button {
 
 .hero-title {
   margin: 0;
-  font-family: 'EB Garamond', var(--display);
-  font-size: clamp(58px, 7.5vw, 120px);
+  font-family: var(--display-editorial);
+  font-size: clamp(66px, 8.6vw, 138px);
   font-weight: 400;
-  line-height: 0.96;
-  letter-spacing: -0.015em;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
   font-feature-settings: 'liga' 1, 'kern' 1;
-  background: linear-gradient(180deg, #ffffff 28%, #cbc4b6 100%);
+  color: var(--ink);
+}
+
+.hero-title-italic {
+  font-style: italic;
+  background: linear-gradient(180deg, #fffdf8 20%, #e7c98a 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .hero-title .dot {
-  background: none;
-  -webkit-text-fill-color: var(--accent);
+  color: var(--seal-soft);
+  text-shadow: 0 0 18px var(--seal-glow);
 }
 
 /* Horizontal Xingkai calligraphy Chinese name directly below Guo Xiajie */
@@ -2567,11 +2613,11 @@ button {
 
 .page-title {
   margin: 0 0 22px;
-  font-family: var(--display);
-  font-size: clamp(52px, 7.2vw, 112px);
-  font-weight: 500;
-  line-height: 0.94;
-  letter-spacing: -0.025em;
+  font-family: var(--display-editorial);
+  font-size: clamp(56px, 7.6vw, 122px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
 
@@ -3630,6 +3676,13 @@ html.cmdk-open {
   justify-content: center;
   align-items: flex-start;
   padding: 12vh 16px 16px;
+  clip-path: circle(0px at var(--fx, 50vw) var(--fy, 24vh));
+  transition: clip-path 0.56s var(--ease-fluid);
+  will-change: clip-path;
+}
+
+.cmdk.is-open {
+  clip-path: circle(var(--fr, 140vmax) at var(--fx, 50vw) var(--fy, 24vh));
 }
 
 .cmdk-scrim {
@@ -4711,4 +4764,647 @@ html.cmdk-open {
   height: 100%;
   cursor: crosshair;
   touch-action: pan-y;
+}
+
+/* ============================================================
+   Gizem Akdağ Editorial Aesthetic + 6-Technique Motion System
+   1. Curtain Wipe   2. Fluid Mask Reveal   3. Portal Zoom
+   4. Particle Morph 5. Difference Blend    6. SVG Path Drawing
+   ============================================================ */
+
+.motion-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ---------- 1. Curtain Wipe Transition ---------- */
+.curtain-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.curtain-stage.is-intro,
+.curtain-stage.is-entering,
+.curtain-stage.is-lifting {
+  visibility: visible;
+}
+
+.curtain-under {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(179, 20, 30, 0.92) 0%, #b3141e 35%, #e7c98a 100%);
+  transform-origin: bottom center;
+  transform: scaleY(0);
+  will-change: transform;
+}
+
+.curtain-panel {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 50% at 50% 45%, rgba(231, 201, 138, 0.08), transparent 72%),
+    #070709;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  transform-origin: bottom center;
+  transform: scaleY(0);
+  will-change: transform;
+}
+
+.curtain-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--display-editorial);
+  font-size: clamp(26px, 3vw, 40px);
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.28s var(--ease-out), transform 0.36s var(--ease-expo);
+}
+
+.curtain-seal {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--seal);
+  box-shadow: 0 0 16px var(--seal-glow);
+}
+
+.curtain-sep {
+  color: var(--accent);
+  opacity: 0.65;
+}
+
+.curtain-cjk {
+  font-family: var(--cjk-serif);
+  font-size: 0.64em;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.curtain-rule {
+  width: min(220px, 42vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  transform: scaleX(0);
+  transition: transform 0.36s var(--ease-expo);
+}
+
+.curtain-stage.is-intro .curtain-under,
+.curtain-stage.is-intro .curtain-panel {
+  transform-origin: top center;
+  transform: scaleY(1);
+}
+
+.curtain-stage.is-intro .curtain-mark {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.curtain-stage.is-intro .curtain-rule {
+  transform: scaleX(1);
+}
+
+.curtain-stage.is-entering .curtain-under {
+  transform-origin: bottom center;
+  transform: scaleY(1);
+  transition: transform 0.32s var(--ease-curtain);
+}
+
+.curtain-stage.is-entering .curtain-panel {
+  transform-origin: bottom center;
+  transform: scaleY(1);
+  transition: transform 0.36s var(--ease-curtain) 0.04s;
+}
+
+.curtain-stage.is-entering .curtain-mark {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.1s;
+}
+
+.curtain-stage.is-entering .curtain-rule {
+  transform: scaleX(1);
+  transition-delay: 0.12s;
+}
+
+.curtain-stage.is-lifting .curtain-panel {
+  transform-origin: top center;
+  transform: scaleY(0);
+  transition: transform 0.72s var(--ease-curtain);
+}
+
+.curtain-stage.is-lifting .curtain-under {
+  transform-origin: top center;
+  transform: scaleY(0);
+  transition: transform 0.72s var(--ease-curtain) 0.07s;
+}
+
+.curtain-stage.is-lifting .curtain-mark {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+/* ---------- 2. Fluid Mask Reveal (Organic Ink-Bloom Aperture) ---------- */
+.fluid-mask-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.js-ready [data-fluid-plate] .fluid-mask-shell {
+  clip-path: circle(calc(18% + var(--fluid-p, 0) * 100%) at 50% 50%);
+  transition: clip-path 0.85s var(--ease-fluid);
+  will-change: clip-path;
+}
+
+.js-ready [data-fluid-plate].is-fluid-open .fluid-mask-shell {
+  clip-path: circle(120% at 50% 50%);
+}
+
+/* Subtle fluid ink sheen expanding from center on plate hover */
+.plate-inner::before,
+.footer-visual-frame::before {
+  content: '';
+  position: absolute;
+  inset: -14%;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(231, 201, 138, 0.14), transparent 56%);
+  filter: url(#fluid-ink-filter);
+  opacity: 0;
+  transform: scale(0.42);
+  transition: transform 0.9s var(--ease-fluid), opacity 0.6s var(--ease-out);
+}
+
+.plate-frame:hover .plate-inner::before,
+.footer-visual-frame:hover::before {
+  opacity: 0.65;
+  transform: scale(1.06);
+}
+
+/* ---------- 3. Portal Zoom Transition (3D Spatial Depth) ---------- */
+[data-hero-portal] .plate-frame {
+  transform-style: preserve-3d;
+  overflow: visible;
+}
+
+.plate-portal-ring {
+  position: absolute;
+  inset: -14px;
+  border: 1px solid rgba(231, 201, 138, 0.22);
+  pointer-events: none;
+  transform: scale(calc(1 + var(--portal-p, 0) * 0.18));
+  opacity: calc(0.65 - var(--portal-p, 0) * 0.55);
+  transition: border-color 0.4s var(--ease-out);
+  will-change: transform, opacity;
+}
+
+.plate-frame:hover .plate-portal-ring {
+  border-color: rgba(231, 201, 138, 0.45);
+}
+
+[data-portal-plate] .footer-visual-frame {
+  transform: perspective(1200px) scale(var(--portal-scale, 0.96));
+  transition: transform 0.25s linear;
+  will-change: transform;
+}
+
+/* ---------- 4. Scroll-Driven Particle Disintegration & Reassembly HUD ---------- */
+.morph-card .morph-stage {
+  height: clamp(330px, 31vw, 420px);
+}
+
+.morph-hud {
+  position: absolute;
+  left: 0;
+  right: 58px;
+  bottom: 8px;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.morph-stage-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 236, 227, 0.16);
+  background: rgba(14, 14, 19, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition:
+    border-color 0.28s var(--ease-out),
+    color 0.28s var(--ease-out),
+    background-color 0.28s var(--ease-out),
+    transform 0.3s var(--ease-expo);
+}
+
+.morph-drop {
+  width: 6px;
+  height: 8px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  transform: rotate(180deg);
+  border: 1px solid rgba(244, 236, 227, 0.45);
+  background: transparent;
+  transition: background-color 0.28s var(--ease-out), border-color 0.28s var(--ease-out);
+}
+
+.morph-script {
+  font-family: 'TangutN4694', serif;
+  font-size: 13px;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.morph-script.is-bo {
+  font-family: var(--ume);
+  font-size: 15px;
+}
+
+.morph-script.is-sa {
+  font-family: 'VyutpattiDevanagari', serif;
+  font-size: 14px;
+}
+
+.morph-stage-btn:hover {
+  border-color: var(--line-gold);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.morph-stage-btn.is-active {
+  border-color: var(--accent);
+  background: rgba(231, 201, 138, 0.13);
+  color: var(--ink);
+}
+
+.morph-stage-btn.is-active .morph-drop {
+  background: var(--seal-soft);
+  border-color: var(--seal-soft);
+  box-shadow: 0 0 10px var(--seal-glow);
+}
+
+@media (max-width: 560px) {
+  .morph-label {
+    display: none;
+  }
+}
+
+/* ---------- 5. Difference Blend Mode (Cursor + Overlapping Editorial Type) ---------- */
+.diff-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 210;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transform: translate3d(-120px, -120px, 0);
+  transition: opacity 0.26s var(--ease-out);
+  will-change: transform;
+}
+
+.diff-cursor.is-active {
+  opacity: 1;
+}
+
+.diff-cursor-ring {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  margin-top: -9px;
+  border-radius: 999px;
+  background-color: #f4ece3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    width 0.38s var(--ease-expo),
+    height 0.38s var(--ease-expo),
+    margin 0.38s var(--ease-expo),
+    transform 0.22s var(--ease-out),
+    background-color 0.28s var(--ease-out);
+}
+
+.diff-cursor-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #09090b;
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.75);
+  transition: opacity 0.22s var(--ease-out), transform 0.28s var(--ease-expo);
+}
+
+.diff-cursor[data-state='hover'] .diff-cursor-ring {
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  margin-top: -22px;
+}
+
+.diff-cursor[data-state='invert'] .diff-cursor-ring {
+  width: 78px;
+  height: 78px;
+  margin-left: -39px;
+  margin-top: -39px;
+}
+
+.diff-cursor[data-state='label'] .diff-cursor-ring {
+  width: 72px;
+  height: 72px;
+  margin-left: -36px;
+  margin-top: -36px;
+}
+
+.diff-cursor[data-state='label'] .diff-cursor-label {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.diff-cursor.is-pressed .diff-cursor-ring {
+  transform: scale(0.84);
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 900px) {
+  .diff-cursor {
+    display: none !important;
+  }
+}
+
+/* Difference-blend overlapping archival typography on Hero & Footer plates */
+.plate-diff-badge {
+  position: absolute;
+  left: -18px;
+  top: 22px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  color: #f4ece3;
+}
+
+.plate-diff-index {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.plate-diff-script {
+  font-family: 'TangutN4694', serif;
+  font-size: 24px;
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+}
+
+.footer-diff-caption {
+  position: absolute;
+  left: clamp(20px, 3vw, 38px);
+  bottom: clamp(18px, 2.5vw, 30px);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  color: #f4ece3;
+}
+
+.diff-kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.diff-display {
+  font-family: var(--ume);
+  font-size: clamp(22px, 2.6vw, 36px);
+  line-height: 1.3;
+}
+
+.footer-seal-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--seal);
+  margin-right: 9px;
+  vertical-align: middle;
+  box-shadow: 0 0 12px var(--seal-glow);
+}
+
+/* ---------- 6. Scroll-Driven SVG Path Drawing ---------- */
+.scroll-path-rail {
+  position: fixed;
+  left: max(10px, calc((100vw - var(--frame-max)) / 2 + 12px));
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: min(62vh, 520px);
+  z-index: 42;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.scroll-path-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.scroll-path-node {
+  fill: #09090b;
+  stroke: rgba(244, 236, 227, 0.28);
+  stroke-width: 1;
+  transition: fill 0.35s var(--ease-out), stroke 0.35s var(--ease-out);
+}
+
+.scroll-path-node.is-reached {
+  fill: var(--accent);
+  stroke: var(--accent-soft);
+}
+
+.scroll-path-nib {
+  fill: var(--seal-soft);
+}
+
+.scroll-path-nib-halo {
+  fill: rgba(231, 201, 138, 0.22);
+}
+
+@media (max-width: 1240px) {
+  .scroll-path-rail {
+    display: none;
+  }
+}
+
+/* Inline chapter ornamental SVG stroke draw */
+.chapter-draw-rule {
+  display: block;
+  width: 100%;
+  height: 16px;
+  margin-bottom: clamp(20px, 2.4vw, 34px);
+  overflow: visible;
+}
+
+.chapter-draw-rule path {
+  fill: none;
+  stroke: rgba(231, 201, 138, 0.36);
+  stroke-width: 1;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.35s var(--ease-expo);
+}
+
+.chapter-draw-rule path.is-drawn {
+  stroke: rgba(231, 201, 138, 0.56);
+}
+
+/* Hero calligraphy horizontal ink-flow reveal */
+.cjk-ink-wipe {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: cjk-brush-reveal 1.45s var(--ease-expo) 0.22s both;
+}
+
+@keyframes cjk-brush-reveal {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Gizem Akdağ-Inspired Hero Hairline Chapter Micro-HUD ---------- */
+.hero-index-hud {
+  margin-top: clamp(18px, 2.2vw, 28px);
+  width: min(100%, 340px);
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-hud-kicker {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-dim);
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(244, 236, 227, 0.18);
+}
+
+.hero-hud-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 12px;
+  align-items: center;
+  gap: 10px;
+  padding: 6.5px 0;
+  border-bottom: 1px solid rgba(244, 236, 227, 0.12);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(244, 236, 227, 0.72);
+  transition: padding-left 0.3s var(--ease-expo), color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+}
+
+.hero-hud-row:hover {
+  padding-left: 7px;
+  color: var(--ink);
+  border-bottom-color: rgba(231, 201, 138, 0.42);
+}
+
+.hud-num {
+  color: var(--accent);
+  font-size: 10.5px;
+}
+
+.hud-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-drop {
+  justify-self: end;
+  width: 6px;
+  height: 8px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  transform: rotate(180deg);
+  border: 1px solid rgba(244, 236, 227, 0.45);
+  transition: background-color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+}
+
+.hud-drop.is-solid,
+.hero-hud-row:hover .hud-drop {
+  background-color: var(--seal-soft);
+  border-color: var(--seal-soft);
+}
+
+@media (max-width: 960px) {
+  .plate-diff-badge {
+    left: 12px;
+    top: 12px;
+  }
+
+  .hero-index-hud {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after,
+  .cjk-ink-wipe {
+    animation: none !important;
+  }
+
+  .curtain-stage,
+  .diff-cursor {
+    display: none !important;
+  }
+
+  .menu-drawer,
+  .cmdk,
+  .js-ready [data-fluid-plate] .fluid-mask-shell {
+    clip-path: none !important;
+    transition: opacity 0.2s ease !important;
+  }
+
+  [data-portal-plate] .footer-visual-frame,
+  .plate-portal-ring {
+    transform: none !important;
+  }
 }

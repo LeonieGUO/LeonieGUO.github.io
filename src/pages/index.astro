@@ -141,15 +141,15 @@ const totalArchiveCount = allPosts.length + readingNotes.length + statuses.lengt
     </a>
   </aside>
 
-  <!-- Museum Exhibition Hero: Vyutpatti Typography + Tangut Woodblock Frontispiece -->
-  <section id="top" class="hero-stage" aria-label="Introduction">
+  <!-- Museum Exhibition Hero: Gizem Editorial Typography + Portal Woodblock Plate -->
+  <section id="top" class="hero-stage" data-hero-portal aria-label="Introduction">
     <canvas class="hero-dots" data-hero-dots aria-hidden="true"></canvas>
     <div class="frame hero-grid">
       <div class="hero-copy" data-hero-copy>
         <p class="eyebrow">{siteConfig.role}</p>
 
         <h1 class="hero-title">
-          {siteConfig.name}<span class="dot">.</span>
+          Guo <span class="hero-title-italic">Xiajie</span><span class="dot">.</span>
         </h1>
 
         <div class="hero-cjk" lang="zh-Hant">
@@ -161,32 +161,59 @@ const totalArchiveCount = allPosts.length + readingNotes.length + statuses.lengt
         </p>
 
         <div class="hero-actions">
-          <a class="editorial-link" href="#studies">
+          <a class="editorial-link" href="#studies" data-cursor="STUDIES ↓">
             <span>Philological inquiries</span>
             <span class="arrow" aria-hidden="true">↘</span>
           </a>
-          <a class="editorial-link" href="#atelier">
+          <a class="editorial-link" href="#atelier" data-cursor="ATELIER ↓">
             <span>Digital atelier</span>
             <span class="arrow" aria-hidden="true">↘</span>
           </a>
-          <a class="hero-email" href={`mailto:${siteConfig.email}`}>
+          <a class="hero-email" href={`mailto:${siteConfig.email}`} data-cursor="MAIL ↗">
             {siteConfig.email}
           </a>
         </div>
+
+        <!-- Gizem-inspired Hairline Chapter Index Micro-HUD -->
+        <nav class="hero-index-hud" aria-label="Chapters">
+          <span class="hero-hud-kicker">INDEX · CHAPTERS</span>
+          <a class="hero-hud-row" href="#inscriptions">
+            <span class="hud-num">00</span>
+            <span class="hud-name">Inscriptions · Epigraph Deck</span>
+            <span class="hud-drop is-solid" aria-hidden="true"></span>
+          </a>
+          <a class="hero-hud-row" href="#studies">
+            <span class="hud-num">01</span>
+            <span class="hud-name">Studies · Tangut &amp; Tibetan</span>
+            <span class="hud-drop" aria-hidden="true"></span>
+          </a>
+          <a class="hero-hud-row" href="#atelier">
+            <span class="hud-num">02</span>
+            <span class="hud-name">Atelier · Vyutpatti Suite</span>
+            <span class="hud-drop" aria-hidden="true"></span>
+          </a>
+          <a class="hero-hud-row" href="#vita">
+            <span class="hud-num">04</span>
+            <span class="hud-name">Vita · Script Morph &amp; CV</span>
+            <span class="hud-drop" aria-hidden="true"></span>
+          </a>
+        </nav>
       </div>
 
-      <figure class="hero-plate-col" style="margin: 0;">
+      <figure class="hero-plate-col" style="margin: 0;" data-fluid-plate>
         <div class="plate-frame" data-cover-parallax>
+          <div class="plate-portal-ring" aria-hidden="true"></div>
           <div
             class="plate-flipper"
             data-plate-flip
+            data-cursor="TURN ↻"
             role="button"
             tabindex="0"
             aria-pressed="false"
             aria-label="Turn the frontispiece over to read its catalogue card"
           >
             <div class="plate-face plate-front">
-              <div class="plate-inner">
+              <div class="plate-inner fluid-mask-shell">
                 <img
                   class="plate-img"
                   src={withBase(siteConfig.coverImage)}
@@ -195,6 +222,11 @@ const totalArchiveCount = allPosts.length + readingNotes.length + statuses.lengt
                   height="1270"
                   fetchpriority="high"
                 />
+              </div>
+              <!-- Technique 5: Difference-Blend Overlapping Plate Label -->
+              <div class="plate-diff-badge" aria-hidden="true">
+                <span class="plate-diff-index">PLATE I</span>
+                <span class="plate-diff-script" lang="txg">𗼇𗟲</span>
               </div>
               <span class="plate-turn-hint" aria-hidden="true">Turn over ↻</span>
             </div>
@@ -248,6 +280,9 @@ const totalArchiveCount = allPosts.length + readingNotes.length + statuses.lengt
   {siteConfig.sections.inscriptions && (
     <section id="inscriptions" class="section-block section-inscriptions">
       <div class="frame">
+        <svg class="chapter-draw-rule" viewBox="0 0 1200 18" preserveAspectRatio="none" aria-hidden="true">
+          <path data-svg-draw d="M 0 9 C 240 9, 320 2, 540 9 C 760 16, 940 9, 1200 9" />
+        </svg>
         <InscriptionsStage />
       </div>
     </section>
@@ -257,6 +292,9 @@ const totalArchiveCount = allPosts.length + readingNotes.length + statuses.lengt
   {siteConfig.sections.studies && (
     <section id="studies" class="section-block">
       <div class="frame">
+        <svg class="chapter-draw-rule" viewBox="0 0 1200 18" preserveAspectRatio="none" aria-hidden="true">
+          <path data-svg-draw d="M 0 9 L 420 9 C 520 9, 550 2, 600 9 C 650 16, 680 9, 780 9 L 1200 9" />
+        </svg>
         <p class="eyebrow" data-reveal="fade">01 — Studies</p>
         <h2 class="section-heading">
           <span class="mask">
@@ -274,6 +312,7 @@ const totalArchiveCount = allPosts.length + readingNotes.length + statuses.lengt
                 href={item.external ? item.href : withBase(item.href)}
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener noreferrer' : undefined}
+                data-cursor="READ ↗"
               >
                 <span class="work-index">{item.index}</span>
                 <div class="work-main">
@@ -288,12 +327,12 @@ const totalArchiveCount = allPosts.length + readingNotes.length + statuses.lengt
           ))}
         </ol>
 
-        <div class="folio-solo" data-reveal="scale" data-delay="80">
+        <div class="folio-solo" data-reveal="scale" data-delay="80" data-cursor="ORBIT 3D">
           <ConcertinaFolio />
         </div>
 
         <div class="section-footer-action" data-reveal="fade">
-          <a class="editorial-link" href={withBase('/studies')}>
+          <a class="editorial-link" href={withBase('/studies')} data-cursor="OPEN ↗">
             <span>All studies &amp; thesis notes</span>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
@@ -306,6 +345,9 @@ const totalArchiveCount = allPosts.length + readingNotes.length + statuses.lengt
   {siteConfig.sections.atelier && (
     <section id="atelier" class="section-block">
       <div class="frame">
+        <svg class="chapter-draw-rule" viewBox="0 0 1200 18" preserveAspectRatio="none" aria-hidden="true">
+          <path data-svg-draw d="M 0 9 C 280 15, 420 3, 600 9 C 780 15, 920 3, 1200 9" />
+        </svg>
         <p class="eyebrow" data-reveal="fade">02 — Atelier</p>
         <h2 class="section-heading">
           <span class="mask">
@@ -322,7 +364,7 @@ const totalArchiveCount = allPosts.length + readingNotes.length + statuses.lengt
         <VyutpattiFeature />
 
         <div class="section-footer-action" data-reveal="fade">
-          <a class="editorial-link" href={withBase('/atelier')}>
+          <a class="editorial-link" href={withBase('/atelier')} data-cursor="ENTER ↗">
             <span>Enter atelier</span>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
@@ -335,6 +377,9 @@ const totalArchiveCount = allPosts.length + readingNotes.length + statuses.lengt
   {siteConfig.sections.marginalia && (
     <section id="marginalia" class="section-block">
       <div class="frame">
+        <svg class="chapter-draw-rule" viewBox="0 0 1200 18" preserveAspectRatio="none" aria-hidden="true">
+          <path data-svg-draw d="M 0 9 L 510 9 Q 600 1, 690 9 L 1200 9" />
+        </svg>
         <p class="eyebrow" data-reveal="fade">03 — Marginalia</p>
         <h2 class="section-heading">
           <span class="mask">
@@ -406,6 +451,9 @@ const totalArchiveCount = allPosts.length + readingNotes.length + statuses.lengt
   {siteConfig.sections.vita && (
     <section id="vita" class="section-block">
       <div class="frame">
+        <svg class="chapter-draw-rule" viewBox="0 0 1200 18" preserveAspectRatio="none" aria-hidden="true">
+          <path data-svg-draw d="M 0 9 C 220 3, 440 15, 600 9 C 760 3, 980 15, 1200 9" />
+        </svg>
         <p class="eyebrow" data-reveal="fade">04 — Vita</p>
         <h2 class="section-heading">
           <span class="mask">
@@ -422,7 +470,7 @@ const totalArchiveCount = allPosts.length + readingNotes.length + statuses.lengt
             </p>
 
             <div data-reveal="fade" data-delay="150">
-              <a class="cta-circle-link" href={withBase('/vita')}>
+              <a class="cta-circle-link" href={withBase('/vita')} data-cursor="VITA →">
                 <span>Curriculum &amp; languages</span>
                 <span class="cta-circle" aria-hidden="true"><span>→</span></span>
               </a>

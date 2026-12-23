@@ -35,27 +35,31 @@ function isCurrent(href: string): boolean {
     <nav class="site-nav" aria-label="Primary navigation">
       {navItems.map((item) => (
         <a
-          class="nav-link"
+          class="nav-pill"
           href={item.href}
           aria-current={isCurrent(item.href) ? 'page' : undefined}
+          data-cursor="OPEN"
         >
-          {item.label}
+          <span class="nav-pill-idx" aria-hidden="true">{item.index}</span>
+          <span>{item.label}</span>
         </a>
       ))}
       <a
-        class="nav-link nav-link-accent"
+        class="nav-pill nav-pill-solid"
         href={siteConfig.vyutpatti.appUrl}
         target="_blank"
         rel="noopener noreferrer"
+        data-cursor="LAUNCH ↗"
       >
-        Vyutpatti <span aria-hidden="true">↗</span>
+        <span>Vyutpatti</span>
+        <span aria-hidden="true">↗</span>
       </a>
-      <button type="button" class="search-pill" data-cmdk-open aria-label="Search the site">
+      <button type="button" class="search-pill" data-cmdk-open aria-label="Search the site" data-cursor="SEARCH">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
           <path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
         </svg>
-        <span class="search-pill-label">Search</span>
+        <span class="search-pill-label">Index</span>
         <kbd data-cmdk-hotkey>⌘K</kbd>
       </button>
     </nav>
@@ -133,17 +137,47 @@ function isCurrent(href: string): boolean {
     toggle.dataset.bound = 'true';
 
     const label = toggle.querySelector<HTMLElement>('.menu-trigger-label');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let closeTimer = 0;
+
+    const getOrigin = () => {
+      const r = toggle.getBoundingClientRect();
+      return {
+        x: r.left + r.width / 2,
+        y: r.top + r.height / 2,
+      };
+    };
 
     const setOpen = (open: boolean) => {
+      window.clearTimeout(closeTimer);
       toggle.setAttribute('aria-expanded', String(open));
       toggle.classList.toggle('is-open', open);
       if (label) label.textContent = open ? 'Close' : 'Menu';
-      drawer.hidden = !open;
-      drawer.setAttribute('aria-hidden', String(!open));
-      requestAnimationFrame(() => {
-        drawer.classList.toggle('is-open', open);
-      });
-      document.documentElement.classList.toggle('menu-open', open);
+
+      const { x, y } = getOrigin();
+      const maxR = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      ) + 40;
+      drawer.style.setProperty('--fx', `${x.toFixed(1)}px`);
+      drawer.style.setProperty('--fy', `${y.toFixed(1)}px`);
+      drawer.style.setProperty('--fr', `${maxR.toFixed(1)}px`);
+
+      if (open) {
+        drawer.hidden = false;
+        drawer.setAttribute('aria-hidden', 'false');
+        document.documentElement.classList.add('menu-open');
+        requestAnimationFrame(() => {
+          drawer.classList.add('is-open');
+        });
+      } else {
+        drawer.classList.remove('is-open');
+        drawer.setAttribute('aria-hidden', 'true');
+        document.documentElement.classList.remove('menu-open');
+        closeTimer = window.setTimeout(() => {
+          drawer.hidden = true;
+        }, reduce ? 0 : 620);
+      }
     };
 
     toggle.addEventListener('click', () => {

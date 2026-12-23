@@ -255,8 +255,21 @@ const config = {
       input!.setAttribute('aria-activedescendant', flat.length ? `cmdk-opt-${activeIdx}` : '');
     }
 
-    function open(seedText = '') {
+    function open(seedText = '', originEl?: HTMLElement | null) {
       if (!root!.hidden) return;
+      if (originEl) {
+        const r = originEl.getBoundingClientRect();
+        const ox = r.left + r.width / 2;
+        const oy = r.top + r.height / 2;
+        const mr = Math.hypot(Math.max(ox, window.innerWidth - ox), Math.max(oy, window.innerHeight - oy)) + 40;
+        root!.style.setProperty('--fx', `${ox.toFixed(1)}px`);
+        root!.style.setProperty('--fy', `${oy.toFixed(1)}px`);
+        root!.style.setProperty('--fr', `${mr.toFixed(1)}px`);
+      } else {
+        root!.style.setProperty('--fx', '50vw');
+        root!.style.setProperty('--fy', '24vh');
+        root!.style.setProperty('--fr', '140vmax');
+      }
       root!.hidden = false;
       root!.setAttribute('aria-hidden', 'false');
       document.documentElement.classList.add('cmdk-open');
@@ -282,7 +295,7 @@ const config = {
       window.setTimeout(() => {
         root!.hidden = true;
         root!.setAttribute('aria-hidden', 'true');
-      }, 260);
+      }, 480);
     }
 
     async function choose(e: Entry | undefined, newTab = false) {
@@ -371,10 +384,10 @@ const config = {
     });
 
     root.querySelectorAll('[data-cmdk-close]').forEach((el) => el.addEventListener('click', close));
-    document.querySelectorAll('[data-cmdk-open]').forEach((el) =>
+    document.querySelectorAll<HTMLElement>('[data-cmdk-open]').forEach((el) =>
       el.addEventListener('click', (ev) => {
         ev.preventDefault();
-        open();
+        open('', el);
       })
     );
 

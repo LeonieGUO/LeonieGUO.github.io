@@ -1,0 +1,154 @@
+---
+/**
+ * Technique 6 — Scroll-Driven SVG Path Drawing Guide
+ * Renders a refined vertical Silk-Road architectural thread along the left gutter
+ * whose stroke draws dynamically with scroll progress, complete with a luminous
+ * traveling nib and chapter waypoints. Also animates inline [data-svg-draw]
+ * horizontal ornamental rules across sections.
+ */
+---
+
+<div class="scroll-path-rail" data-scroll-path-rail aria-hidden="true">
+  <svg
+    class="scroll-path-svg"
+    viewBox="0 0 44 620"
+    fill="none"
+    preserveAspectRatio="none"
+  >
+    <defs>
+      <linearGradient id="scrollThreadGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="rgba(231, 201, 138, 0.35)" />
+        <stop offset="55%" stop-color="#e7c98a" />
+        <stop offset="100%" stop-color="#b3141e" />
+      </linearGradient>
+    </defs>
+
+    <!-- Faint architectural ghost track -->
+    <path
+      class="scroll-path-ghost"
+      d="M 22 10 C 22 72, 10 102, 22 156 C 34 210, 12 250, 22 310 C 32 370, 10 416, 22 472 C 34 528, 22 572, 22 610"
+      stroke="rgba(244, 236, 227, 0.08)"
+      stroke-width="1"
+    />
+
+    <!-- Live scroll-drawn path -->
+    <path
+      class="scroll-path-active"
+      data-scroll-thread
+      d="M 22 10 C 22 72, 10 102, 22 156 C 34 210, 12 250, 22 310 C 32 370, 10 416, 22 472 C 34 528, 22 572, 22 610"
+      stroke="url(#scrollThreadGrad)"
+      stroke-width="1.35"
+      stroke-linecap="round"
+    />
+
+    <!-- Chapter waypoint rings -->
+    <circle class="scroll-path-node" data-path-node="0.02" cx="22" cy="18" r="2.5" />
+    <circle class="scroll-path-node" data-path-node="0.24" cx="22" cy="156" r="2.5" />
+    <circle class="scroll-path-node" data-path-node="0.50" cx="22" cy="310" r="2.5" />
+    <circle class="scroll-path-node" data-path-node="0.76" cx="22" cy="472" r="2.5" />
+    <circle class="scroll-path-node" data-path-node="0.98" cx="22" cy="604" r="2.5" />
+
+    <!-- Luminous traveling pen nib -->
+    <circle class="scroll-path-nib-halo" data-scroll-nib-halo cx="22" cy="10" r="7" />
+    <circle class="scroll-path-nib" data-scroll-nib cx="22" cy="10" r="3" />
+  </svg>
+</div>
+
+<script>
+  let pathScrollHandler: (() => void) | null = null;
+  let pathObserver: IntersectionObserver | null = null;
+
+  function teardownScrollPath() {
+    if (pathScrollHandler) {
+      window.removeEventListener('scroll', pathScrollHandler);
+      window.removeEventListener('resize', pathScrollHandler);
+      pathScrollHandler = null;
+    }
+    if (pathObserver) {
+      pathObserver.disconnect();
+      pathObserver = null;
+    }
+  }
+
+  function initScrollPathGuide() {
+    teardownScrollPath();
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const thread = document.querySelector<SVGPathElement>('[data-scroll-thread]');
+    const nib = document.querySelector<SVGCircleElement>('[data-scroll-nib]');
+    const nibHalo = document.querySelector<SVGCircleElement>('[data-scroll-nib-halo]');
+    const nodes = Array.from(document.querySelectorAll<SVGCircleElement>('[data-path-node]'));
+
+    // 1. Setup inline section-divider SVG path draws ([data-svg-draw])
+    const drawPaths = Array.from(document.querySelectorAll<SVGGeometryElement>('[data-svg-draw]'));
+    drawPaths.forEach((p) => {
+      try {
+        const len = p.getTotalLength();
+        p.style.strokeDasharray = `${len.toFixed(1)}`;
+        p.style.strokeDashoffset = reduceMotion ? '0' : `${len.toFixed(1)}`;
+        if (reduceMotion) p.classList.add('is-drawn');
+      } catch {
+        /* ignore */
+      }
+    });
+
+    if (!reduceMotion && drawPaths.length > 0 && 'IntersectionObserver' in window) {
+      pathObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              const target = entry.target as SVGGeometryElement;
+              target.classList.add('is-drawn');
+              target.style.strokeDashoffset = '0';
+              pathObserver?.unobserve(target);
+            }
+          }
+        },
+        { threshold: 0.15, rootMargin: '0px 0px -8% 0px' }
+      );
+      drawPaths.forEach((p) => pathObserver?.observe(p));
+    }
+
+    // 2. Setup continuous scroll-linked vertical spine
+    if (!thread) return;
+    const totalLen = thread.getTotalLength();
+    thread.style.strokeDasharray = `${totalLen.toFixed(2)}`;
+
+    let raf = 0;
+    const paint = () => {
+      raf = 0;
+      const vh = window.innerHeight || 1;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+
+      const drawLen = reduceMotion ? totalLen : totalLen * progress;
+      thread.style.strokeDashoffset = `${(totalLen - drawLen).toFixed(2)}`;
+
+      if (nib && nibHalo) {
+        const pt = thread.getPointAtLength(drawLen);
+        nib.setAttribute('cx', pt.x.toFixed(1));
+        nib.setAttribute('cy', pt.y.toFixed(1));
+        nibHalo.setAttribute('cx', pt.x.toFixed(1));
+        nibHalo.setAttribute('cy', pt.y.toFixed(1));
+      }
+
+      nodes.forEach((node) => {
+        const threshold = Number(node.dataset.pathNode || '0');
+        node.classList.toggle('is-reached', progress >= threshold - 0.015);
+      });
+    };
+
+    const schedule = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(paint);
+    };
+
+    paint();
+    pathScrollHandler = schedule;
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+  }
+
+  document.addEventListener('astro:page-load', initScrollPathGuide);
+  document.addEventListener('astro:before-swap', teardownScrollPath);
+</script>

@@ -1,0 +1,240 @@
+---
+/**
+ * Global Motion Stage:
+ * 1. Curtain Wipe Transition (initial editorial reveal + Astro ClientRouter page sweeps)
+ * 2. Difference-Blend Magnetic Editorial Cursor (mix-blend-mode: difference)
+ * 3. Shared SVG Fluid-Ink Displacement Filter for organic Fluid Mask Reveals
+ */
+import { siteConfig } from '../data/site';
+---
+
+<!-- Shared SVG Fluid Ink Edge Filter (used by fluid-mask reveals) -->
+<svg class="motion-svg-defs" aria-hidden="true" width="0" height="0" focusable="false">
+  <defs>
+    <filter id="fluid-ink-filter" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.016 0.024"
+        numOctaves="3"
+        seed="7"
+        result="noise"
+      />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="26"
+        xChannelSelector="R"
+        yChannelSelector="G"
+      />
+    </filter>
+  </defs>
+</svg>
+
+<!-- 1. Dual-Layer Editorial Curtain Wipe Overlay (persists seamlessly across Astro swaps) -->
+<div class="curtain-stage" data-curtain-stage transition:persist="curtain-stage" aria-hidden="true">
+  <div class="curtain-under" data-curtain-under></div>
+  <div class="curtain-panel" data-curtain-panel>
+    <div class="curtain-mark">
+      <span class="curtain-seal" aria-hidden="true"></span>
+      <span class="curtain-wordmark">{siteConfig.name}</span>
+      <span class="curtain-sep" aria-hidden="true">·</span>
+      <span class="curtain-cjk" lang="zh-Hant">{siteConfig.cjkName}</span>
+    </div>
+    <div class="curtain-rule" aria-hidden="true"></div>
+  </div>
+</div>
+
+<!-- 5. Difference-Blend Magnetic Editorial Cursor (desktop fine-pointer only) -->
+<div class="diff-cursor" data-diff-cursor transition:persist="diff-cursor" aria-hidden="true">
+  <div class="diff-cursor-ring" data-diff-cursor-ring>
+    <span class="diff-cursor-label" data-diff-cursor-label></span>
+  </div>
+</div>
+
+<script>
+  const win = window as any;
+
+  function initMotionStage() {
+    if (win.__motionStageBound) return;
+    win.__motionStageBound = true;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const curtainStage = document.querySelector<HTMLElement>('[data-curtain-stage]');
+
+    // ---- 1. Curtain Wipe: Initial Entrance + Astro ClientRouter Transitions ----
+    if (curtainStage) {
+      const hasVisited = (() => {
+        try {
+          return sessionStorage.getItem('xiajie_curtain_seen') === '1';
+        } catch {
+          return false;
+        }
+      })();
+
+      if (!reduceMotion && !hasVisited) {
+        curtainStage.classList.add('is-intro');
+        try {
+          sessionStorage.setItem('xiajie_curtain_seen', '1');
+        } catch {
+          /* ignore */
+        }
+        window.setTimeout(() => {
+          curtainStage.classList.add('is-lifting');
+          window.setTimeout(() => {
+            curtainStage.classList.remove('is-intro', 'is-lifting');
+          }, 860);
+        }, 380);
+      }
+
+      if (!reduceMotion) {
+        let curtainTimer = 0;
+
+        document.addEventListener('astro:before-preparation', (ev: any) => {
+          const originalLoader = ev.loader;
+          if (typeof originalLoader !== 'function') return;
+
+          ev.loader = async () => {
+            window.clearTimeout(curtainTimer);
+            curtainStage.classList.remove('is-lifting', 'is-intro');
+            curtainStage.classList.add('is-entering');
+
+            await Promise.all([
+              originalLoader(),
+              new Promise<void>((resolve) => window.setTimeout(resolve, 360)),
+            ]);
+          };
+        });
+
+        document.addEventListener('astro:after-swap', () => {
+          if (!curtainStage.classList.contains('is-entering')) return;
+          requestAnimationFrame(() => {
+            curtainStage.classList.remove('is-entering');
+            curtainStage.classList.add('is-lifting');
+            curtainTimer = window.setTimeout(() => {
+              curtainStage.classList.remove('is-lifting');
+            }, 820);
+          });
+        });
+      }
+    }
+
+    // ---- 5. Difference-Blend Editorial Cursor (Fine Pointer Only) ----
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const cursorEl = document.querySelector<HTMLElement>('[data-diff-cursor]');
+    const labelEl = document.querySelector<HTMLElement>('[data-diff-cursor-label]');
+
+    if (finePointer && !reduceMotion && cursorEl && labelEl) {
+      let cx = -120;
+      let cy = -120;
+      let tx = -120;
+      let ty = -120;
+      let visible = false;
+      let raf = 0;
+
+      const INTERACTIVE_SEL =
+        '[data-cursor], a, button, [role="button"], .plate-flipper, .insc-card, .vyutpatti-spotlight, .footer-visual-frame';
+      const TITLE_SEL = 'h1, .section-heading, .page-title, .about-statement';
+
+      const tick = () => {
+        cx += (tx - cx) * 0.2;
+        cy += (ty - cy) * 0.2;
+        cursorEl.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+
+        if (Math.abs(tx - cx) > 0.15 || Math.abs(ty - cy) > 0.15) {
+          raf = requestAnimationFrame(tick);
+        } else {
+          raf = 0;
+        }
+      };
+
+      const kick = () => {
+        if (!raf) raf = requestAnimationFrame(tick);
+      };
+
+      const updateTargetState = (target: EventTarget | null) => {
+        const el = target instanceof HTMLElement ? target : null;
+        if (!el) {
+          cursorEl.dataset.state = 'default';
+          labelEl.textContent = '';
+          return;
+        }
+
+        const explicit = el.closest<HTMLElement>('[data-cursor]');
+        if (explicit && explicit.dataset.cursor) {
+          cursorEl.dataset.state = 'label';
+          labelEl.textContent = explicit.dataset.cursor;
+          return;
+        }
+
+        const heading = el.closest<HTMLElement>(TITLE_SEL);
+        if (heading) {
+          cursorEl.dataset.state = 'invert';
+          labelEl.textContent = '';
+          return;
+        }
+
+        const interactive = el.closest<HTMLElement>(INTERACTIVE_SEL);
+        if (interactive) {
+          cursorEl.dataset.state = 'hover';
+          labelEl.textContent = '';
+          return;
+        }
+
+        cursorEl.dataset.state = 'default';
+        labelEl.textContent = '';
+      };
+
+      window.addEventListener(
+        'pointermove',
+        (e: PointerEvent) => {
+          if (e.pointerType !== 'mouse') return;
+          tx = e.clientX;
+          ty = e.clientY;
+          if (!visible) {
+            cx = tx;
+            cy = ty;
+            visible = true;
+            cursorEl.classList.add('is-active');
+          }
+          updateTargetState(e.target);
+          kick();
+        },
+        { passive: true }
+      );
+
+      let scrollCheckRaf = 0;
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!visible || scrollCheckRaf) return;
+          scrollCheckRaf = requestAnimationFrame(() => {
+            scrollCheckRaf = 0;
+            updateTargetState(document.elementFromPoint(tx, ty));
+          });
+        },
+        { passive: true }
+      );
+
+      document.addEventListener('pointerdown', () => {
+        cursorEl.classList.add('is-pressed');
+      });
+
+      document.addEventListener('pointerup', () => {
+        cursorEl.classList.remove('is-pressed');
+      });
+
+      document.documentElement.addEventListener('mouseleave', () => {
+        visible = false;
+        cursorEl.classList.remove('is-active');
+      });
+
+      document.addEventListener('astro:after-swap', () => {
+        cursorEl.dataset.state = 'default';
+        labelEl.textContent = '';
+      });
+    }
+  }
+
+  initMotionStage();
+  document.addEventListener('astro:page-load', initMotionStage);
+</script>

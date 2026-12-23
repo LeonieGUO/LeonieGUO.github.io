@@ -7,7 +7,10 @@ import HimalayanRidge from './HimalayanRidge.astro';
 <footer class="site-footer">
   <div class="frame">
     <div class="footer-top">
-      <span class="footer-label">Colophon</span>
+      <span class="footer-label">
+        <span class="footer-seal-dot" aria-hidden="true"></span>
+        Colophon
+      </span>
       <div class="footer-links">
         {siteConfig.socials.map((item) => (
           <a
@@ -20,23 +23,30 @@ import HimalayanRidge from './HimalayanRidge.astro';
             {item.external && <span aria-hidden="true">↗</span>}
           </a>
         ))}
-        <a class="footer-link" href="#top" data-back-to-top>
+        <a class="footer-link" href="#top" data-back-to-top data-cursor="TOP ↑">
           Back to top <span aria-hidden="true">↑</span>
         </a>
       </div>
     </div>
 
-    <div class="footer-visual-wrap" data-reveal="scale">
-      <div class="footer-visual-frame">
-        <img
-          class="footer-visual-img"
-          data-footer-parallax
-          src={withBase(siteConfig.footerImage)}
-          alt={siteConfig.footerImageAlt}
-          width="1680"
-          height="758"
-          loading="lazy"
-        />
+    <!-- Fluid Mask Reveal + Portal Depth Zoom + Difference-Blend Editorial Overlay -->
+    <div class="footer-visual-wrap" data-fluid-plate data-portal-plate>
+      <div class="footer-visual-frame" data-cursor="COLOPHON">
+        <div class="fluid-mask-shell">
+          <img
+            class="footer-visual-img"
+            data-footer-parallax
+            src={withBase(siteConfig.footerImage)}
+            alt={siteConfig.footerImageAlt}
+            width="1680"
+            height="758"
+            loading="lazy"
+          />
+        </div>
+        <div class="footer-diff-caption" aria-hidden="true">
+          <span class="diff-kicker">COLOPHON · PLATE II</span>
+          <span class="diff-display" lang="bo">ཨོཾ་མ་ཎི་པདྨེ་ཧཱུྃ</span>
+        </div>
       </div>
     </div>
 
