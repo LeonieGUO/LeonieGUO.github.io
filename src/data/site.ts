@@ -159,6 +159,19 @@ export const siteConfig = {
     workbenchUrl: 'https://leonieguo.github.io/vyutpatti/',
   },
 
+  // 數位語文學旗艦專案三 — Vyutpatti-Tangut-Cursive-OCR
+  vyutpattiCursiveOcr: {
+    name: 'Vyutpatti-Tangut-Cursive-OCR',
+    label: '草書',
+    eyebrow: 'Historical OCR · MIT Open-Source Model',
+    headline: 'Cursive Tangut Optical Character Recognition Residual Model',
+    description:
+      'A domain-gated 2.3 MB residual OCR model for cursive Tangut (caoshu) manuscripts built on top of an ONNX glyph backbone (tangut-mixocr mixocr-v4.9). Under zero-leakage LOOCV across 173 unseen cursive specimens, Top-1 accuracy rises from 30.64% to 61.27% (Top-5: 47.40% → 82.66%; Top-24: 65.90% → 89.02%) while maintaining 100.00% Top-1 on 387 unseen woodblock prints.',
+    repoUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-cursive-ocr',
+    hfUrl: 'https://huggingface.co/XiajieGuo/vyutpatti-tangut-cursive-ocr',
+    benchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-cursive-ocr/blob/main/eval_reports/model_meta.json',
+  },
+
   // 01 — 代表研究與學術專案
   research: [
     {

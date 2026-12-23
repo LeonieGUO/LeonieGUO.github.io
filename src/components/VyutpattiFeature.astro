@@ -3,6 +3,7 @@ import { siteConfig } from '../data/site';
 
 const v = siteConfig.vyutpatti;
 const vt = siteConfig.vyutpattiTangut;
+const vc = siteConfig.vyutpattiCursiveOcr;
 
 const modules = [
   {
@@ -63,6 +64,37 @@ const tangutLlmModules = [
     tag: 'Stage 4 · GRPO · Macro Avg 1.98% → 43.90% (22.2×)',
     detail:
       'Applies 4 deterministic Python philological verifiers over 150 strictly held-out Tangut-Bench items (84.67% phonology, 55.68% Buddhist parallel translation, 43.05% zero-dictionary Leipzig glossing, 24.43% UD parsing), exportable to Apple Silicon MLX 4-bit.',
+  },
+];
+
+const cursiveOcrModules = [
+  {
+    index: '01',
+    title: 'Dual-Embedding ONNX Extraction',
+    tag: 'Architecture · 2.3 MB Residual Layer',
+    detail:
+      'A pure-Python protobuf patcher exposes dual 512-dim L2-normalized embeddings from the underlying ONNX glyph backbone alongside original classification logits (max_diff = 0.0000).',
+  },
+  {
+    index: '02',
+    title: 'Calligraphic Adaptation & Prototype Bank',
+    tag: 'Dataset · 108 Characters · 210 Specimens',
+    detail:
+      'Trains an L2-regularized residual linear layer and multi-prototype cosine bank on 210 historical cursive Tangut specimens (2,100 geometric/brush augmentations) paired with 774 printed woodblock negative controls.',
+  },
+  {
+    index: '03',
+    title: 'Domain-Gated Inference Modes',
+    tag: 'Calibration · Cursive 0.92 vs. Printed 0.24',
+    detail:
+      'A logistic cursive-vs-printed classifier regulates residual fusion across auto, cursive, and baseline modes, preserving 100.00% Top-1 accuracy on 387 unseen printed holdout samples.',
+  },
+  {
+    index: '04',
+    title: 'Zero-Leakage LOOCV Benchmarks',
+    tag: 'Evaluation · Top-1 30.64% → 61.27% · Top-5 82.66%',
+    detail:
+      'Strict Leave-One-Out Cross-Validation across 173 unseen real cursive manuscript specimens lifts Top-1 from 30.64% to 61.27%, Top-5 from 47.40% to 82.66%, and Top-24 from 65.90% to 89.02%.',
   },
 ];
 ---
@@ -245,6 +277,103 @@ const tangutLlmModules = [
     </a>
     <a class="ext-chip is-muted" href={vt.benchUrl} target="_blank" rel="noopener noreferrer">
       Tangut-Bench Report ↗
+    </a>
+  </div>
+
+  <span class="ghost-cursor" data-ghost-cursor aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="22" height="22">
+      <path
+        d="M4.5 3.2l14.6 8.1c.6.3.5 1.2-.2 1.4l-6 1.6-2.9 5.6c-.3.6-1.2.5-1.4-.1L4 4.1c-.2-.6.3-1.1.5-.9z"
+        fill="#e7c98a"
+        stroke="#09090b"
+        stroke-width="1.2"
+        stroke-linejoin="round"
+      ></path>
+    </svg>
+    <span class="ghost-ripple"></span>
+  </span>
+</aside>
+
+<aside
+  class="vyutpatti-spotlight"
+  aria-label="Vyutpatti-Tangut-Cursive-OCR Residual Model"
+  data-reveal="scale"
+  data-delay="180"
+  data-spotlight
+  data-vyutpatti-card
+>
+  <div class="vyutpatti-header">
+    <div class="vyutpatti-brand">
+      <span class="vyutpatti-eyebrow">{vc.eyebrow}</span>
+      <div class="vyutpatti-title-row">
+        <h3 class="vyutpatti-name">
+          <a href={vc.repoUrl} target="_blank" rel="noopener noreferrer">
+            {vc.name}<span class="dot">.</span>
+          </a>
+        </h3>
+        <span class="vyutpatti-tibetan" lang="zh-Hant">{vc.label}</span>
+      </div>
+      <p class="vyutpatti-subtitle">{vc.headline}</p>
+    </div>
+
+    <div class="vyutpatti-actions">
+      <button
+        type="button"
+        class="rehearse-btn"
+        data-rehearse
+        aria-pressed="false"
+        title="Watch a guided tour of the cursive OCR architecture"
+      >
+        <span class="rehearse-icon" aria-hidden="true"></span>
+        <span class="rehearse-label" data-rehearse-label>Show me how</span>
+      </button>
+      <a
+        class="vyutpatti-cta"
+        href={vc.repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-rehearse-cta
+      >
+        <span>Explore OCR</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <p class="vyutpatti-desc">{vc.description}</p>
+
+  <div class="vyutpatti-modules" role="tablist" aria-label="Vyutpatti-Tangut-Cursive-OCR components">
+    {cursiveOcrModules.map((mod, idx) => (
+      <button
+        type="button"
+        class:list={['vyutpatti-module-tab', { 'is-active': idx === 0 }]}
+        role="tab"
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        data-vmod-tab={String(idx)}
+        data-vmod-tag={mod.tag}
+        data-vmod-detail={mod.detail}
+      >
+        <span class="vmod-index">{mod.index}</span>
+        <span class="vmod-title">{mod.title}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="vyutpatti-module-panel" aria-live="polite" data-vmod-panel>
+    <span class="vmod-panel-tag" data-vmod-panel-tag>{cursiveOcrModules[0].tag}</span>
+    <p class="vmod-panel-detail" data-vmod-panel-detail>{cursiveOcrModules[0].detail}</p>
+  </div>
+
+  <div class="vyutpatti-links">
+    <a class="editorial-link" href={vc.repoUrl} target="_blank" rel="noopener noreferrer">
+      <span>GitHub Repository (LeonieGUO/vyutpatti-tangut-cursive-ocr)</span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="ext-chip is-muted" href={vc.hfUrl} target="_blank" rel="noopener noreferrer">
+      Hugging Face Weights ↗
+    </a>
+    <a class="ext-chip is-muted" href={vc.benchUrl} target="_blank" rel="noopener noreferrer">
+      LOOCV Benchmark ↗
     </a>
   </div>
 
