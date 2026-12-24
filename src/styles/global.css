@@ -103,6 +103,7 @@ main,
   pointer-events: none;
   overflow: hidden;
   background-color: var(--page);
+  contain: strict;
 }
 
 .bg-manuscript {
@@ -177,28 +178,16 @@ main,
   border-right: 1px solid rgba(231, 201, 138, 0.042);
 }
 
-/* Living analog lithograph film grain (Gizem-inspired tactile print jitter) */
+/* Subtle ultra-light archival texture (zero feTurbulence SVG repaint cost) */
 body::after {
   content: '';
   position: fixed;
-  inset: -4%;
+  inset: 0;
   z-index: 90;
   pointer-events: none;
-  opacity: 0.055;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-  animation: analog-grain 1.35s steps(6) infinite;
-}
-
-@keyframes analog-grain {
-  0% { transform: translate(0, 0); }
-  17% { transform: translate(-1.8%, 1.2%); }
-  33% { transform: translate(1.4%, -1.6%); }
-  50% { transform: translate(-1.2%, -1.4%); }
-  67% { transform: translate(1.8%, 1.1%); }
-  83% { transform: translate(-0.8%, 1.9%); }
-  100% { transform: translate(0, 0); }
+  opacity: 0.025;
+  background-image: radial-gradient(rgba(244, 236, 227, 0.65) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
 }
 
 ::selection {
@@ -2002,12 +1991,10 @@ button {
     ),
     linear-gradient(
       125deg,
-      rgba(17, 17, 22, 0.78) 0%,
-      rgba(11, 11, 15, 0.68) 52%,
-      rgba(9, 9, 12, 0.76) 100%
+      rgba(17, 17, 22, 0.9) 0%,
+      rgba(11, 11, 15, 0.86) 52%,
+      rgba(9, 9, 12, 0.92) 100%
     );
-  backdrop-filter: blur(18px) saturate(1.28);
-  -webkit-backdrop-filter: blur(18px) saturate(1.28);
   box-shadow:
     0 24px 64px -28px rgba(0, 0, 0, 0.82),
     inset 0 1px 0 rgba(231, 201, 138, 0.12);
@@ -2513,9 +2500,7 @@ button {
    ============================================================ */
 
 .site-footer {
-  background: linear-gradient(180deg, rgba(7, 7, 10, 0.82) 0%, rgba(5, 5, 7, 0.94) 100%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: linear-gradient(180deg, rgba(7, 7, 10, 0.92) 0%, rgba(5, 5, 7, 0.98) 100%);
   border-top: 1px solid var(--line);
   padding-top: clamp(56px, 7vw, 88px);
   padding-bottom: 0;
@@ -3411,38 +3396,31 @@ button {
 }
 
 .js-ready [data-reveal='mask'] {
-  transform: translateY(108%);
-  filter: blur(4px);
-  opacity: 0;
-  transition:
-    transform 1.05s var(--ease-expo),
-    filter 0.85s var(--ease-expo),
-    opacity 0.8s var(--ease-out);
-}
-
-.js-ready [data-reveal='fade'] {
-  transform: translate3d(0, 24px, 0) scale(0.988);
-  filter: blur(7px);
-  opacity: 0;
-  transition:
-    transform 0.82s var(--ease-expo),
-    filter 0.78s var(--ease-expo),
-    opacity 0.76s var(--ease-out);
-}
-
-.js-ready [data-reveal='scale'] {
-  transform: translate3d(0, 20px, 0) scale(0.968);
-  filter: blur(8px);
+  transform: translate3d(0, 108%, 0);
   opacity: 0;
   transition:
     transform 0.92s var(--ease-expo),
-    filter 0.85s var(--ease-expo),
-    opacity 0.82s var(--ease-out);
+    opacity 0.72s var(--ease-out);
+}
+
+.js-ready [data-reveal='fade'] {
+  transform: translate3d(0, 22px, 0);
+  opacity: 0;
+  transition:
+    transform 0.76s var(--ease-expo),
+    opacity 0.68s var(--ease-out);
+}
+
+.js-ready [data-reveal='scale'] {
+  transform: translate3d(0, 18px, 0) scale(0.975);
+  opacity: 0;
+  transition:
+    transform 0.84s var(--ease-expo),
+    opacity 0.74s var(--ease-out);
 }
 
 .js-ready [data-reveal].is-visible {
   transform: translate3d(0, 0, 0) scale(1);
-  filter: blur(0);
   opacity: 1;
 }
 
@@ -4437,6 +4415,12 @@ html.cmdk-open {
     linear-gradient(#000 0 0) content-box exclude,
     linear-gradient(#000 0 0);
   animation: beam-orbit 4.6s linear infinite;
+  animation-play-state: paused;
+}
+
+.vyutpatti-cta:hover::after,
+.vyutpatti-cta.is-ghost-hover::after {
+  animation-play-state: running;
 }
 
 @keyframes beam-orbit {
@@ -4806,22 +4790,13 @@ html.cmdk-open {
 }
 
 /* ---------- 1. Curtain Wipe Transition & First-Visit Exhibition Ceremony ---------- */
-html.is-curtain-hold main {
-  transform: scale(1.032);
-  transform-origin: center top;
-  transition: transform 0.95s var(--ease-expo);
-}
-
-html.is-curtain-reveal main {
-  transform: scale(1);
-}
-
 .curtain-stage {
   position: fixed;
   inset: 0;
   z-index: 220;
   pointer-events: none;
   visibility: hidden;
+  contain: strict;
 }
 
 .curtain-stage.is-intro,
@@ -4998,11 +4973,18 @@ html.is-curtain-reveal main {
   stroke-dasharray: 1.2 9.4;
   transform-origin: 140px 140px;
   animation: curtain-orbit-cw 22s linear infinite;
+  animation-play-state: paused;
 }
 
 .curtain-ring-arcs {
   transform-origin: 140px 140px;
   animation: curtain-orbit-ccw 18s linear infinite;
+  animation-play-state: paused;
+}
+
+.curtain-stage.is-intro .curtain-ring-dial,
+.curtain-stage.is-intro .curtain-ring-arcs {
+  animation-play-state: running;
 }
 
 .curtain-ring-arcs path {
@@ -5018,7 +5000,6 @@ html.is-curtain-reveal main {
 
 .curtain-polar-dot {
   fill: var(--seal-soft);
-  filter: drop-shadow(0 0 6px var(--seal-glow));
 }
 
 .curtain-ring-ghost {
@@ -5030,16 +5011,14 @@ html.is-curtain-reveal main {
   stroke: url(#curtainRingGrad);
   stroke-width: 1.65;
   stroke-linecap: round;
-  filter: drop-shadow(0 0 12px rgba(231, 201, 138, 0.45));
 }
 
 .curtain-orb-halo {
-  fill: rgba(231, 201, 138, 0.22);
+  fill: rgba(231, 201, 138, 0.24);
 }
 
 .curtain-orb-tip {
   fill: #fff6e0;
-  filter: drop-shadow(0 0 8px rgba(231, 201, 138, 0.85));
 }
 
 @keyframes curtain-orbit-cw {
@@ -5069,16 +5048,14 @@ html.is-curtain-reveal main {
   align-items: center;
   gap: 8px;
   opacity: 0;
-  filter: blur(7px);
-  transform: scale(0.91);
-  transition: opacity 0.36s var(--ease-out), filter 0.42s var(--ease-expo), transform 0.42s var(--ease-expo);
+  transform: translate3d(0, 6px, 0) scale(0.93);
+  transition: opacity 0.32s var(--ease-out), transform 0.38s var(--ease-expo);
   white-space: nowrap;
 }
 
 .curtain-script-item.is-active {
   opacity: 1;
-  filter: blur(0);
-  transform: scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .curtain-script-glyph {
@@ -5161,7 +5138,6 @@ html.is-curtain-reveal main {
 .curtain-cjk-svg {
   height: clamp(28px, 3vw, 38px);
   width: auto;
-  filter: drop-shadow(0 0 18px rgba(231, 201, 138, 0.24));
 }
 
 .curtain-subtitle {
@@ -5292,43 +5268,24 @@ html.is-curtain-reveal main {
   }
 }
 
-/* ---------- 2. Fluid Mask Reveal (Organic Ink-Bloom Aperture) ---------- */
-.fluid-mask-shell {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-.js-ready [data-fluid-plate] .fluid-mask-shell {
-  clip-path: circle(calc(18% + var(--fluid-p, 0) * 100%) at 50% 50%);
-  transition: clip-path 0.85s var(--ease-fluid);
-  will-change: clip-path;
-}
-
-.js-ready [data-fluid-plate].is-fluid-open .fluid-mask-shell {
-  clip-path: circle(120% at 50% 50%);
-}
-
-/* Subtle fluid ink sheen expanding from center on plate hover */
+/* ---------- 2. Fluid Mask Sheen (Zero-Cost CSS Radial Glow — never clips artwork) ---------- */
 .plate-inner::before,
 .footer-visual-frame::before {
   content: '';
   position: absolute;
-  inset: -14%;
+  inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 50%, rgba(231, 201, 138, 0.14), transparent 56%);
-  filter: url(#fluid-ink-filter);
+  background: radial-gradient(circle at 50% 50%, rgba(231, 201, 138, 0.14), transparent 64%);
   opacity: 0;
-  transform: scale(0.42);
-  transition: transform 0.9s var(--ease-fluid), opacity 0.6s var(--ease-out);
+  transform: scale(0.65);
+  transition: transform 0.75s var(--ease-expo), opacity 0.5s var(--ease-out);
 }
 
 .plate-frame:hover .plate-inner::before,
 .footer-visual-frame:hover::before {
-  opacity: 0.65;
-  transform: scale(1.06);
+  opacity: 0.72;
+  transform: scale(1.04);
 }
 
 /* ---------- 3. Portal Zoom Transition (3D Spatial Depth) ---------- */
@@ -5773,8 +5730,7 @@ html.is-curtain-reveal main {
   }
 
   .menu-drawer,
-  .cmdk,
-  .js-ready [data-fluid-plate] .fluid-mask-shell {
+  .cmdk {
     clip-path: none !important;
     transition: opacity 0.2s ease !important;
   }

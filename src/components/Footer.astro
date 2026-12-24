@@ -32,20 +32,18 @@ import HimalayanRidge from './HimalayanRidge.astro';
       </div>
     </div>
 
-    <!-- Fluid Mask Reveal + Portal Depth Zoom + Difference-Blend Editorial Overlay -->
-    <div class="footer-visual-wrap" data-fluid-plate data-portal-plate>
+    <!-- Portal Depth Zoom + Difference-Blend Editorial Overlay -->
+    <div class="footer-visual-wrap" data-portal-plate>
       <div class="footer-visual-frame" data-cursor="COLOPHON">
-        <div class="fluid-mask-shell">
-          <img
-            class="footer-visual-img"
-            data-footer-parallax
-            src={withBase(siteConfig.footerImage)}
-            alt={siteConfig.footerImageAlt}
-            width="1680"
-            height="758"
-            loading="lazy"
-          />
-        </div>
+        <img
+          class="footer-visual-img"
+          data-footer-parallax
+          src={withBase(siteConfig.footerImage)}
+          alt={siteConfig.footerImageAlt}
+          width="1680"
+          height="758"
+          loading="lazy"
+        />
         <div class="footer-diff-caption" aria-hidden="true">
           <span class="diff-kicker">COLOPHON · PLATE II</span>
           <span class="diff-display" lang="bo">ཨོཾ་མ་ཎི་པདྨེ་ཧཱུྃ</span>

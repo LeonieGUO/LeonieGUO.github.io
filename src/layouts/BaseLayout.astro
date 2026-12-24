@@ -172,7 +172,6 @@ const vyutpattiFontFaces = `
         const heroCopy = document.querySelector<HTMLElement>('[data-hero-copy]');
         const bgManuscript = document.querySelector<HTMLElement>('[data-bg-manuscript]');
         const footerPlate = document.querySelector<HTMLElement>('[data-footer-parallax]');
-        const fluidPlates = Array.from(document.querySelectorAll<HTMLElement>('[data-fluid-plate]'));
         const portalPlates = Array.from(document.querySelectorAll<HTMLElement>('[data-portal-plate]'));
         const inscriptionTrack = document.querySelector<HTMLElement>('[data-inscription-track]');
         const inscriptionProgress = document.querySelector<HTMLElement>('[data-inscription-progress]');
@@ -241,12 +240,12 @@ const vyutpattiFontFaces = `
           });
         }
 
-        // Cursor-reactive antique-gold halftone dot field behind the hero
+        // Cursor-reactive antique-gold halftone dot field behind the hero (optimized 60fps)
         const dotsCanvas = document.querySelector<HTMLCanvasElement>('[data-hero-dots]');
         if (dotsCanvas) {
           const ctx = dotsCanvas.getContext('2d');
           const host = dotsCanvas.parentElement as HTMLElement;
-          const GAP = 22;
+          const GAP = 28;
           let w = 0;
           let h = 0;
           let dpr = 1;
@@ -257,7 +256,7 @@ const vyutpattiFontFaces = `
 
           const resize = () => {
             const rect = host.getBoundingClientRect();
-            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            dpr = Math.min(window.devicePixelRatio || 1, 1.5);
             w = rect.width;
             h = rect.height;
             dotsCanvas.width = Math.round(w * dpr);
@@ -272,25 +271,31 @@ const vyutpattiFontFaces = `
             const t = (now - start) / 1000;
             mouse.x += (mouse.tx - mouse.x) * 0.14;
             mouse.y += (mouse.ty - mouse.y) * 0.14;
-            mouse.energy *= 0.965;
+            mouse.energy *= 0.96;
             ctx.clearRect(0, 0, w, h);
-            const R = 170;
+            const R = 165;
+            const R2 = R * R;
+            const hasMouse = mouse.x > -500;
             for (let y = GAP / 2; y < h; y += GAP) {
+              const cy = Math.cos(y * 0.016 - t * 0.6);
+              const dy = hasMouse ? y - mouse.y : 9999;
+              const dy2 = dy * dy;
               for (let x = GAP / 2; x < w; x += GAP) {
-                const wave = Math.sin(x * 0.012 + t * 0.9) * Math.cos(y * 0.016 - t * 0.6);
-                let a = 0.05 + wave * 0.03;
-                let r = 0.85 + wave * 0.25;
-                const dx = x - mouse.x;
-                const dy = y - mouse.y;
-                const d = Math.sqrt(dx * dx + dy * dy);
-                if (d < R) {
-                  const f = 1 - d / R;
-                  const ease = f * f * (0.55 + mouse.energy * 0.45);
-                  a += ease * 0.62;
-                  r += ease * 1.9;
+                const wave = Math.sin(x * 0.012 + t * 0.9) * cy;
+                let a = 0.055 + wave * 0.028;
+                let r = 0.85 + wave * 0.22;
+                if (hasMouse && dy2 < R2) {
+                  const dx = x - mouse.x;
+                  const d2 = dx * dx + dy2;
+                  if (d2 < R2) {
+                    const f = 1 - Math.sqrt(d2) / R;
+                    const ease = f * f * (0.55 + mouse.energy * 0.45);
+                    a += ease * 0.6;
+                    r += ease * 1.85;
+                  }
                 }
-                if (a <= 0.01) continue;
-                ctx.fillStyle = `rgba(231, 201, 138, ${Math.min(a, 0.78).toFixed(3)})`;
+                if (a <= 0.015) continue;
+                ctx.fillStyle = `rgba(231, 201, 138, ${Math.min(a, 0.78).toFixed(2)})`;
                 ctx.beginPath();
                 ctx.arc(x, y, r, 0, Math.PI * 2);
                 ctx.fill();
@@ -299,8 +304,19 @@ const vyutpattiFontFaces = `
           };
 
           const loop = (now: number) => {
+            if (document.documentElement.classList.contains('is-curtain-hold')) {
+              raf = 0;
+              return;
+            }
             draw(now);
             if (visible && !reduceMotion) raf = window.requestAnimationFrame(loop);
+            else raf = 0;
+          };
+
+          const kickDots = () => {
+            if (!raf && visible && !reduceMotion && !document.documentElement.classList.contains('is-curtain-hold')) {
+              raf = window.requestAnimationFrame(loop);
+            }
           };
 
           const onMove = (e: PointerEvent) => {
@@ -312,6 +328,7 @@ const vyutpattiFontFaces = `
               mouse.y = mouse.ty;
             }
             mouse.energy = Math.min(1, mouse.energy + 0.08);
+            kickDots();
           };
           const onLeave = () => {
             mouse.tx = -9999;
@@ -322,18 +339,15 @@ const vyutpattiFontFaces = `
           const ro = new ResizeObserver(resize);
           ro.observe(host);
           const io = new IntersectionObserver((entries) => {
-            const nowVisible = entries[0]?.isIntersecting ?? true;
-            if (nowVisible && !visible && !reduceMotion) {
-              visible = true;
-              raf = window.requestAnimationFrame(loop);
-            }
-            visible = nowVisible;
+            visible = entries[0]?.isIntersecting ?? true;
+            if (visible) kickDots();
           });
           io.observe(host);
           host.addEventListener('pointermove', onMove, { passive: true });
           host.addEventListener('pointerleave', onLeave);
-          raf = window.requestAnimationFrame(loop);
+          window.addEventListener('xiajie:curtain-done', kickDots);
           if (reduceMotion) draw(performance.now());
+          else kickDots();
 
           spotlightCleanups.push(() => {
             window.cancelAnimationFrame(raf);
@@ -341,6 +355,7 @@ const vyutpattiFontFaces = `
             io.disconnect();
             host.removeEventListener('pointermove', onMove);
             host.removeEventListener('pointerleave', onLeave);
+            window.removeEventListener('xiajie:curtain-done', kickDots);
           });
         }
 
@@ -430,27 +445,13 @@ const vyutpattiFontFaces = `
             }
           }
 
-          // 2b. Fluid Mask Reveal + Portal Depth Plates on scroll
-          if (fluidPlates.length > 0) {
-            for (const plate of fluidPlates) {
-              if (reduceMotion) {
-                plate.classList.add('is-fluid-open');
-                plate.style.setProperty('--fluid-p', '1');
-                continue;
-              }
-              const r = plate.getBoundingClientRect();
-              const enterP = clamp01((vh * 0.94 - r.top) / (vh * 0.42));
-              plate.style.setProperty('--fluid-p', enterP.toFixed(4));
-              if (enterP > 0.14) plate.classList.add('is-fluid-open');
-            }
-          }
-
+          // 2b. Portal Depth Plates on scroll (pure compositor scale, never clips artwork)
           if (portalPlates.length > 0 && !reduceMotion) {
             for (const pPlate of portalPlates) {
               const r = pPlate.getBoundingClientRect();
               if (r.top < vh && r.bottom > 0) {
                 const progress = clamp01((vh - r.top) / (vh + r.height * 0.55));
-                const zScale = 0.9 + progress * 0.14;
+                const zScale = 0.94 + progress * 0.09;
                 pPlate.style.setProperty('--portal-scale', zScale.toFixed(4));
               }
             }

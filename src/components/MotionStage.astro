@@ -9,27 +9,7 @@ import { siteConfig } from '../data/site';
 import GuoXiajieCalligraphy from './GuoXiajieCalligraphy.astro';
 ---
 
-<!-- Shared SVG Fluid Ink Edge Filter (used by fluid-mask reveals) -->
-<svg class="motion-svg-defs" aria-hidden="true" width="0" height="0" focusable="false">
-  <defs>
-    <filter id="fluid-ink-filter" x="-15%" y="-15%" width="130%" height="130%">
-      <feTurbulence
-        type="fractalNoise"
-        baseFrequency="0.016 0.024"
-        numOctaves="3"
-        seed="7"
-        result="noise"
-      />
-      <feDisplacementMap
-        in="SourceGraphic"
-        in2="noise"
-        scale="26"
-        xChannelSelector="R"
-        yChannelSelector="G"
-      />
-    </filter>
-  </defs>
-</svg>
+<!-- Global Motion Stage (zero heavy SVG displacement filters for 60fps performance) -->
 
 <!-- 1. Dual-Layer Editorial Curtain Wipe Overlay (persists seamlessly across Astro swaps) -->
 <div class="curtain-stage" data-curtain-stage transition:persist="curtain-stage" aria-hidden="true">
@@ -198,13 +178,13 @@ import GuoXiajieCalligraphy from './GuoXiajieCalligraphy.astro';
         window.clearTimeout(finishTimer);
 
         if (counterEl) counterEl.textContent = '100';
-        document.documentElement.classList.add('is-curtain-reveal');
         curtainStage.classList.add('is-lifting');
 
         finishTimer = window.setTimeout(() => {
           curtainStage.classList.remove('is-intro', 'is-lifting', 'is-ceremony-ready');
-          document.documentElement.classList.remove('is-curtain-hold', 'is-curtain-reveal');
-        }, 880);
+          document.documentElement.classList.remove('is-curtain-hold');
+          window.dispatchEvent(new CustomEvent('xiajie:curtain-done'));
+        }, 820);
       };
 
       const playFirstVisitCeremony = () => {

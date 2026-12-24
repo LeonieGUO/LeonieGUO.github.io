@@ -117,6 +117,7 @@
     let raf = 0;
     const paint = () => {
       raf = 0;
+      if (window.innerWidth <= 1240) return;
       const vh = window.innerHeight || 1;
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
       const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
