@@ -172,6 +172,19 @@ export const siteConfig = {
     benchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-cursive-ocr/blob/main/eval_reports/model_meta.json',
   },
 
+  // 數位語文學旗艦專案四 — Tangut-Dhvani
+  tangutDhvani: {
+    name: 'Tangut-Dhvani',
+    sanskrit: 'ध्वनि',
+    eyebrow: 'Historical Phonology · 1.3 MB WebAssembly Speech Synth',
+    headline: 'Lightweight Articulatory Speech Synthesizer for Reconstructed Tangut',
+    description:
+      'Extracted and open-sourced from Vyutpatti — a zero-dependency 1.3 MB WebAssembly articulatory speech synthesizer for reconstructed Tangut (GX202411 & GHC across 5,878 characters) pairing Gong Xun (2025) “First-Ping-Highest” prosodic tones with CHIMERA physical vocal-tract modeling and studio DSP vocal mastering for browser, Node.js, and CLI.',
+    appUrl: 'https://leonieguo.github.io/tangut-dhvani/',
+    repoUrl: 'https://github.com/LeonieGUO/tangut-dhvani',
+    docsUrl: 'https://github.com/LeonieGUO/tangut-dhvani#readme',
+  },
+
   // 01 — 代表研究與學術專案
   research: [
     {
