@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import VyutpattiFeature from '../components/VyutpattiFeature.astro';
+import ActivityChronicle from '../components/ActivityChronicle.astro';
 import { siteConfig } from '../data/site';
 ---
 
@@ -16,6 +17,16 @@ import { siteConfig } from '../data/site';
   <section class="subpage-section">
     <div class="frame">
       <VyutpattiFeature />
+    </div>
+  </section>
+
+  <section id="chronicle" class="subpage-section">
+    <div class="frame">
+      <p class="eyebrow">Open-Source Chronicle</p>
+      <h2 class="section-heading">
+        Research radar &amp; <span class="serif-accent">activity</span><span class="dot">.</span>
+      </h2>
+      <ActivityChronicle />
     </div>
   </section>
 </BaseLayout>
