@@ -159,17 +159,18 @@ export const siteConfig = {
     workbenchUrl: 'https://leonieguo.github.io/vyutpatti/',
   },
 
-  // 數位語文學旗艦專案三 — Vyutpatti-Tangut-Cursive-OCR
-  vyutpattiCursiveOcr: {
-    name: 'Vyutpatti-Tangut-Cursive-OCR',
-    label: '草書',
-    eyebrow: 'Historical OCR · MIT Open-Source Model',
-    headline: 'Cursive Tangut Optical Character Recognition Residual Model',
+  // 數位語文學旗艦專案三 — Vyutpatti-Tangut-OCR
+  vyutpattiOcr: {
+    name: 'Vyutpatti-Tangut-OCR',
+    label: '識字',
+    eyebrow: 'Historical & Academic OCR · MIT Open-Source Suite',
+    headline: 'Cursive Manuscript & CASS Interlinear Table OCR Suite for Tangut',
     description:
-      'A domain-gated 2.3 MB residual OCR model for cursive Tangut (caoshu) manuscripts built on top of an ONNX glyph backbone (tangut-mixocr mixocr-v4.9). Under zero-leakage LOOCV across 173 unseen cursive specimens, Top-1 accuracy rises from 30.64% to 61.27% (Top-5: 47.40% → 82.66%; Top-24: 65.90% → 89.02%) while maintaining 100.00% Top-1 on 387 unseen woodblock prints.',
-    repoUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-cursive-ocr',
-    hfUrl: 'https://huggingface.co/XiajieGuo/vyutpatti-tangut-cursive-ocr',
-    benchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-cursive-ocr/blob/main/eval_reports/model_meta.json',
+      'A CPU-runnable MIT-licensed Tangut OCR suite built on top of tangut-mixocr (mixocr-v4.9) combining two specialized adapters: (1) cursive-v2 (8.5 MB, 505 chars), a domain-gated residual model lifting unseen Khara-Khoto Tang. 5116 Top-1 from 33.49% to 56.72% (+23.23 pts) and BabelStone cursive LOOCV from 30.64% to 57.80% with 100.00% zero-regression on printed holdouts; and (2) cass-table-v1 (11.5 MB), a structured CASS four-line/three-line interlinear table OCR engine with cross-row phonological-rhyme joint decoding (99.96% clean / 96.50% degraded scan Tangut Top-1) exporting directly to Leipzig gloss, LaTeX expex/gb4e, JSON, and QA audit HTML.',
+    repoUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr',
+    hfUrl: 'https://huggingface.co/XiajieGuo/vyutpatti-tangut-ocr',
+    benchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/cass_table_meta.json',
+    cursiveBenchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/model_meta.json',
   },
 
   // 數位語文學旗艦專案四 — Tangut-Dhvani

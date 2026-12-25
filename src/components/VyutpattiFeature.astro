@@ -3,7 +3,7 @@ import { siteConfig } from '../data/site';
 
 const v = siteConfig.vyutpatti;
 const vt = siteConfig.vyutpattiTangut;
-const vc = siteConfig.vyutpattiCursiveOcr;
+const vc = siteConfig.vyutpattiOcr;
 const vd = siteConfig.tangutDhvani;
 
 const modules = [
@@ -68,34 +68,34 @@ const tangutLlmModules = [
   },
 ];
 
-const cursiveOcrModules = [
+const tangutOcrModules = [
   {
     index: '01',
-    title: 'Dual-Embedding ONNX Extraction',
-    tag: 'Architecture · 2.3 MB Residual Layer',
+    title: 'Cursive & Khara-Khoto Residual Adapter (v2)',
+    tag: 'Manuscripts · 8.5 MB · 505 Chars · 100% Printed Holdout',
     detail:
-      'A pure-Python protobuf patcher exposes dual 512-dim L2-normalized embeddings from the underlying ONNX glyph backbone alongside original classification logits (max_diff = 0.0000).',
+      'Exposes dual 512-dim ONNX glyph embeddings (max_diff = 0.0000) and trains a domain-gated residual linear + multi-prototype bank across 505 Tangut characters, lifting unseen Khara-Khoto Tang. 5116 Top-1 from 33.49% to 56.72% (+23.23 pts), Tang. 2892 from 68.38% to 79.92%, and BabelStone cursive LOOCV from 30.64% to 57.80%.',
   },
   {
     index: '02',
-    title: 'Calligraphic Adaptation & Prototype Bank',
-    tag: 'Dataset · 108 Characters · 210 Specimens',
+    title: 'CASS Four-Line / Three-Line Grid Parser',
+    tag: 'Tables · Morphology · Merged Cells & Multi-Glyph Split',
     detail:
-      'Trains an L2-regularized residual linear layer and multi-prototype cosine bank on 210 historical cursive Tangut specimens (2,100 geometric/brush augmentations) paired with 774 printed woodblock negative controls.',
+      'Geometry-first border extraction with cross-row column consensus cleanly removes Word gridlines, handles merged translation cells and separator blanks, detects lacunae (□), strips adjacent punctuation/footnote circles, and splits double-glyph dhāraṇī cells (e.g., kjwi¹njɨ², dwu²wjuu¹).',
   },
   {
     index: '03',
-    title: 'Domain-Gated Inference Modes',
-    tag: 'Calibration · Cursive 0.92 vs. Printed 0.24',
+    title: 'Cross-Row Phonological-Rhyme Joint Decoder',
+    tag: 'cass-table-v1 · 99.96% Clean · 96.50% Degraded Scan',
     detail:
-      'A logistic cursive-vs-printed classifier regulates residual fusion across auto, cursive, and baseline modes, preserving 100.00% Top-1 accuracy on 387 unseen printed holdout samples.',
+      'Pairs a printed-table residual adapter (1,074 chars) with local Gong IPA (1,526 syllables), Sofronov rhyme (184 codes), and Leipzig tag classifiers. Cross-row MAP decoding rescues degraded Tangut Top-1 from 38.18% to 96.50% (+58.32 pts) while repairing IPA (86.37% degraded / 95.40% clean) and rhyme codes (98.50% clean).',
   },
   {
     index: '04',
-    title: 'Zero-Leakage LOOCV Benchmarks',
-    tag: 'Evaluation · Top-1 30.64% → 61.27% · Top-5 82.66%',
+    title: 'Direct Leipzig, LaTeX & QA Audit Export',
+    tag: 'Workflow · gloss · expex / gb4e · JSON · HTML Audit',
     detail:
-      'Strict Leave-One-Out Cross-Validation across 173 unseen real cursive manuscript specimens lifts Top-1 from 30.64% to 61.27%, Top-5 from 47.40% to 82.66%, and Top-24 from 65.90% to 89.02%.',
+      'Converts Word-bordered CASS four-line/five-line editions and three-line dhāraṇī tables directly into Leipzig gloss Markdown, compilable LaTeX (expex / gb4e), structured JSON, and a Red/Yellow/Green interactive HTML QA audit report entirely offline on CPU.',
   },
 ];
 
@@ -328,7 +328,7 @@ const dhvaniModules = [
 
 <aside
   class="vyutpatti-spotlight"
-  aria-label="Vyutpatti-Tangut-Cursive-OCR Residual Model"
+  aria-label="Vyutpatti-Tangut-OCR Suite"
   data-reveal="scale"
   data-delay="180"
   data-spotlight
@@ -354,7 +354,7 @@ const dhvaniModules = [
         class="rehearse-btn"
         data-rehearse
         aria-pressed="false"
-        title="Watch a guided tour of the cursive OCR architecture"
+        title="Watch a guided tour of the Vyutpatti-Tangut-OCR suite"
       >
         <span class="rehearse-icon" aria-hidden="true"></span>
         <span class="rehearse-label" data-rehearse-label>Show me how</span>
@@ -374,8 +374,8 @@ const dhvaniModules = [
 
   <p class="vyutpatti-desc">{vc.description}</p>
 
-  <div class="vyutpatti-modules" role="tablist" aria-label="Vyutpatti-Tangut-Cursive-OCR components">
-    {cursiveOcrModules.map((mod, idx) => (
+  <div class="vyutpatti-modules" role="tablist" aria-label="Vyutpatti-Tangut-OCR components">
+    {tangutOcrModules.map((mod, idx) => (
       <button
         type="button"
         class:list={['vyutpatti-module-tab', { 'is-active': idx === 0 }]}
@@ -392,20 +392,23 @@ const dhvaniModules = [
   </div>
 
   <div class="vyutpatti-module-panel" aria-live="polite" data-vmod-panel>
-    <span class="vmod-panel-tag" data-vmod-panel-tag>{cursiveOcrModules[0].tag}</span>
-    <p class="vmod-panel-detail" data-vmod-panel-detail>{cursiveOcrModules[0].detail}</p>
+    <span class="vmod-panel-tag" data-vmod-panel-tag>{tangutOcrModules[0].tag}</span>
+    <p class="vmod-panel-detail" data-vmod-panel-detail>{tangutOcrModules[0].detail}</p>
   </div>
 
   <div class="vyutpatti-links">
     <a class="editorial-link" href={vc.repoUrl} target="_blank" rel="noopener noreferrer">
-      <span>GitHub Repository (LeonieGUO/vyutpatti-tangut-cursive-ocr)</span>
+      <span>GitHub Repository (LeonieGUO/vyutpatti-tangut-ocr)</span>
       <span class="arrow" aria-hidden="true">↗</span>
     </a>
     <a class="ext-chip is-muted" href={vc.hfUrl} target="_blank" rel="noopener noreferrer">
       Hugging Face Weights ↗
     </a>
     <a class="ext-chip is-muted" href={vc.benchUrl} target="_blank" rel="noopener noreferrer">
-      LOOCV Benchmark ↗
+      CASS Table Benchmark ↗
+    </a>
+    <a class="ext-chip is-muted" href={vc.cursiveBenchUrl} target="_blank" rel="noopener noreferrer">
+      Cursive Benchmark ↗
     </a>
   </div>
 
