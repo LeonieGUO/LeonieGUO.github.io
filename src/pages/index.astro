@@ -9,6 +9,7 @@ import ScriptSphere from '../components/ScriptSphere.astro';
 import TangutSphere from '../components/TangutSphere.astro';
 import ConcertinaFolio from '../components/ConcertinaFolio.astro';
 import InscriptionsStage from '../components/InscriptionsStage.astro';
+import ActivityChronicle from '../components/ActivityChronicle.astro';
 import { siteConfig } from '../data/site';
 import { withBase } from '../utils/paths';
 import { TOPIC_TAGS, classifyTags } from '../utils/tags';
@@ -140,6 +141,10 @@ const totalArchiveCount = allPosts.length + readingNotes.length + statuses.lengt
       <span class="chapter-label">04 Vita</span>
       <span class="chapter-pip" aria-hidden="true"></span>
     </a>
+    <a class="chapter-dot" href="#chronicle" data-chapter-link="chronicle">
+      <span class="chapter-label">05 Chronicle</span>
+      <span class="chapter-pip" aria-hidden="true"></span>
+    </a>
   </aside>
 
   <!-- Museum Exhibition Hero: Gizem Editorial Typography + Portal Woodblock Plate -->
@@ -196,6 +201,11 @@ const totalArchiveCount = allPosts.length + readingNotes.length + statuses.lengt
           <a class="hero-hud-row" href="#vita">
             <span class="hud-num">04</span>
             <span class="hud-name">Vita · Script Morph &amp; CV</span>
+            <span class="hud-drop" aria-hidden="true"></span>
+          </a>
+          <a class="hero-hud-row" href="#chronicle">
+            <span class="hud-num">05</span>
+            <span class="hud-name">Chronicle · Radar &amp; Activity</span>
             <span class="hud-drop" aria-hidden="true"></span>
           </a>
         </nav>
@@ -494,4 +504,26 @@ const totalArchiveCount = allPosts.length + readingNotes.length + statuses.lengt
       </div>
     </section>
   )}
+
+  <!-- 05 — Chronicle (Interactive Research Radar & Live GitHub Contribution Activity) -->
+  <section id="chronicle" class="section-block">
+    <div class="frame">
+      <svg class="chapter-draw-rule" viewBox="0 0 1200 18" preserveAspectRatio="none" aria-hidden="true">
+        <path data-svg-draw d="M 0 9 L 440 9 C 520 2, 680 16, 760 9 L 1200 9" />
+      </svg>
+      <p class="eyebrow" data-reveal="fade">05 — Chronicle</p>
+      <h2 class="section-heading">
+        <span class="mask">
+          <span data-reveal="mask">
+            Research radar &amp; <span class="serif-accent">activity</span><span class="dot">.</span>
+          </span>
+        </span>
+      </h2>
+      <p class="writing-lead" data-reveal="fade" data-delay="70">
+        A live snapshot of open-source philological development and six-axis research focus across Tangut, Classical Tibetan, Sanskrit, OCR, and computational linguistics.
+      </p>
+
+      <ActivityChronicle />
+    </div>
+  </section>
 </BaseLayout>

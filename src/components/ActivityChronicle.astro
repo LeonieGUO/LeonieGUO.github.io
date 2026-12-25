@@ -1,0 +1,1598 @@
+---
+import activity from '../data/github-activity.json';
+
+interface AxisDef {
+  id: string;
+  label: string;
+  pct: number;
+  angleDeg: number;
+  note: string;
+}
+
+const AXES: AxisDef[] = [
+  {
+    id: 'tangut',
+    label: 'Tangut Philology',
+    pct: 96,
+    angleDeg: -90,
+    note: 'Khara-Khoto Esoteric Buddhist manuscripts, lexicography & reconstructed phonology.',
+  },
+  {
+    id: 'tibetan',
+    label: 'Classical Tibetan',
+    pct: 84,
+    angleDeg: -30,
+    note: 'Tantric textual transmission, bilingual collation & HMST 2026 editorial standards.',
+  },
+  {
+    id: 'sanskrit',
+    label: 'Sanskrit',
+    pct: 72,
+    angleDeg: 30,
+    note: 'Indic–Tibetan–Tangut Buddhist parallels, Prakriyā & grammatical pedagogy.',
+  },
+  {
+    id: 'tooling',
+    label: 'Digital Tooling',
+    pct: 88,
+    angleDeg: 90,
+    note: 'Vyutpatti reading workbench, Tangut-Dhvani WASM synth, Prakriyā & Unicode IME.',
+  },
+  {
+    id: 'llm',
+    label: 'LLM & AI Training',
+    pct: 76,
+    angleDeg: 150,
+    note: 'Vyutpatti-Tangut native-token 4B LLM, open-safe CPT/SFT/RLVR & Tangut-Bench.',
+  },
+  {
+    id: 'ocr',
+    label: 'OCR & Corpora',
+    pct: 92,
+    angleDeg: 210,
+    note: 'Cursive manuscript & CASS interlinear table OCR, Leipzig gloss & UD corpora.',
+  },
+];
+
+const BAR_AXES: AxisDef[] = [
+  AXES[0], // Tangut Philology
+  AXES[5], // OCR & Corpora
+  AXES[1], // Classical Tibetan
+  AXES[3], // Digital Tooling
+  AXES[2], // Sanskrit
+  AXES[4], // LLM & AI Training
+];
+
+const FLAGSHIP_REPOS = [
+  { name: 'vyutpatti', href: 'https://github.com/LeonieGUO/vyutpatti' },
+  { name: 'vyutpatti-tangut', href: 'https://github.com/LeonieGUO/vyutpatti-tangut' },
+  { name: 'vyutpatti-tangut-ocr', href: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr' },
+  { name: 'tangut-dhvani', href: 'https://github.com/LeonieGUO/tangut-dhvani' },
+  { name: 'prakriya', href: 'https://github.com/LeonieGUO/prakriya' },
+];
+
+// Radar geometry (viewBox 0 0 436 276)
+const CX = 218;
+const CY = 138;
+const R = 78;
+
+function polar(r: number, angleDeg: number) {
+  const rad = (angleDeg * Math.PI) / 180;
+  return {
+    x: Number((CX + r * Math.cos(rad)).toFixed(1)),
+    y: Number((CY + r * Math.sin(rad)).toFixed(1)),
+  };
+}
+
+const ringFractions = [0.25, 0.5, 0.75, 1.0];
+const ringPolygons = ringFractions.map((frac) => ({
+  frac,
+  points: AXES.map((a) => {
+    const p = polar(R * frac, a.angleDeg);
+    return `${p.x},${p.y}`;
+  }).join(' '),
+}));
+
+const axisGeometry = AXES.map((a) => {
+  const tip = polar(R, a.angleDeg);
+  const pt = polar(R * (a.pct / 100), a.angleDeg);
+  let lx = CX;
+  let lyPct = CY - R - 26;
+  let lyLbl = CY - R - 11;
+  let anchor: 'start' | 'middle' | 'end' = 'middle';
+
+  if (a.angleDeg === -90) {
+    lx = CX;
+    lyPct = CY - R - 27;
+    lyLbl = CY - R - 12;
+    anchor = 'middle';
+  } else if (a.angleDeg === 90) {
+    lx = CX;
+    lyPct = CY + R + 18;
+    lyLbl = CY + R + 33;
+    anchor = 'middle';
+  } else if (a.angleDeg === -30) {
+    lx = tip.x + 15;
+    lyPct = tip.y - 3;
+    lyLbl = tip.y + 12;
+    anchor = 'start';
+  } else if (a.angleDeg === 30) {
+    lx = tip.x + 15;
+    lyPct = tip.y - 1;
+    lyLbl = tip.y + 14;
+    anchor = 'start';
+  } else if (a.angleDeg === 150) {
+    lx = tip.x - 15;
+    lyPct = tip.y - 1;
+    lyLbl = tip.y + 14;
+    anchor = 'end';
+  } else {
+    lx = tip.x - 15;
+    lyPct = tip.y - 3;
+    lyLbl = tip.y + 12;
+    anchor = 'end';
+  }
+
+  return { ...a, tip, pt, lx, lyPct, lyLbl, anchor };
+});
+
+const dataPolygonPoints = axisGeometry.map((a) => `${a.pt.x},${a.pt.y}`).join(' ');
+
+// Contribution heatmap month labels
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const weeks = activity.weeks || [];
+const monthMarkers: { col: number; label: string }[] = [];
+let prevMonth = -1;
+weeks.forEach((week, idx) => {
+  const firstDay = week[0];
+  if (!firstDay) return;
+  const m = Number(firstDay.date.slice(5, 7)) - 1;
+  if (m !== prevMonth && idx < weeks.length - 1) {
+    // Avoid overlapping adjacent month labels at column 0/1
+    if (monthMarkers.length === 0 || idx - monthMarkers[monthMarkers.length - 1].col >= 3) {
+      monthMarkers.push({ col: idx, label: MONTHS[m] });
+    }
+    prevMonth = m;
+  }
+});
+
+// Commit bars scaling
+const maxCommits = Math.max(...(activity.topCommitRepos || []).map((r) => r.count), 1);
+
+// Diff squares helper
+function computeDiffSquares(adds: number, dels: number): ('add' | 'del' | 'neutral')[] {
+  const total = adds + dels;
+  if (total <= 0) return ['neutral', 'neutral', 'neutral', 'neutral', 'neutral'];
+  let addBlocks = Math.round((5 * adds) / total);
+  let delBlocks = Math.round((5 * dels) / total);
+  if (adds > 0 && addBlocks === 0) addBlocks = 1;
+  if (dels > 0 && delBlocks === 0 && addBlocks < 5) delBlocks = 1;
+  while (addBlocks + delBlocks > 5) {
+    if (addBlocks >= delBlocks) addBlocks -= 1;
+    else delBlocks -= 1;
+  }
+  const neutralBlocks = Math.max(0, 5 - addBlocks - delBlocks);
+  return [
+    ...Array<'add'>(addBlocks).fill('add'),
+    ...Array<'del'>(delBlocks).fill('del'),
+    ...Array<'neutral'>(neutralBlocks).fill('neutral'),
+  ];
+}
+
+const highlight = activity.highlight;
+const highlightSquares = highlight
+  ? computeDiffSquares(highlight.additions, highlight.deletions)
+  : [];
+
+const hasPrOrIssues =
+  (activity.recentPullRequests && activity.recentPullRequests.length > 0) ||
+  (activity.recentIssues && activity.recentIssues.length > 0);
+---
+
+<div class="chronicle-stack" data-activity-chronicle>
+  <!-- ================================================================
+       PANEL 1: Contribution Heatmap + Activity Overview + 6-Axis Radar
+       ================================================================ -->
+  <article class="chronicle-card" data-reveal="fade">
+    <div class="chronicle-accent-bar" aria-hidden="true"></div>
+
+    <!-- Top Strip: Yearly Contribution Calendar in Antique Gold -->
+    <div class="heatmap-band">
+      <div class="heatmap-head">
+        <div class="heatmap-title-group">
+          <span class="heatmap-count">{activity.yearlyTotalContributions.toLocaleString('en-US')}</span>
+          <span class="heatmap-subtitle">contributions in the last year</span>
+        </div>
+        <div class="heatmap-readout" data-heatmap-readout aria-live="polite">
+          Hover any day to inspect activity
+        </div>
+      </div>
+
+      <div class="heatmap-scroll">
+        <div class="heatmap-canvas" style={`--weeks: ${weeks.length};`}>
+          <div class="heatmap-months" aria-hidden="true">
+            {monthMarkers.map((m) => (
+              <span class="heatmap-month" style={`grid-column: ${m.col + 1} / span 3;`}>
+                {m.label}
+              </span>
+            ))}
+          </div>
+          <div class="heatmap-grid" role="img" aria-label={`${activity.yearlyTotalContributions} GitHub contributions over the past year`}>
+            {weeks.map((week) => (
+              <div class="heatmap-col">
+                {week.map((day) => (
+                  <span
+                    class={`heatmap-cell level-${day.level}`}
+                    data-day-date={day.date}
+                    data-day-count={day.count}
+                    title={`${day.date}: ${day.count} ${day.count === 1 ? 'contribution' : 'contributions'}`}
+                  ></span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="heatmap-foot">
+        <a
+          class="heatmap-profile-link"
+          href={activity.profileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cursor="GITHUB ↗"
+        >
+          @{activity.username} on GitHub ↗
+        </a>
+        <div class="heatmap-legend" aria-hidden="true">
+          <span>Less</span>
+          <span class="heatmap-cell level-0"></span>
+          <span class="heatmap-cell level-1"></span>
+          <span class="heatmap-cell level-2"></span>
+          <span class="heatmap-cell level-3"></span>
+          <span class="heatmap-cell level-4"></span>
+          <span>More</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flagship Repository Pills Bar -->
+    <div class="repo-pills-row" aria-label="Featured open-source repositories">
+      <div class="repo-pills-list">
+        {FLAGSHIP_REPOS.map((repo) => (
+          <a
+            class="repo-pill"
+            href={repo.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="REPO ↗"
+          >
+            <svg class="repo-pill-icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"
+              />
+            </svg>
+            <span>{repo.name}</span>
+          </a>
+        ))}
+      </div>
+      <span class="profile-tag">6-AXIS FOCUS PROFILE</span>
+    </div>
+
+    <!-- Split Panel: Left Activity Overview | Right 6-Axis Interactive Radar -->
+    <div class="overview-split">
+      <div class="overview-left">
+        <p class="card-kicker">RESEARCH &amp; DIGITAL PHILOLOGY</p>
+        <h3 class="card-serif-title">Activity overview</h3>
+
+        <p class="overview-repos-line">
+          <svg class="overview-repo-glyph" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"
+            />
+          </svg>
+          <span>
+            Building
+            <a href="https://github.com/LeonieGUO/vyutpatti" target="_blank" rel="noopener noreferrer">LeonieGUO/vyutpatti</a>,
+            <a href="https://github.com/LeonieGUO/vyutpatti-tangut" target="_blank" rel="noopener noreferrer">vyutpatti-tangut</a>,
+            <a href="https://github.com/LeonieGUO/vyutpatti-tangut-ocr" target="_blank" rel="noopener noreferrer">vyutpatti-tangut-ocr</a>,
+            <a href="https://github.com/LeonieGUO/tangut-dhvani" target="_blank" rel="noopener noreferrer">tangut-dhvani</a>
+            and
+            <a href="https://github.com/LeonieGUO/prakriya" target="_blank" rel="noopener noreferrer">prakriya</a>
+          </span>
+        </p>
+
+        <div class="axis-bars-grid">
+          {BAR_AXES.map((axis) => (
+            <button
+              type="button"
+              class="axis-bar-item"
+              data-axis-trigger={axis.id}
+              data-axis-note={axis.note}
+              data-axis-label={axis.label}
+              data-axis-pct={`${axis.pct}%`}
+            >
+              <span class="axis-bar-top">
+                <span class="axis-bar-name">{axis.label}</span>
+                <span class="axis-bar-pct">{axis.pct}%</span>
+              </span>
+              <span class="axis-bar-track" aria-hidden="true">
+                <span class="axis-bar-fill" style={`width: ${axis.pct}%;`}></span>
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <div class="axis-focus-note" data-axis-caption aria-live="polite">
+          <span class="axis-focus-dot" aria-hidden="true"></span>
+          <span data-axis-caption-text>
+            <strong>Tangut Philology (96%)</strong> — {AXES[0].note}
+          </span>
+        </div>
+      </div>
+
+      <div class="overview-right">
+        <svg
+          class="radar-svg"
+          viewBox="0 0 436 276"
+          role="img"
+          aria-label="Six-axis Research and Digital Philology Radar Chart"
+        >
+          <defs>
+            <linearGradient id="siteRadarFill" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e7c98a" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#c59b46" stop-opacity="0.11" />
+            </linearGradient>
+          </defs>
+
+          <!-- Concentric Hexagonal Rings -->
+          {ringPolygons.map((ring) => (
+            <polygon
+              points={ring.points}
+              fill="none"
+              stroke={ring.frac === 1 ? 'rgba(231,201,138,0.28)' : 'rgba(231,201,138,0.14)'}
+              stroke-width="1"
+              stroke-dasharray={ring.frac === 0.25 || ring.frac === 0.75 ? '2.5 3' : undefined}
+            />
+          ))}
+
+          <!-- Radial Spokes -->
+          {axisGeometry.map((a) => (
+            <line
+              class="radar-spoke"
+              data-axis-target={a.id}
+              x1={CX}
+              y1={CY}
+              x2={a.tip.x}
+              y2={a.tip.y}
+              stroke="rgba(231,201,138,0.24)"
+              stroke-width="1"
+            />
+          ))}
+
+          <!-- Filled Data Polygon -->
+          <polygon
+            points={dataPolygonPoints}
+            fill="url(#siteRadarFill)"
+            stroke="#e7c98a"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+
+          <!-- Center Anchor -->
+          <circle cx={CX} cy={CY} r="2.6" fill="#e7c98a" opacity="0.72" />
+
+          <!-- Interactive Vertex Nodes & Labels -->
+          {axisGeometry.map((a) => (
+            <g
+              class="radar-node"
+              data-axis-trigger={a.id}
+              data-axis-target={a.id}
+              data-axis-note={a.note}
+              data-axis-label={a.label}
+              data-axis-pct={`${a.pct}%`}
+              tabindex="0"
+              role="button"
+              aria-label={`${a.label}: ${a.pct}%`}
+            >
+              <circle class="radar-halo" cx={a.pt.x} cy={a.pt.y} r="7" fill="rgba(231,201,138,0.26)" />
+              <circle class="radar-dot" cx={a.pt.x} cy={a.pt.y} r="3.6" fill="#f7f4ec" stroke="#e7c98a" stroke-width="1.8" />
+              <circle cx={a.pt.x} cy={a.pt.y} r="15" fill="transparent" />
+              <text
+                class="radar-pct"
+                x={a.lx}
+                y={a.lyPct}
+                text-anchor={a.anchor}
+              >
+                {a.pct}%
+              </text>
+              <text
+                class="radar-lbl"
+                x={a.lx}
+                y={a.lyLbl}
+                text-anchor={a.anchor}
+              >
+                {a.label}
+              </text>
+            </g>
+          ))}
+        </svg>
+      </div>
+    </div>
+  </article>
+
+  <!-- ================================================================
+       PANEL 2: Live GitHub Contribution Activity Timeline
+       ================================================================ -->
+  <article class="chronicle-card timeline-card" data-reveal="fade" data-delay="90">
+    <div class="chronicle-accent-bar" aria-hidden="true"></div>
+
+    <header class="timeline-head">
+      <div>
+        <p class="card-kicker">LIVE GITHUB CHRONICLE</p>
+        <h3 class="card-serif-title">Contribution activity</h3>
+      </div>
+      <div class="timeline-head-right">
+        <span class="sync-pill">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span>AUTO-SYNCED · {activity.periodLabel.toUpperCase()}</span>
+        </span>
+      </div>
+    </header>
+
+    <div class="timeline-period-rule">
+      <span class="timeline-period-label">{activity.periodLabel}</span>
+      <span class="timeline-rule-line" aria-hidden="true"></span>
+    </div>
+
+    <ol class="timeline-list">
+      <!-- Node 1: Commits -->
+      <li class="timeline-node">
+        <span class="timeline-icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16">
+            <circle cx="8" cy="8" r="2.7" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <line x1="1.5" y1="8" x2="5" y2="8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="11" y1="8" x2="14.5" y2="8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </span>
+        <div class="timeline-body">
+          <h4 class="timeline-node-title">
+            Created {activity.totalCommits.toLocaleString('en-US')} {activity.totalCommits === 1 ? 'commit' : 'commits'} in {activity.commitRepoCount} {activity.commitRepoCount === 1 ? 'repository' : 'repositories'}
+          </h4>
+          <ul class="commit-repo-list">
+            {activity.topCommitRepos.map((r) => {
+              const barPct = Math.max(9, Math.round(Math.pow(r.count / maxCommits, 0.65) * 100));
+              return (
+                <li class="commit-repo-row">
+                  <a class="timeline-repo-link" href={r.url} target="_blank" rel="noopener noreferrer">
+                    {r.name}
+                  </a>
+                  <span class="commit-repo-meta">
+                    <span class="commit-repo-count">
+                      {r.count} {r.count === 1 ? 'commit' : 'commits'}
+                    </span>
+                    <span class="commit-bar-track" aria-hidden="true">
+                      <span class="commit-bar-fill" style={`width: ${barPct}%;`}></span>
+                    </span>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </li>
+
+      <!-- Node 2: Created Repositories -->
+      {activity.createdRepos && activity.createdRepos.length > 0 && (
+        <li class="timeline-node">
+          <span class="timeline-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16">
+              <rect x="3" y="2.5" width="10" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4" />
+              <line x1="5.6" y1="6" x2="10.4" y2="6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+              <line x1="5.6" y1="9.2" x2="9.4" y2="9.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <div class="timeline-body">
+            <h4 class="timeline-node-title">
+              Created {activity.totalCreatedRepos} {activity.totalCreatedRepos === 1 ? 'repository' : 'repositories'}
+            </h4>
+            <ul class="created-repo-list">
+              {activity.createdRepos.map((r) => (
+                <li class="created-repo-row">
+                  <a class="timeline-repo-link with-glyph" href={r.url} target="_blank" rel="noopener noreferrer">
+                    <svg class="mini-repo-glyph" viewBox="0 0 16 16" aria-hidden="true">
+                      <rect x="3" y="2.5" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3" />
+                      <line x1="5.5" y1="6" x2="10.5" y2="6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                      <line x1="5.5" y1="9" x2="9.2" y2="9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                    </svg>
+                    <span>{r.name}</span>
+                  </a>
+                  <span class="created-repo-right">
+                    <span class="lang-tag">
+                      <span class="lang-dot" style={`background: ${r.color};`} aria-hidden="true"></span>
+                      <span>{r.lang}</span>
+                    </span>
+                    <span class="timeline-date">{r.date}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      )}
+
+      <!-- Node 3: Pull Requests & Issues (auto-shown whenever present) -->
+      {hasPrOrIssues && (
+        <li class="timeline-node">
+          <span class="timeline-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16">
+              <circle cx="5" cy="4.2" r="1.8" fill="none" stroke="currentColor" stroke-width="1.4" />
+              <circle cx="5" cy="11.8" r="1.8" fill="none" stroke="currentColor" stroke-width="1.4" />
+              <circle cx="11" cy="11.8" r="1.8" fill="none" stroke="currentColor" stroke-width="1.4" />
+              <line x1="5" y1="6" x2="5" y2="10" stroke="currentColor" stroke-width="1.4" />
+              <path d="M6.8 4.2 H9.5 A1.5 1.5 0 0 1 11 5.7 V10" fill="none" stroke="currentColor" stroke-width="1.4" />
+            </svg>
+          </span>
+          <div class="timeline-body">
+            <h4 class="timeline-node-title">
+              Opened {activity.totalPullRequests} {activity.totalPullRequests === 1 ? 'pull request' : 'pull requests'} &amp; {activity.totalIssues} {activity.totalIssues === 1 ? 'issue' : 'issues'}
+            </h4>
+            <ul class="pr-issue-list">
+              {activity.recentPullRequests.map((pr) => (
+                <li class="pr-issue-row">
+                  <a class="pr-issue-link" href={pr.url} target="_blank" rel="noopener noreferrer">
+                    <span class={`state-pill state-${pr.state.toLowerCase()}`}>PR · {pr.state}</span>
+                    <span class="pr-issue-title">{pr.title}</span>
+                  </a>
+                  <span class="pr-issue-meta">
+                    <span class="pr-issue-repo">{pr.repo.split('/')[1]}</span>
+                    <span class="timeline-date">{pr.date}</span>
+                  </span>
+                </li>
+              ))}
+              {activity.recentIssues.map((iss) => (
+                <li class="pr-issue-row">
+                  <a class="pr-issue-link" href={iss.url} target="_blank" rel="noopener noreferrer">
+                    <span class={`state-pill state-${iss.state.toLowerCase()}`}>ISSUE · {iss.state}</span>
+                    <span class="pr-issue-title">{iss.title}</span>
+                  </a>
+                  <span class="pr-issue-meta">
+                    <span class="pr-issue-repo">{iss.repo.split('/')[1]}</span>
+                    <span class="timeline-date">{iss.date}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      )}
+
+      <!-- Node 4: Featured Milestone Card -->
+      {highlight && (
+        <li class="timeline-node is-last">
+          <span class="timeline-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16">
+              <path
+                d="M8 1.6 L9.8 6.2 L14.4 8 L9.8 9.8 L8 14.4 L6.2 9.8 L1.6 8 L6.2 6.2 Z"
+                fill="currentColor"
+              />
+            </svg>
+          </span>
+          <div class="timeline-body">
+            <div class="milestone-top">
+              <h4 class="timeline-node-title">
+                Latest milestone in{' '}
+                <a class="timeline-repo-link" href={highlight.repoUrl} target="_blank" rel="noopener noreferrer">
+                  {highlight.repo}
+                </a>
+              </h4>
+              <span class="timeline-date">{highlight.date}</span>
+            </div>
+
+            <a
+              class="milestone-box"
+              href={highlight.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="COMMIT ↗"
+            >
+              <div class="milestone-headline-row">
+                <svg class="milestone-commit-glyph" viewBox="0 0 16 16" aria-hidden="true">
+                  <circle cx="8" cy="8" r="2.8" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  <line x1="1.5" y1="8" x2="5" y2="8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                  <line x1="11" y1="8" x2="14.5" y2="8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+                <span class="milestone-headline">{highlight.headline}</span>
+              </div>
+              {highlight.description && <p class="milestone-desc">{highlight.description}</p>}
+              <div class="milestone-diff-row">
+                <span class="diff-add">+{highlight.additions.toLocaleString('en-US')}</span>
+                <span class="diff-del">-{highlight.deletions.toLocaleString('en-US')}</span>
+                <span class="diff-squares" aria-hidden="true">
+                  {highlightSquares.map((kind) => (
+                    <span class={`diff-sq is-${kind}`}></span>
+                  ))}
+                </span>
+                <span class="diff-meta">
+                  lines changed{highlight.lang ? ` · ${highlight.lang}` : ''}
+                </span>
+              </div>
+            </a>
+          </div>
+        </li>
+      )}
+    </ol>
+  </article>
+</div>
+
+<script>
+  function initActivityChronicle() {
+    document.querySelectorAll<HTMLElement>('[data-activity-chronicle]').forEach((root) => {
+      if (root.dataset.bound === '1') return;
+      root.dataset.bound = '1';
+
+      // 1. Synchronized Radar <-> Bar hover/focus interaction
+      const captionText = root.querySelector<HTMLElement>('[data-axis-caption-text]');
+      const triggers = root.querySelectorAll<HTMLElement>('[data-axis-trigger]');
+      const targets = root.querySelectorAll<Element>('[data-axis-target]');
+
+      const setActiveAxis = (id: string | null) => {
+        triggers.forEach((el) => {
+          el.classList.toggle('is-active', el.dataset.axisTrigger === id);
+        });
+        targets.forEach((el) => {
+          el.classList.toggle('is-active', el.getAttribute('data-axis-target') === id);
+        });
+        if (!id || !captionText) return;
+        const matched = root.querySelector<HTMLElement>(`[data-axis-trigger="${id}"]`);
+        if (matched && matched.dataset.axisLabel && matched.dataset.axisNote) {
+          captionText.innerHTML = '';
+          const strong = document.createElement('strong');
+          strong.textContent = `${matched.dataset.axisLabel} (${matched.dataset.axisPct || ''})`;
+          captionText.appendChild(strong);
+          captionText.appendChild(document.createTextNode(` — ${matched.dataset.axisNote}`));
+        }
+      };
+
+      setActiveAxis('tangut');
+
+      triggers.forEach((el) => {
+        const id = el.dataset.axisTrigger || null;
+        el.addEventListener('mouseenter', () => setActiveAxis(id));
+        el.addEventListener('focus', () => setActiveAxis(id));
+        el.addEventListener('click', () => setActiveAxis(id));
+      });
+
+      // 2. Contribution heatmap day readout
+      const readout = root.querySelector<HTMLElement>('[data-heatmap-readout]');
+      const defaultReadout = readout?.textContent || '';
+      const cells = root.querySelectorAll<HTMLElement>('.heatmap-grid .heatmap-cell');
+      cells.forEach((cell) => {
+        cell.addEventListener('mouseenter', () => {
+          if (!readout) return;
+          const date = cell.dataset.dayDate || '';
+          const cnt = Number(cell.dataset.dayCount || '0');
+          readout.textContent = `${date} · ${cnt} ${cnt === 1 ? 'contribution' : 'contributions'}`;
+          readout.classList.add('is-live');
+        });
+      });
+      const grid = root.querySelector('.heatmap-grid');
+      grid?.addEventListener('mouseleave', () => {
+        if (!readout) return;
+        readout.textContent = defaultReadout;
+        readout.classList.remove('is-live');
+      });
+    });
+  }
+
+  initActivityChronicle();
+  document.addEventListener('astro:page-load', initActivityChronicle);
+</script>
+
+<style>
+  .chronicle-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 28px;
+  }
+
+  .chronicle-card {
+    position: relative;
+    border-radius: 14px;
+    border: 1px solid var(--line-gold);
+    background:
+      radial-gradient(ellipse 46% 52% at 88% 18%, rgba(231, 201, 138, 0.085), transparent 72%),
+      radial-gradient(ellipse 42% 46% at 12% 88%, rgba(231, 201, 138, 0.05), transparent 70%),
+      var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 26px 30px 28px;
+    overflow: hidden;
+  }
+
+  .chronicle-accent-bar {
+    position: absolute;
+    left: 0;
+    top: 22px;
+    bottom: 22px;
+    width: 3px;
+    border-radius: 0 2px 2px 0;
+    background: var(--accent);
+    opacity: 0.82;
+  }
+
+  /* ---- Heatmap Band ---- */
+  .heatmap-band {
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid rgba(231, 201, 138, 0.14);
+  }
+
+  .heatmap-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .heatmap-title-group {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .heatmap-count {
+    font-family: var(--mono);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .heatmap-subtitle {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+
+  .heatmap-readout {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    transition: color 0.18s ease;
+  }
+
+  .heatmap-readout.is-live {
+    color: var(--accent-soft);
+  }
+
+  .heatmap-scroll {
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(231, 201, 138, 0.25) transparent;
+  }
+
+  .heatmap-canvas {
+    min-width: 680px;
+  }
+
+  .heatmap-months {
+    display: grid;
+    grid-template-columns: repeat(var(--weeks, 53), minmax(0, 1fr));
+    gap: 3px;
+    margin-bottom: 5px;
+  }
+
+  .heatmap-month {
+    font-family: var(--mono);
+    font-size: 0.67rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .heatmap-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--weeks, 53), minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .heatmap-col {
+    display: grid;
+    grid-template-rows: repeat(7, 1fr);
+    gap: 3px;
+  }
+
+  .heatmap-cell {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    min-width: 9px;
+    max-width: 13px;
+    border-radius: 2.5px;
+    transition: transform 0.15s ease, outline-color 0.15s ease;
+  }
+
+  .heatmap-grid .heatmap-cell:hover {
+    transform: scale(1.26);
+    outline: 1px solid rgba(244, 236, 227, 0.65);
+    position: relative;
+    z-index: 2;
+  }
+
+  .heatmap-cell.level-0 {
+    background: rgba(244, 236, 227, 0.055);
+    border: 1px solid rgba(231, 201, 138, 0.06);
+  }
+  .heatmap-cell.level-1 {
+    background: rgba(231, 201, 138, 0.26);
+  }
+  .heatmap-cell.level-2 {
+    background: rgba(231, 201, 138, 0.48);
+  }
+  .heatmap-cell.level-3 {
+    background: rgba(231, 201, 138, 0.74);
+  }
+  .heatmap-cell.level-4 {
+    background: #e7c98a;
+    box-shadow: 0 0 8px rgba(231, 201, 138, 0.36);
+  }
+
+  .heatmap-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  .heatmap-profile-link {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.18s ease;
+  }
+
+  .heatmap-profile-link:hover {
+    color: var(--accent);
+  }
+
+  .heatmap-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  .heatmap-legend .heatmap-cell {
+    width: 10px;
+    height: 10px;
+    min-width: 10px;
+  }
+
+  /* ---- Flagship Repo Pills ---- */
+  .repo-pills-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid rgba(231, 201, 138, 0.14);
+  }
+
+  .repo-pills-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .repo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 6px;
+    border: 1px solid rgba(231, 201, 138, 0.28);
+    background: rgba(231, 201, 138, 0.065);
+    color: var(--accent-soft);
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  }
+
+  .repo-pill:hover {
+    border-color: var(--accent);
+    background: rgba(231, 201, 138, 0.14);
+    transform: translateY(-1px);
+  }
+
+  .repo-pill-icon {
+    width: 12px;
+    height: 12px;
+    color: var(--accent);
+    opacity: 0.85;
+  }
+
+  .profile-tag {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    opacity: 0.86;
+  }
+
+  /* ---- Split Layout: Overview + Radar ---- */
+  .overview-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+    gap: 28px;
+    align-items: center;
+  }
+
+  .overview-left {
+    padding-right: 28px;
+    border-right: 1px solid rgba(231, 201, 138, 0.14);
+  }
+
+  .card-kicker {
+    margin: 0 0 6px;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+  }
+
+  .card-serif-title {
+    margin: 0 0 14px;
+    font-family: var(--display-editorial);
+    font-size: clamp(1.5rem, 2.2vw, 1.85rem);
+    font-weight: 400;
+    line-height: 1.12;
+    color: var(--ink);
+  }
+
+  .overview-repos-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 0 0 18px;
+    font-size: 0.86rem;
+    line-height: 1.62;
+    color: var(--muted);
+  }
+
+  .overview-repo-glyph {
+    width: 14px;
+    height: 14px;
+    margin-top: 4px;
+    flex-shrink: 0;
+    color: var(--muted);
+  }
+
+  .overview-repos-line a {
+    color: var(--accent-soft);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.18s ease, color 0.18s ease;
+  }
+
+  .overview-repos-line a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ---- Interactive 6-Axis Bars ---- */
+  .axis-bars-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(231, 201, 138, 0.14);
+  }
+
+  .axis-bar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 6px 8px;
+    margin: -6px -8px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+
+  .axis-bar-item:hover,
+  .axis-bar-item:focus-visible,
+  .axis-bar-item.is-active {
+    background: rgba(231, 201, 138, 0.08);
+    border-color: rgba(231, 201, 138, 0.24);
+    outline: none;
+  }
+
+  .axis-bar-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .axis-bar-name {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  .axis-bar-pct {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .axis-bar-track {
+    display: block;
+    width: 100%;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(231, 201, 138, 0.12);
+    overflow: hidden;
+  }
+
+  .axis-bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(231, 201, 138, 0.75), #e7c98a);
+    transition: filter 0.18s ease;
+  }
+
+  .axis-bar-item.is-active .axis-bar-fill {
+    filter: brightness(1.15);
+  }
+
+  .axis-focus-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: rgba(231, 201, 138, 0.055);
+    border: 1px solid rgba(231, 201, 138, 0.16);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--muted);
+    min-height: 44px;
+  }
+
+  .axis-focus-note :global(strong) {
+    color: var(--accent-soft);
+    font-weight: 600;
+  }
+
+  .axis-focus-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  /* ---- Interactive Radar SVG ---- */
+  .overview-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .radar-svg {
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    overflow: visible;
+  }
+
+  .radar-spoke {
+    transition: stroke 0.2s ease, stroke-width 0.2s ease;
+  }
+
+  .radar-spoke.is-active {
+    stroke: #e7c98a;
+    stroke-width: 1.6;
+  }
+
+  .radar-node {
+    cursor: pointer;
+    outline: none;
+  }
+
+  .radar-halo {
+    transition: r 0.2s ease, fill 0.2s ease;
+  }
+
+  .radar-dot {
+    transition: r 0.2s ease, stroke-width 0.2s ease;
+  }
+
+  .radar-node:hover .radar-halo,
+  .radar-node:focus-visible .radar-halo,
+  .radar-node.is-active .radar-halo {
+    r: 10.5;
+    fill: rgba(231, 201, 138, 0.36);
+  }
+
+  .radar-node:hover .radar-dot,
+  .radar-node:focus-visible .radar-dot,
+  .radar-node.is-active .radar-dot {
+    r: 4.4;
+    stroke-width: 2.2;
+  }
+
+  .radar-pct {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    fill: var(--accent);
+  }
+
+  .radar-lbl {
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 500;
+    fill: var(--ink-soft);
+    transition: fill 0.2s ease;
+  }
+
+  .radar-node.is-active .radar-lbl {
+    fill: var(--ink);
+    font-weight: 600;
+  }
+
+  /* ============================================================
+     PANEL 2: Contribution Activity Timeline
+     ============================================================ */
+  .timeline-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .timeline-head .card-serif-title {
+    margin-bottom: 0;
+  }
+
+  .sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(231, 201, 138, 0.28);
+    background: rgba(231, 201, 138, 0.065);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--accent-soft);
+  }
+
+  .sync-dot {
+    width: 6.5px;
+    height: 6.5px;
+    border-radius: 50%;
+    background: #3fb950;
+    box-shadow: 0 0 8px rgba(63, 185, 80, 0.55);
+  }
+
+  .timeline-period-rule {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 6px 0 18px;
+  }
+
+  .timeline-period-label {
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .timeline-rule-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(231, 201, 138, 0.16);
+  }
+
+  .timeline-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+  }
+
+  .timeline-list::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: 12px;
+    bottom: 16px;
+    width: 1.5px;
+    background: rgba(231, 201, 138, 0.22);
+  }
+
+  .timeline-node {
+    position: relative;
+    display: flex;
+    gap: 16px;
+    padding-bottom: 24px;
+  }
+
+  .timeline-node.is-last {
+    padding-bottom: 0;
+  }
+
+  .timeline-icon {
+    position: relative;
+    z-index: 1;
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    background: #121216;
+    border: 1px solid rgba(231, 201, 138, 0.36);
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .timeline-icon svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .timeline-body {
+    flex: 1;
+    min-width: 0;
+    padding-top: 3px;
+  }
+
+  .timeline-node-title {
+    margin: 0 0 11px;
+    font-family: var(--sans);
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .commit-repo-list,
+  .created-repo-list,
+  .pr-issue-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .commit-repo-row,
+  .created-repo-row,
+  .pr-issue-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .timeline-repo-link {
+    color: var(--accent-soft);
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .timeline-repo-link:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .timeline-repo-link.with-glyph {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .mini-repo-glyph {
+    width: 13px;
+    height: 13px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .commit-repo-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .commit-repo-count {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    min-width: 84px;
+    text-align: right;
+  }
+
+  .commit-bar-track {
+    display: block;
+    width: 132px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(231, 201, 138, 0.12);
+    overflow: hidden;
+  }
+
+  .commit-bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(231, 201, 138, 0.76), #e7c98a);
+  }
+
+  .created-repo-right,
+  .pr-issue-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .lang-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    min-width: 92px;
+  }
+
+  .lang-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .timeline-date {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: var(--muted);
+    min-width: 48px;
+    text-align: right;
+  }
+
+  /* ---- PR & Issue Rows ---- */
+  .pr-issue-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    flex: 1;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.18s ease;
+  }
+
+  .pr-issue-link:hover {
+    color: var(--accent-soft);
+  }
+
+  .pr-issue-title {
+    font-size: 0.84rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pr-issue-repo {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  .state-pill {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 2px 7px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    border: 1px solid transparent;
+  }
+
+  .state-merged {
+    color: #c8a2ff;
+    background: rgba(163, 113, 247, 0.14);
+    border-color: rgba(163, 113, 247, 0.34);
+  }
+
+  .state-open {
+    color: #56d364;
+    background: rgba(63, 185, 80, 0.13);
+    border-color: rgba(63, 185, 80, 0.32);
+  }
+
+  .state-closed {
+    color: var(--accent-soft);
+    background: rgba(231, 201, 138, 0.12);
+    border-color: rgba(231, 201, 138, 0.28);
+  }
+
+  /* ---- Featured Milestone Inset Card ---- */
+  .milestone-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .milestone-top .timeline-node-title {
+    margin-bottom: 0;
+  }
+
+  .milestone-box {
+    display: block;
+    padding: 16px 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(231, 201, 138, 0.22);
+    background: rgba(255, 255, 255, 0.024);
+    text-decoration: none;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  }
+
+  .milestone-box:hover {
+    border-color: rgba(231, 201, 138, 0.48);
+    background: rgba(231, 201, 138, 0.055);
+    transform: translateY(-1px);
+  }
+
+  .milestone-headline-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .milestone-commit-glyph {
+    width: 15px;
+    height: 15px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .milestone-headline {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.38;
+  }
+
+  .milestone-desc {
+    margin: 0 0 12px;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .milestone-diff-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+  }
+
+  .diff-add {
+    color: #3fb950;
+    font-weight: 600;
+  }
+
+  .diff-del {
+    color: #f85149;
+    font-weight: 600;
+  }
+
+  .diff-squares {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .diff-sq {
+    width: 8px;
+    height: 8px;
+    border-radius: 1.5px;
+  }
+
+  .diff-sq.is-add {
+    background: #3fb950;
+  }
+  .diff-sq.is-del {
+    background: #f85149;
+  }
+  .diff-sq.is-neutral {
+    background: rgba(231, 201, 138, 0.18);
+  }
+
+  .diff-meta {
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 960px) {
+    .overview-split {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .overview-left {
+      padding-right: 0;
+      padding-bottom: 22px;
+      border-right: none;
+      border-bottom: 1px solid rgba(231, 201, 138, 0.14);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .chronicle-card {
+      padding: 20px 18px 22px;
+    }
+
+    .axis-bars-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .commit-bar-track {
+      width: 78px;
+    }
+
+    .pr-issue-title {
+      white-space: normal;
+    }
+  }
+</style>
