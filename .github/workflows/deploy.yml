@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    # Daily refresh at 00:30 UTC to keep GitHub contribution chronicle up to date
-    - cron: "30 0 * * *"
+    # Refresh every 4 hours so contributions across other repositories appear promptly
+    - cron: "30 */4 * * *"
   workflow_dispatch:
 
 permissions:

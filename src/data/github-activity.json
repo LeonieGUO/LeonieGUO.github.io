@@ -1,9 +1,9 @@
 {
   "username": "LeonieGUO",
   "profileUrl": "https://github.com/LeonieGUO",
-  "syncedAt": "2026-12-25T12:11:45Z",
+  "syncedAt": "2026-12-25T20:57:49Z",
   "periodLabel": "December 2026",
-  "yearlyTotalContributions": 374,
+  "yearlyTotalContributions": 510,
   "weeks": [
     [
       {
@@ -1896,12 +1896,12 @@
       {
         "date": "2026-12-13",
         "count": 14,
-        "level": 2
+        "level": 1
       },
       {
         "date": "2026-12-14",
         "count": 18,
-        "level": 3
+        "level": 1
       },
       {
         "date": "2026-12-15",
@@ -1911,64 +1911,64 @@
       {
         "date": "2026-12-16",
         "count": 10,
-        "level": 2
+        "level": 1
       },
       {
         "date": "2026-12-17",
         "count": 57,
-        "level": 4
+        "level": 2
       },
       {
         "date": "2026-12-18",
         "count": 85,
-        "level": 4
+        "level": 3
       },
       {
         "date": "2026-12-19",
         "count": 12,
-        "level": 2
+        "level": 1
       }
     ],
     [
       {
         "date": "2026-12-20",
         "count": 13,
-        "level": 2
+        "level": 1
       },
       {
         "date": "2026-12-21",
         "count": 16,
-        "level": 2
+        "level": 1
       },
       {
         "date": "2026-12-22",
         "count": 58,
-        "level": 4
+        "level": 2
       },
       {
         "date": "2026-12-23",
         "count": 33,
-        "level": 4
+        "level": 1
       },
       {
         "date": "2026-12-24",
         "count": 28,
-        "level": 4
+        "level": 1
       },
       {
         "date": "2026-12-25",
-        "count": 23,
-        "level": 3
+        "count": 159,
+        "level": 4
       }
     ]
   ],
-  "totalCommits": 365,
+  "totalCommits": 430,
   "commitRepoCount": 7,
   "topCommitRepos": [
     {
       "name": "LeonieGUO/vyutpatti",
       "url": "https://github.com/LeonieGUO/vyutpatti",
-      "count": 270,
+      "count": 329,
       "lang": "TypeScript",
       "color": "#3178c6"
     },
@@ -1982,21 +1982,21 @@
     {
       "name": "LeonieGUO/LeonieGUO",
       "url": "https://github.com/LeonieGUO/LeonieGUO",
-      "count": 21,
-      "lang": "Python",
-      "color": "#3572A5"
+      "count": 22,
+      "lang": "",
+      "color": "#e7c98a"
     },
     {
       "name": "LeonieGUO/vyutpatti-tangut",
       "url": "https://github.com/LeonieGUO/vyutpatti-tangut",
-      "count": 17,
+      "count": 18,
       "lang": "Python",
       "color": "#3572A5"
     },
     {
       "name": "LeonieGUO/LeonieGUO.github.io",
       "url": "https://github.com/LeonieGUO/LeonieGUO.github.io",
-      "count": 12,
+      "count": 13,
       "lang": "Astro",
       "color": "#ff5a03"
     }
@@ -2046,31 +2046,72 @@
       "date": "Dec 12"
     }
   ],
-  "totalPullRequests": 1,
-  "totalIssues": 2,
+  "totalPullRequests": 36,
+  "totalIssues": 38,
   "recentPullRequests": [
     {
-      "title": "chore: move Research Radar and Contribution Activity cards out of profile…",
-      "url": "https://github.com/LeonieGUO/LeonieGUO/pull/2",
+      "title": "fix(buddhist-lexicon): remove mis-segmented 𗫂 (TOP) and…",
+      "url": "https://github.com/LeonieGUO/vyutpatti/pull/61",
+      "repo": "LeonieGUO/vyutpatti",
+      "state": "MERGED",
+      "additions": 203,
+      "deletions": 24,
+      "date": "Dec 25"
+    },
+    {
+      "title": "docs(readme): remove Editorial Conventions and Knowledge Architecture items",
+      "url": "https://github.com/LeonieGUO/LeonieGUO/pull/4",
       "repo": "LeonieGUO/LeonieGUO",
       "state": "MERGED",
       "additions": 0,
-      "deletions": 1286,
+      "deletions": 2,
+      "date": "Dec 25"
+    },
+    {
+      "title": "feat(lexicon): add Verbinator and Buddhist Lexicon headings into Entry…",
+      "url": "https://github.com/LeonieGUO/vyutpatti/pull/59",
+      "repo": "LeonieGUO/vyutpatti",
+      "state": "MERGED",
+      "additions": 81,
+      "deletions": 2,
+      "date": "Dec 25"
+    },
+    {
+      "title": "chore(lexicon): place Verbinator & Buddhist Lexicon below 音韻快速導覽 and…",
+      "url": "https://github.com/LeonieGUO/vyutpatti/pull/57",
+      "repo": "LeonieGUO/vyutpatti",
+      "state": "MERGED",
+      "additions": 22,
+      "deletions": 159,
       "date": "Dec 25"
     }
   ],
   "recentIssues": [
     {
-      "title": "feat: add interactive Research Radar & live GitHub Contribution Activity…",
-      "url": "https://github.com/LeonieGUO/LeonieGUO.github.io/issues/1",
+      "title": "chore(activity): sync GitHub contribution chronicle (509) and increase…",
+      "url": "https://github.com/LeonieGUO/LeonieGUO.github.io/issues/3",
       "repo": "LeonieGUO/LeonieGUO.github.io",
       "state": "OPEN",
       "date": "Dec 25"
     },
     {
-      "title": "chore: move Research Radar and Contribution Activity cards to personal site",
-      "url": "https://github.com/LeonieGUO/LeonieGUO/issues/1",
+      "title": "docs(readme): remove Editorial Conventions and Knowledge Architecture items",
+      "url": "https://github.com/LeonieGUO/LeonieGUO/issues/3",
       "repo": "LeonieGUO/LeonieGUO",
+      "state": "CLOSED",
+      "date": "Dec 25"
+    },
+    {
+      "title": "fix(buddhist-lexicon): remove mis-segmented 𗫂 (TOP) and…",
+      "url": "https://github.com/LeonieGUO/vyutpatti/issues/60",
+      "repo": "LeonieGUO/vyutpatti",
+      "state": "CLOSED",
+      "date": "Dec 25"
+    },
+    {
+      "title": "feat(lexicon): add Verbinator and Buddhist Lexicon headings into Entry…",
+      "url": "https://github.com/LeonieGUO/vyutpatti/issues/58",
+      "repo": "LeonieGUO/vyutpatti",
       "state": "CLOSED",
       "date": "Dec 25"
     }
