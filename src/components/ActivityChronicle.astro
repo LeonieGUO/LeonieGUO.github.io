@@ -1,5 +1,6 @@
 ---
 import activity from '../data/github-activity.json';
+import { siteConfig } from '../data/site';
 
 interface AxisDef {
   id: string;
@@ -235,15 +236,27 @@ const hasPrOrIssues =
       </div>
 
       <div class="heatmap-foot">
-        <a
-          class="heatmap-profile-link"
-          href={activity.profileUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-cursor="GITHUB ↗"
-        >
-          @{activity.username} on GitHub ↗
-        </a>
+        <div class="heatmap-profile-links">
+          <a
+            class="heatmap-profile-link"
+            href={activity.profileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="GITHUB ↗"
+          >
+            @{activity.username} on GitHub ↗
+          </a>
+          <span class="heatmap-profile-sep" aria-hidden="true">·</span>
+          <a
+            class="heatmap-profile-link"
+            href={siteConfig.huggingfaceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="HF ↗"
+          >
+            XiajieGuo on Hugging Face ↗
+          </a>
+        </div>
         <div class="heatmap-legend" aria-hidden="true">
           <span>Less</span>
           <span class="heatmap-cell level-0"></span>
@@ -849,6 +862,20 @@ const hasPrOrIssues =
     gap: 12px;
     margin-top: 10px;
     flex-wrap: wrap;
+  }
+
+  .heatmap-profile-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .heatmap-profile-sep {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+    opacity: 0.55;
   }
 
   .heatmap-profile-link {

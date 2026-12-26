@@ -154,6 +154,7 @@ export const siteConfig = {
     description:
       'Built from the tokenizer up on Qwen3-4B with +6,176 atomic Unicode Tangut tokens (3.975 → 1.000 tokens/char, −74.84% compression, 1.84× faster inference), trained across a 100% open-safe 4-stage CPT / SFT / RLVR pipeline that lifts Tangut-Bench macro-average accuracy from 1.98% to 43.90% (22.2×).',
     repoUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut',
+    hfUrl: 'https://huggingface.co/collections/XiajieGuo/vyutpatti-tangut-philology-suite',
     modelCardUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut/blob/main/MODEL_CARD.md',
     benchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut/blob/main/eval_reports/tangut_bench_comparison.json',
     workbenchUrl: 'https://leonieguo.github.io/vyutpatti/',
@@ -206,6 +207,7 @@ export const siteConfig = {
   writingLead:
     'Working notes, thesis summaries, and methodological essays on Tangut–Tibetan–Sanskrit manuscript collation, ritual hermeneutics, and multilingual textual history.',
   doubanUrl: 'https://www.douban.com/people/ESAurora0726/',
+  huggingfaceUrl: 'https://huggingface.co/XiajieGuo',
 
   // 03 — 首頁關於我（雙色編輯敘述）
   aboutPrimary: 'Any doctrinal inquiry must be strictly anchored in primary manuscript evidence — ',
@@ -321,6 +323,7 @@ export const siteConfig = {
   socials: [
     { label: 'Email', href: 'mailto:xiajie.guo@studium.uni-hamburg.de', external: false },
     { label: 'GitHub', href: 'https://github.com/LeonieGUO', external: true },
+    { label: 'Hugging Face', href: 'https://huggingface.co/XiajieGuo', external: true },
     { label: 'Vyutpatti', href: 'https://leonieguo.github.io/vyutpatti/', external: true },
     { label: 'Studies', href: '/studies', external: false },
     { label: 'Atelier', href: '/atelier', external: false },
