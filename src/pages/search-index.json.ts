@@ -94,6 +94,8 @@ export const GET: APIRoute = async () => {
     { g: 'link', t: 'Tangut-Dhvani — Live Speech Synth Playground', s: 'leonieguo.github.io/tangut-dhvani', h: siteConfig.tangutDhvani.appUrl, x: 1, k: 'dhvani speech synth wasm chimera gx202411 ghc ipa phonology 西夏 語音 擬音 合成' },
     { g: 'link', t: 'Tangut-Dhvani — GitHub Repository', s: 'github.com/LeonieGUO/tangut-dhvani', h: siteConfig.tangutDhvani.repoUrl, x: 1, k: 'dhvani speech synth wasm cli node' },
     { g: 'link', t: 'GitHub Profile', s: 'github.com/LeonieGUO', h: 'https://github.com/LeonieGUO', x: 1 },
+    { g: 'link', t: 'Hugging Face Profile', s: 'huggingface.co/XiajieGuo', h: siteConfig.huggingfaceUrl, x: 1, k: 'huggingface hf models weights llm vlm ocr 西夏 模型' },
+    { g: 'link', t: 'Vyutpatti Tangut Philology Suite — Hugging Face', s: 'huggingface.co/collections/XiajieGuo/vyutpatti-tangut-philology-suite', h: siteConfig.vyutpattiTangut.hfUrl, x: 1, k: 'huggingface hf collection 4b sft rlvr vlm ocr 西夏 模型 合集' },
     { g: 'link', t: 'Douban Profile', s: 'douban.com/people/ESAurora0726', h: siteConfig.doubanUrl, x: 1, k: '豆瓣' }
   );
 

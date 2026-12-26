@@ -374,9 +374,19 @@ const totalArchiveCount = allPosts.length + readingNotes.length + statuses.lengt
 
         <VyutpattiFeature />
 
-        <div class="section-footer-action" data-reveal="fade">
+        <div class="section-footer-action section-footer-row" data-reveal="fade">
           <a class="editorial-link" href={withBase('/atelier')} data-cursor="ENTER ↗">
             <span>Enter atelier</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a
+            class="editorial-link"
+            href={siteConfig.huggingfaceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="HF ↗"
+          >
+            <span>Hugging Face profile</span>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
         </div>
