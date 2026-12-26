@@ -5,6 +5,7 @@ const v = siteConfig.vyutpatti;
 const vt = siteConfig.vyutpattiTangut;
 const vc = siteConfig.vyutpattiOcr;
 const vd = siteConfig.tangutDhvani;
+const vdict = siteConfig.tangutDictionary;
 
 const modules = [
   {
@@ -127,6 +128,37 @@ const dhvaniModules = [
     tag: 'Mastering · masterVocalPCM · Lecture-Ready Export',
     detail:
       'Applies sub-rumble high-pass filtering, 4-band vocal formant EQ, close-mic early reflections, and active-speech RMS normalization with a soft-knee true-peak limiter for clean 48 kHz .wav downloads.',
+  },
+];
+
+const tangutDictModules = [
+  {
+    index: '01',
+    title: 'Single-Character Lexicon (characters.json)',
+    tag: '6,074 Unique Graphs · Unicode-Sorted UTF-8 JSON',
+    detail:
+      'Covers 6,074 unique Unicode Tangut single characters in a deduplicated JSON array sorted strictly by code point, pairing each graph with Chinese and English glosses for direct lookup and computational parsing.',
+  },
+  {
+    index: '02',
+    title: 'Multi-Character Word Lexicon (words.json)',
+    tag: '18,042 Compounds & Words · Categorized Proper Nouns',
+    detail:
+      'Catalogs 18,042 unique multi-character Tangut words and compounds with trailing category labels such as personal names（人名）, toponyms（地名）, and official titles（官名）, with Chinese definitions as the authoritative philological reference.',
+  },
+  {
+    index: '03',
+    title: 'Morphological & Phonetic Markup',
+    tag: 'Verb Stems [ᴀ]/[ʙ] · Small-Caps Tags · Loanwords【】',
+    detail:
+      'Encodes Tangut linguistic structure directly within entries: [ᴀ] and [ʙ] distinguish verbal stem alternations, small-caps abbreviations (ɴᴇɢ, ʟᴏᴄ, ᴘꜰᴠ) label grammatical particles and affixes, and【】marks phonetic transcriptions or Chinese loanwords.',
+  },
+  {
+    index: '04',
+    title: 'Machine-Readable Trilingual Schema',
+    tag: 'Unified 3-Field JSON · Sense-Delimited Glosses',
+    detail:
+      'Every entry follows a clean { "tangut", "chinese", "english" } schema with standardized sense delimiters (； / ;) and near-synonym separators (、), ready for digital philology readers, interlinear glossing pipelines, and Tangut NLP workflows.',
   },
 ];
 ---
@@ -512,6 +544,106 @@ const dhvaniModules = [
     </a>
     <a class="ext-chip is-muted" href={vd.docsUrl} target="_blank" rel="noopener noreferrer">
       CLI &amp; API Docs ↗
+    </a>
+  </div>
+
+  <span class="ghost-cursor" data-ghost-cursor aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="22" height="22">
+      <path
+        d="M4.5 3.2l14.6 8.1c.6.3.5 1.2-.2 1.4l-6 1.6-2.9 5.6c-.3.6-1.2.5-1.4-.1L4 4.1c-.2-.6.3-1.1.5-.9z"
+        fill="#e7c98a"
+        stroke="#09090b"
+        stroke-width="1.2"
+        stroke-linejoin="round"
+      ></path>
+    </svg>
+    <span class="ghost-ripple"></span>
+  </span>
+</aside>
+
+<aside
+  class="vyutpatti-spotlight"
+  aria-label="Tangut-dictionary Structured Lexicon Dataset"
+  data-reveal="scale"
+  data-delay="260"
+  data-spotlight
+  data-vyutpatti-card
+>
+  <div class="vyutpatti-header">
+    <div class="vyutpatti-brand">
+      <span class="vyutpatti-eyebrow">{vdict.eyebrow}</span>
+      <div class="vyutpatti-title-row">
+        <h3 class="vyutpatti-name">
+          <a href={vdict.repoUrl} target="_blank" rel="noopener noreferrer">
+            {vdict.name}<span class="dot">.</span>
+          </a>
+        </h3>
+        <span class="vyutpatti-tibetan" lang="zh-Hant">{vdict.label}</span>
+      </div>
+      <p class="vyutpatti-subtitle">{vdict.headline}</p>
+    </div>
+
+    <div class="vyutpatti-actions">
+      <button
+        type="button"
+        class="rehearse-btn"
+        data-rehearse
+        aria-pressed="false"
+        title="Watch a guided tour of Tangut-dictionary"
+      >
+        <span class="rehearse-icon" aria-hidden="true"></span>
+        <span class="rehearse-label" data-rehearse-label>Show me how</span>
+      </button>
+      <a
+        class="vyutpatti-cta"
+        href={vdict.repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-rehearse-cta
+      >
+        <span>Explore Lexicon</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <p class="vyutpatti-desc">{vdict.description}</p>
+
+  <div class="vyutpatti-modules" role="tablist" aria-label="Tangut-dictionary dataset components">
+    {tangutDictModules.map((mod, idx) => (
+      <button
+        type="button"
+        class:list={['vyutpatti-module-tab', { 'is-active': idx === 0 }]}
+        role="tab"
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        data-vmod-tab={String(idx)}
+        data-vmod-tag={mod.tag}
+        data-vmod-detail={mod.detail}
+      >
+        <span class="vmod-index">{mod.index}</span>
+        <span class="vmod-title">{mod.title}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="vyutpatti-module-panel" aria-live="polite" data-vmod-panel>
+    <span class="vmod-panel-tag" data-vmod-panel-tag>{tangutDictModules[0].tag}</span>
+    <p class="vmod-panel-detail" data-vmod-panel-detail>{tangutDictModules[0].detail}</p>
+  </div>
+
+  <div class="vyutpatti-links">
+    <a class="editorial-link" href={vdict.repoUrl} target="_blank" rel="noopener noreferrer">
+      <span>GitHub Repository (FlagRain/Tangut-dictionary)</span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="ext-chip is-muted" href={vdict.charsUrl} target="_blank" rel="noopener noreferrer">
+      characters.json (6,074) ↗
+    </a>
+    <a class="ext-chip is-muted" href={vdict.wordsUrl} target="_blank" rel="noopener noreferrer">
+      words.json (18,042) ↗
+    </a>
+    <a class="ext-chip is-muted" href={vdict.docsUrl} target="_blank" rel="noopener noreferrer">
+      Schema &amp; Conventions ↗
     </a>
   </div>
 
