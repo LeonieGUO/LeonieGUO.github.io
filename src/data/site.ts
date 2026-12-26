@@ -159,18 +159,19 @@ export const siteConfig = {
     workbenchUrl: 'https://leonieguo.github.io/vyutpatti/',
   },
 
-  // 數位語文學旗艦專案三 — Vyutpatti-Tangut-OCR
+  // 數位語文學旗艦專案三 — Vyutpatti-Tangut-OCR v3.0
   vyutpattiOcr: {
     name: 'Vyutpatti-Tangut-OCR',
     label: '識字',
-    eyebrow: 'Historical & Academic OCR · MIT Open-Source Suite',
-    headline: 'Cursive Manuscript & CASS Interlinear Table OCR Suite for Tangut',
+    eyebrow: 'Clean-Room Multi-Script OCR v3.0 · MIT Open-Source Suite',
+    headline: '100% Independent Historical Manuscript, Woodblock & CASS Interlinear Table OCR Suite',
     description:
-      'A CPU-runnable MIT-licensed Tangut OCR suite built on top of tangut-mixocr (mixocr-v4.9) combining two specialized adapters: (1) cursive-v2 (8.5 MB, 505 chars), a domain-gated residual model lifting unseen Khara-Khoto Tang. 5116 Top-1 from 33.49% to 56.72% (+23.23 pts) and BabelStone cursive LOOCV from 30.64% to 57.80% with 100.00% zero-regression on printed holdouts; and (2) cass-table-v1 (11.5 MB), a structured CASS four-line/three-line interlinear table OCR engine with cross-row phonological-rhyme joint decoding (99.96% clean / 96.50% degraded scan Tangut Top-1) exporting directly to Leipzig gloss, LaTeX expex/gb4e, JSON, and QA audit HTML.',
+      'A 100% clean-room, zero-third-party-OCR-dependency MIT-licensed Tangut OCR suite (~64.5 MB pure-CPU INT8 ONNX, 0.14 s cold load) combining three from-scratch neural engines: (1) Vyutpatti-Glyph-v3.1 (28.3 MB Radical-Aware ConvNeXt + ArcFace across all 6,176 Unicode 16.0 Tangut chars + 402 IDS radicals: 99.2%–100% printed/woodblock, 53.52% Top-1 / 67.61% Top-5 unseen BabelStone cursive, and 51.77% raw Top-1 / 86.20% Top-24 on strictly blind Khara-Khoto Tang. 5116); (2) Vyutpatti-Line-v3 (19.5 MB unified 11,867-token SVTR-CTC across 7 philological scripts — Tangut H/V, Han, Gong IPA, Sofronov Rhyme, Sanskrit IAST & Leipzig tags at 4.87% val CER, 8–32 ms CPU); and (3) Vyutpatti-BiLM-v3 (8.7 MB joint bidirectional masked Transformer + 5-gram lifting blind manuscript Top-1 by +10.85 to +14.11 pts with native lacuna □ restoration), plus bordered, three-line, and borderless CASS interlinear table OCR exporting directly to Leipzig gloss, LaTeX expex/gb4e, JSON, and QA audit HTML.',
     repoUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr',
     hfUrl: 'https://huggingface.co/XiajieGuo/vyutpatti-tangut-ocr',
-    benchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/cass_table_meta.json',
-    cursiveBenchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/model_meta.json',
+    benchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/glyph_v3_1_woodblock_eval.json',
+    lineBenchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/line_v3_eval.json',
+    bilmBenchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/bilm_v3_eval.json',
   },
 
   // 數位語文學旗艦專案四 — Tangut-Dhvani

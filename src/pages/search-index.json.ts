@@ -90,7 +90,7 @@ export const GET: APIRoute = async () => {
     { g: 'link', t: 'Vyutpatti — GitHub Repository', s: 'github.com/LeonieGUO/vyutpatti', h: siteConfig.vyutpatti.repoUrl, x: 1 },
     { g: 'link', t: 'Vyutpatti — Zenodo DOI', s: '10.5281/zenodo.25386035', h: siteConfig.vyutpatti.doiUrl, x: 1 },
     { g: 'link', t: 'Vyutpatti-Tangut — Tangut-Native 4B LLM', s: 'github.com/LeonieGUO/vyutpatti-tangut', h: siteConfig.vyutpattiTangut.repoUrl, x: 1, k: 'llm qwen tangut-bench rlvr grpo sft cpt 西夏 大模型' },
-    { g: 'link', t: 'Vyutpatti-Tangut-OCR — Cursive & CASS Interlinear Table OCR', s: 'github.com/LeonieGUO/vyutpatti-tangut-ocr', h: siteConfig.vyutpattiOcr.repoUrl, x: 1, k: 'ocr cursive caoshu cass table interlinear leipzig expex gb4e onnx 西夏 草書 四行對譯 表格 辨識' },
+    { g: 'link', t: 'Vyutpatti-Tangut-OCR v3.0 — Clean-Room Multi-Script Tangut & CASS Table OCR', s: 'github.com/LeonieGUO/vyutpatti-tangut-ocr', h: siteConfig.vyutpattiOcr.repoUrl, x: 1, k: 'ocr v3 clean-room convnext arcface svtr ctc bilm cursive caoshu cass table interlinear leipzig expex gb4e onnx 西夏 草書 四行對譯 表格 辨識 雙引擎校勘' },
     { g: 'link', t: 'Tangut-Dhvani — Live Speech Synth Playground', s: 'leonieguo.github.io/tangut-dhvani', h: siteConfig.tangutDhvani.appUrl, x: 1, k: 'dhvani speech synth wasm chimera gx202411 ghc ipa phonology 西夏 語音 擬音 合成' },
     { g: 'link', t: 'Tangut-Dhvani — GitHub Repository', s: 'github.com/LeonieGUO/tangut-dhvani', h: siteConfig.tangutDhvani.repoUrl, x: 1, k: 'dhvani speech synth wasm cli node' },
     { g: 'link', t: 'GitHub Profile', s: 'github.com/LeonieGUO', h: 'https://github.com/LeonieGUO', x: 1 },

@@ -16,10 +16,10 @@ const modules = [
   },
   {
     index: '02',
-    title: 'Multilingual Reader & Interlinear Glossing',
-    tag: 'Collation · 4 Scripts',
+    title: 'Multilingual Reader, Glossing & Dual-OCR Collation',
+    tag: 'Collation · 4 Scripts · Dual-Engine OCR',
     detail:
-      'Side-by-side primary manuscript reading and Leipzig-style interlinear morphological glossing across Tangut, Classical Tibetan (Ume / Uchen), Sanskrit (IAST / Devanāgarī), and Classical Chinese.',
+      'Side-by-side primary manuscript reading, Leipzig-style interlinear morphological glossing across Tangut, Classical Tibetan, Sanskrit, and Classical Chinese, and an interactive Dual-Engine Tangut Machine Collation Workbench comparing independent OCR engines with BiLM-v3 contextual suggestions.',
   },
   {
     index: '03',
@@ -71,31 +71,31 @@ const tangutLlmModules = [
 const tangutOcrModules = [
   {
     index: '01',
-    title: 'Cursive & Khara-Khoto Residual Adapter (v2)',
-    tag: 'Manuscripts · 8.5 MB · 505 Chars · 100% Printed Holdout',
+    title: 'Vyutpatti-Glyph-v3.1 (Radical-Aware ConvNeXt + ArcFace)',
+    tag: '28.3 MB INT8 ONNX · 6,176 Tangut + 402 IDS · 51.77% Blind Tang. 5116',
     detail:
-      'Exposes dual 512-dim ONNX glyph embeddings (max_diff = 0.0000) and trains a domain-gated residual linear + multi-prototype bank across 505 Tangut characters, lifting unseen Khara-Khoto Tang. 5116 Top-1 from 33.49% to 56.72% (+23.23 pts), Tang. 2892 from 68.38% to 79.92%, and BabelStone cursive LOOCV from 30.64% to 57.80%.',
+      'Clean-room dual-head ConvNeXt + ArcFace trained across all 6,176 Unicode 16.0 Tangut characters, 402 Tangut IDS radicals, historical woodblock typefaces (Wenhai, Yinchuan, Noto, N4694), BabelStone cursive, and Khara-Khoto manuscripts — reaching 99.2%–100% on printed/woodblock, 53.52% Top-1 / 67.61% Top-5 on unseen cursive, and 51.77% raw Top-1 / 86.20% Top-24 on strictly blind Tang. 5116.',
   },
   {
     index: '02',
-    title: 'CASS Four-Line / Three-Line Grid Parser',
-    tag: 'Tables · Morphology · Merged Cells & Multi-Glyph Split',
+    title: 'Vyutpatti-Line-v3 (Unified 7-Modality SVTR-CTC)',
+    tag: '19.5 MB INT8 ONNX · 11,867 Tokens · 4.87% Val CER · 8–32 ms CPU',
     detail:
-      'Geometry-first border extraction with cross-row column consensus cleanly removes Word gridlines, handles merged translation cells and separator blanks, detects lacunae (□), strips adjacent punctuation/footnote circles, and splits double-glyph dhāraṇī cells (e.g., kjwi¹njɨ², dwu²wjuu¹).',
+      'A single unified multi-script SVTR-CTC recognizer covering Tangut (horizontal & vertical), Classical/Modern Han, Gong/Sofronov IPA (regular & italic), Sofronov rhyme codes, Sanskrit IAST (regular & italic), and Leipzig gloss tags with script-constrained CTC prefix beam search to eliminate cross-script hallucinations.',
   },
   {
     index: '03',
-    title: 'Cross-Row Phonological-Rhyme Joint Decoder',
-    tag: 'cass-table-v1 · 99.96% Clean · 96.50% Degraded Scan',
+    title: 'Vyutpatti-BiLM-v3 (Bidirectional Masked Transformer + 5-gram)',
+    tag: '8.7 MB CPU · +10.85–14.11 pts Rescoring · Native Lacuna □ Restoration',
     detail:
-      'Pairs a printed-table residual adapter (1,074 chars) with local Gong IPA (1,526 syllables), Sofronov rhyme (184 codes), and Leipzig tag classifiers. Cross-row MAP decoding rescues degraded Tangut Top-1 from 38.18% to 96.50% (+58.32 pts) while repairing IPA (86.37% degraded / 95.40% clean) and rhyme codes (98.50% clean).',
+      'Pairs a compact 6.2 MB INT8 4-layer joint bidirectional masked Transformer with a 2.5 MB interpolated Kneser-Ney 5-gram LM over all 6,176 Tangut characters, boosting blind manuscript Top-1 by +10.85 pts on Tang. 5116 and +14.11 pts on Tang. 2892 in 2.5–3.6 s CPU while powering native lacuna (□) restoration.',
   },
   {
     index: '04',
-    title: 'Direct Leipzig, LaTeX & QA Audit Export',
-    tag: 'Workflow · gloss · expex / gb4e · JSON · HTML Audit',
+    title: 'CASS Interlinear Table OCR & Direct Philological Export',
+    tag: 'Bordered · Three-Line · Borderless · Leipzig · LaTeX expex/gb4e · Audit HTML',
     detail:
-      'Converts Word-bordered CASS four-line/five-line editions and three-line dhāraṇī tables directly into Leipzig gloss Markdown, compilable LaTeX (expex / gb4e), structured JSON, and a Red/Yellow/Green interactive HTML QA audit report entirely offline on CPU.',
+      'Parses bordered, three-line, and borderless CASS four-line/three-line academic interlinear tables with cross-row phonological-rhyme joint decoding, colspan>=2 word grouping, and cross-page stanza stitching — exporting directly to Leipzig gloss Markdown, LaTeX (expex / gb4e), JSON, and Red/Yellow/Green QA audit HTML.',
   },
 ];
 
@@ -405,10 +405,13 @@ const dhvaniModules = [
       Hugging Face Weights ↗
     </a>
     <a class="ext-chip is-muted" href={vc.benchUrl} target="_blank" rel="noopener noreferrer">
-      CASS Table Benchmark ↗
+      Glyph-v3.1 Benchmark ↗
     </a>
-    <a class="ext-chip is-muted" href={vc.cursiveBenchUrl} target="_blank" rel="noopener noreferrer">
-      Cursive Benchmark ↗
+    <a class="ext-chip is-muted" href={vc.lineBenchUrl} target="_blank" rel="noopener noreferrer">
+      Line-v3 Benchmark ↗
+    </a>
+    <a class="ext-chip is-muted" href={vc.bilmBenchUrl} target="_blank" rel="noopener noreferrer">
+      BiLM-v3 Benchmark ↗
     </a>
   </div>
 
