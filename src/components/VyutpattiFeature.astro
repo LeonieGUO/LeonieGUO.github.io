@@ -55,17 +55,17 @@ const tangutLlmModules = [
   },
   {
     index: '03',
-    title: '7-Task Multi-Task Philological SFT',
-    tag: 'Stage 3 · 13,756 Train / 723 Valid · eval_loss 0.1989',
+    title: 'v2.0 Unified 12-Task SFT (V4 + Verbinator + Buddhist)',
+    tag: 'sft-v2 · 19,356 Train · 0.00% Legacy Tags · 96.67% 1:1 Align',
     detail:
-      'Trains across GX2024.11 & Wenhai phonology, compound decomposition, Leipzig interlinear glossing, manuscript [□] cloze restoration, Buddhist parallel translation, Jūyōngguān 4-language collation, and Universal Dependencies (CoNLL-U) parsing.',
+      'Clean retrain from pre-drift weights uniting V4 Rgyalrongic-adapted Leipzig boundaries (-, =, ~), Modern-Chinese Tangut-syntax translations (0% archaic / 0% boilerplate), 829 Verbinator v3.2 verbs (14-slot morphology & 474 directional prefixes), 1,791 Buddhist terms (1,282 Tibetan / 591 Sanskrit), and 19,221 cleaned dictionary words (sft_eval_loss = 0.3076, 97.50% V4 compliance).',
   },
   {
     index: '04',
-    title: 'Verifiable Philological RLVR & Tangut-Bench',
-    tag: 'Stage 4 · GRPO · Macro Avg 1.98% → 43.90% (22.2×)',
+    title: 'v2.0 6-Verifier Philological GRPO & Tangut-Bench',
+    tag: 'rlvr-v2 · 43.73% Tangut-Bench · 58.53% Verb · 52.65% Buddhist',
     detail:
-      'Applies 4 deterministic Python philological verifiers over 150 strictly held-out Tangut-Bench items (84.67% phonology, 55.68% Buddhist parallel translation, 43.05% zero-dictionary Leipzig glossing, 24.43% UD parsing), exportable to Apple Silicon MLX 4-bit.',
+      'Applies 6 deterministic Python philological verifiers (V4 Leipzig compliance, GX2024.11 phonology, UD CoNLL-U syntax, manuscript □ cloze, verb morphology, and Buddhist lexicon), lifting Tangut-Bench to 43.73% (80.67% zero-leakage phonology, 55.49% translation, 23.55% UD parse), cutting legacy V3 tags 46.67% → 0.00%, and boosting held-out Verb + Buddhist macro +10.43 pts (45.16% → 55.59%).',
   },
 ];
 

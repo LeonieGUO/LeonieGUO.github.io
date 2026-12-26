@@ -145,18 +145,18 @@ export const siteConfig = {
     doiUrl: 'https://doi.org/10.5281/zenodo.25386035',
   },
 
-  // 數位語文學旗艦專案二 — Vyutpatti-Tangut
+  // 數位語文學旗艦專案二 — Vyutpatti-Tangut v2.0
   vyutpattiTangut: {
     name: 'Vyutpatti-Tangut',
     tangut: '𗼇𗟲',
-    eyebrow: 'Tangut-Native LLM · Apache-2.0 Open-Safe Pipeline',
-    headline: 'Open-Source Tangut-Native Base, Multi-Task Philological SFT & RLVR Pipeline (4B)',
+    eyebrow: 'Tangut-Native LLM v2.0 · Apache-2.0 Open-Safe Pipeline',
+    headline: 'Open-Source Tangut-Native Base, V4 Unified SFT & 6-Verifier GRPO Pipeline (4B v2.0)',
     description:
-      'Built from the tokenizer up on Qwen3-4B with +6,176 atomic Unicode Tangut tokens (3.975 → 1.000 tokens/char, −74.84% compression, 1.84× faster inference), trained across a 100% open-safe 4-stage CPT / SFT / RLVR pipeline that lifts Tangut-Bench macro-average accuracy from 1.98% to 43.90% (22.2×).',
+      'Built from the tokenizer up on Qwen3-4B with +6,176 atomic Unicode Tangut tokens (3.975 → 1.000 tokens/char, −74.84% compression, 1.84× faster inference). The v2.0 flagship (rlvr-v2 & sft-v2) retrains cleanly across 19,356 open-safe examples unifying V4 Rgyalrongic-adapted Leipzig boundaries (-, =, ~), Modern-Chinese syntax, 829 Verbinator verbs, and 1,791 Buddhist terms (Tibetan/Sanskrit parallels) with 6-verifier GRPO — reaching 43.73% Tangut-Bench (80.67% phonology, 55.49% translation), 0.00% legacy V3 tags / 97.50% V4 compliance, 58.53% verb morphology, and 52.65% Buddhist lexicon.',
     repoUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut',
-    hfUrl: 'https://huggingface.co/collections/XiajieGuo/vyutpatti-tangut-philology-suite',
+    hfUrl: 'https://huggingface.co/collections/XiajieGuo/vyutpatti-tangut-philology-suite-6b2f81106960db7e8e54f00f',
     modelCardUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut/blob/main/MODEL_CARD.md',
-    benchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut/blob/main/eval_reports/tangut_bench_comparison.json',
+    benchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut/blob/main/eval_reports/v2_0_summary.json',
     workbenchUrl: 'https://leonieguo.github.io/vyutpatti/',
   },
 
