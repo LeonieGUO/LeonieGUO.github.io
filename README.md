@@ -24,7 +24,7 @@
 - 數位語文學工具與開源專案展示：
   - **[Vyutpatti（ཚིག་དོན་རིག་པ།）](https://leonieguo.github.io/vyutpatti/)**：線上西夏文字典與擬音、多語種閱讀與萊比錫逐詞標註、線上西夏文輸入法與字體轉換、居庸關多語對勘與黑水城目錄，附互動導覽與 Zenodo DOI。
   - **[Vyutpatti-Tangut（𗼇𗟲）](https://github.com/LeonieGUO/vyutpatti-tangut)**：開源西夏語原生 4B 大模型四階段訓練管線（+6,176 原生西夏字詞表擴充、Open-Safe CPT／七任務語文學 SFT／可驗證 RLVR 與 `Tangut-Bench` 評測基準）。
-  - **[Tangut-dictionary（詞典）](https://github.com/FlagRain/Tangut-dictionary)**：結構化西夏文單字（6,074 條）與詞彙（18,042 條）UTF-8 JSON 辭典資料集，含中英釋義、動詞詞幹標記與語法縮寫。
+  - **[Tangut-dictionary（詞典 · v1.0.0）](https://github.com/FlagRain/Tangut-dictionary)**：CC BY-SA 4.0 結構化西夏文辭典與專題詞庫（核心 6,074 單字、19,221 詞彙含 1,179 佛典詞與 4,099 條英譯校訂，另含 6,175 字音韻表、韓小忙／李范文辭書、佛教詞彙庫 1,791 條與動詞詞典 829 條），與 Vyutpatti 雙向同步。
 
 ### 03 — Marginalia（`/marginalia`）
 - 按時間倒序整合論文摘要、書評、讀書筆記、學術札記與書單（含已讀／在讀書目，附豆瓣與 Goodreads 連結及個人豆瓣主頁入口）。

@@ -134,31 +134,31 @@ const dhvaniModules = [
 const tangutDictModules = [
   {
     index: '01',
-    title: 'Single-Character Lexicon (characters.json)',
-    tag: '6,074 Unique Graphs · Unicode-Sorted UTF-8 JSON',
+    title: 'Core Character & Word Lexicon (25,295 Entries)',
+    tag: '6,074 Chars · 19,221 Words (+1,179 Buddhist · 4,099 Revised Glosses)',
     detail:
-      'Covers 6,074 unique Unicode Tangut single characters in a deduplicated JSON array sorted strictly by code point, pairing each graph with Chinese and English glosses for direct lookup and computational parsing.',
+      'Unicode-sorted, deduplicated UTF-8 JSON core combining characters.json (6,074 graphs) and words.json (19,221 compounds & words), incorporating +1,179 curated Tangut Buddhist entries and two systematic revision waves across 4,099 English glosses (Buddhist terms, official titles, proper nouns, materia medica, and astrology).',
   },
   {
     index: '02',
-    title: 'Multi-Character Word Lexicon (words.json)',
-    tag: '18,042 Compounds & Words · Categorized Proper Nouns',
+    title: 'Phonology & Major Reference Dictionaries (sources/)',
+    tag: '6,175 Phonology · Han Xiaomang · Li Fanwen (2,607 OCR Repairs)',
     detail:
-      'Catalogs 18,042 unique multi-character Tangut words and compounds with trailing category labels such as personal names（人名）, toponyms（地名）, and official titles（官名）, with Chinese definitions as the authoritative philological reference.',
+      'Includes a lightweight 0.8 MB Unicode-sorted phonology.json index (6,175 chars with GHC 2005, GX 2024.11, Wenhai rhymes, Homophones 1–9, Li & Four-Corner codes) alongside structured editions of Han Xiaomang (5,819 chars / 19,035 words) and Li Fanwen (4,420 headwords / 4,505 entries with 2,607 OCR English repairs).',
   },
   {
     index: '03',
-    title: 'Morphological & Phonetic Markup',
-    tag: 'Verb Stems [ᴀ]/[ʙ] · Small-Caps Tags · Loanwords【】',
+    title: 'Buddhist Lexicon (1,791) & Verb Dictionary (829)',
+    tag: '1,282 Tibetan · 591 Sanskrit Parallels · Stem A/B & Case Frames',
     detail:
-      'Encodes Tangut linguistic structure directly within entries: [ᴀ] and [ʙ] distinguish verbal stem alternations, small-caps abbreviations (ɴᴇɢ, ʟᴏᴄ, ᴘꜰᴠ) label grammatical particles and affixes, and【】marks phonetic transcriptions or Chinese loanwords.',
+      'Pairs sources/buddhist_lexicon.json (1,791 entries with 1,282 Tibetan and 591 Sanskrit parallels, translation-style tags, and citations) with sources/verb_dictionary.json (829 verbs with Stem A/B alternations, volitionality, transitivity, directional prefixes, and argument frames).',
   },
   {
     index: '04',
-    title: 'Machine-Readable Trilingual Schema',
-    tag: 'Unified 3-Field JSON · Sense-Delimited Glosses',
+    title: 'CC BY-SA 4.0, CI Validation & Release Bundles',
+    tag: 'v1.0.0 Core (~1 MB) & Full ZIPs · CITATION.cff · Two-Way Vyutpatti Sync',
     detail:
-      'Every entry follows a clean { "tangut", "chinese", "english" } schema with standardized sense delimiters (； / ;) and near-synonym separators (、), ready for digital philology readers, interlinear glossing pipelines, and Tangut NLP workflows.',
+      'Published under CC BY-SA 4.0 with automated GitHub Actions schema validation, CONTRIBUTING.md, CITATION.cff, ready-to-use v1.0.0 core (~1 MB) and full scholarly release packages, and continuous two-way lexical synchronization with Vyutpatti.',
   },
 ];
 ---
@@ -636,14 +636,17 @@ const tangutDictModules = [
       <span>GitHub Repository (FlagRain/Tangut-dictionary)</span>
       <span class="arrow" aria-hidden="true">↗</span>
     </a>
+    <a class="ext-chip is-muted" href={vdict.releaseUrl} target="_blank" rel="noopener noreferrer">
+      v1.0.0 Releases ↗
+    </a>
     <a class="ext-chip is-muted" href={vdict.charsUrl} target="_blank" rel="noopener noreferrer">
       characters.json (6,074) ↗
     </a>
     <a class="ext-chip is-muted" href={vdict.wordsUrl} target="_blank" rel="noopener noreferrer">
-      words.json (18,042) ↗
+      words.json (19,221) ↗
     </a>
-    <a class="ext-chip is-muted" href={vdict.docsUrl} target="_blank" rel="noopener noreferrer">
-      Schema &amp; Conventions ↗
+    <a class="ext-chip is-muted" href={vdict.sourcesUrl} target="_blank" rel="noopener noreferrer">
+      sources/ (6 Lexicons) ↗
     </a>
   </div>
 
