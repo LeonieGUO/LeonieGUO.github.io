@@ -188,6 +188,20 @@ export const siteConfig = {
     docsUrl: 'https://github.com/LeonieGUO/tangut-dhvani#readme',
   },
 
+  // 數位語文學旗艦專案五 — Tangut-dictionary
+  tangutDictionary: {
+    name: 'Tangut-dictionary',
+    label: '詞典',
+    eyebrow: 'Tangut Lexicography · Structured UTF-8 JSON Dataset',
+    headline: 'Structured Tangut Character & Word Lexicon (6,074 Characters · 18,042 Words)',
+    description:
+      'A clean, deduplicated UTF-8 JSON lexicon of Tangut single characters (characters.json, 6,074 entries) and multi-character words and compounds (words.json, 18,042 entries), sorted strictly by Unicode code point with trilingual fields (tangut, chinese, english), Tangut verbal stem markers ([ᴀ]/[ʙ]), small-caps grammatical abbreviations (ɴᴇɢ, ʟᴏᴄ, ᴘꜰᴠ), phonetic transcription brackets (【】), and proper-noun category labels.',
+    repoUrl: 'https://github.com/FlagRain/Tangut-dictionary',
+    charsUrl: 'https://github.com/FlagRain/Tangut-dictionary/blob/main/characters.json',
+    wordsUrl: 'https://github.com/FlagRain/Tangut-dictionary/blob/main/words.json',
+    docsUrl: 'https://github.com/FlagRain/Tangut-dictionary#readme',
+  },
+
   // 01 — 代表研究與學術專案
   research: [
     {
