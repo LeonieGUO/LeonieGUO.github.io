@@ -205,6 +205,20 @@ export const siteConfig = {
     docsUrl: 'https://github.com/FlagRain/Tangut-dictionary#readme',
   },
 
+  // 數位語文學旗艦專案六 — LipiTeX
+  lipiTex: {
+    name: 'LipiTeX',
+    sanskrit: 'लिपि',
+    eyebrow: 'Multilingual Philological LaTeX · MIT Open-Source Suite',
+    headline: '8-Script Academic LaTeX Suite, Critical Apparatus & Zero-Dependency CLI / Studio',
+    description:
+      'A LuaLaTeX-first, XeLaTeX-compatible philological and linguistic typesetting suite for Sanskrit (Devanagari & IAST), Classical Tibetan, Tangut (西夏文), Chinese (Traditional/Simplified), IPA, German, English, and Russian. Pairs zero-config cross-platform scholarly font cascades (lipitex-fonts.sty), Lua-assisted Tibetan tsheg/shad line-breaking and Unicode Tangut CJK routing, and multi-layer critical edition footnotes (lipitex-crit.sty) with a zero-dependency Python CLI (doctor, init, build, check, translit) and local live-preview LipiTeX Studio.',
+    repoUrl: 'https://github.com/LeonieGUO/LipiTeX',
+    critUrl: 'https://github.com/LeonieGUO/LipiTeX/blob/main/tex/latex/lipitex/lipitex-crit.sty',
+    templatesUrl: 'https://github.com/LeonieGUO/LipiTeX/tree/main/templates',
+    docsUrl: 'https://github.com/LeonieGUO/LipiTeX#readme',
+  },
+
   // 01 — 代表研究與學術專案
   research: [
     {

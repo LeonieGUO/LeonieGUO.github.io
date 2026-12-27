@@ -6,6 +6,7 @@ const vt = siteConfig.vyutpattiTangut;
 const vc = siteConfig.vyutpattiOcr;
 const vd = siteConfig.tangutDhvani;
 const vdict = siteConfig.tangutDictionary;
+const vlipi = siteConfig.lipiTex;
 
 const modules = [
   {
@@ -159,6 +160,37 @@ const tangutDictModules = [
     tag: 'v1.0.0 Core (~1 MB) & Full ZIPs · CITATION.cff · Two-Way Vyutpatti Sync',
     detail:
       'Published under CC BY-SA 4.0 with automated GitHub Actions schema validation, CONTRIBUTING.md, CITATION.cff, ready-to-use v1.0.0 core (~1 MB) and full scholarly release packages, and continuous two-way lexical synchronization with Vyutpatti.',
+  },
+];
+
+const lipiTexModules = [
+  {
+    index: '01',
+    title: '8-Script Dual-Engine Core (lipitex.sty)',
+    tag: 'LuaLaTeX-First · XeLaTeX-Compatible · Zero-Config Fonts',
+    detail:
+      'HarfBuzz complex-script shaping for Devanagari and Tibetan, Lua-assisted Tibetan tsheg (་) / shad (།) line-breaking, automatic CJK + Tangut (U+17000–U+18AFF, U+18D00–U+18D7F) routing, cross-platform scholarly font cascades (Brill, Charis SIL, BabelStone Tibetan, Tangut Yinchuan, Noto Serif), and clean semantic macros (\\skt, \\iast, \\tib, \\tangut, \\ipa, \\recon, \\folio).',
+  },
+  {
+    index: '02',
+    title: 'Multi-Layer Critical Edition Apparatus (lipitex-crit.sty)',
+    tag: 'Layer P Parallels · Layer A Variants · Unlimited Custom Layers',
+    detail:
+      'Supports paired superscript parallel/testimonia spans (\\parspan → ᵃ-text-ᵃ with nested critical notes and alphalph >26 support), numbered variant lemmas (\\critnote → lemma⁽¹⁾), and one-line custom footnote layers via \\LipiNewApparatus with optional horizontal para=true and perpage=true modes.',
+  },
+  {
+    index: '03',
+    title: 'Zero-Dependency Python CLI (lipitex)',
+    tag: 'doctor · init · build · check · translit · update',
+    detail:
+      'Diagnoses TeX engines and fonts across all 8 scripts (lipitex doctor), scaffolds papers from templates (lipitex init), compiles with missing-glyph log auditing (lipitex build), flags NFD Unicode decomposition (lipitex check), and converts Harvard-Kyoto → IAST and EWTS Wylie → Tibetan Unicode (lipitex translit).',
+  },
+  {
+    index: '04',
+    title: 'LipiTeX Studio & Scholarly Templates',
+    tag: 'Live Two-Pane Preview · macOS Dock App · 3 Starter Templates',
+    detail:
+      'Ships with a local two-pane LaTeX editor and live PDF preview featuring a philological macro bar, live HK→IAST / Wylie→Tibetan converter, auto-updating macOS Dock launcher (LipiTeX.app), and ready-to-compile templates (philology-article, sanskrit-edition, minimal-multilingual).',
   },
 ];
 ---
@@ -647,6 +679,106 @@ const tangutDictModules = [
     </a>
     <a class="ext-chip is-muted" href={vdict.sourcesUrl} target="_blank" rel="noopener noreferrer">
       sources/ (6 Lexicons) ↗
+    </a>
+  </div>
+
+  <span class="ghost-cursor" data-ghost-cursor aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="22" height="22">
+      <path
+        d="M4.5 3.2l14.6 8.1c.6.3.5 1.2-.2 1.4l-6 1.6-2.9 5.6c-.3.6-1.2.5-1.4-.1L4 4.1c-.2-.6.3-1.1.5-.9z"
+        fill="#e7c98a"
+        stroke="#09090b"
+        stroke-width="1.2"
+        stroke-linejoin="round"
+      ></path>
+    </svg>
+    <span class="ghost-ripple"></span>
+  </span>
+</aside>
+
+<aside
+  class="vyutpatti-spotlight"
+  aria-label="LipiTeX Multilingual Philological LaTeX Suite"
+  data-reveal="scale"
+  data-delay="300"
+  data-spotlight
+  data-vyutpatti-card
+>
+  <div class="vyutpatti-header">
+    <div class="vyutpatti-brand">
+      <span class="vyutpatti-eyebrow">{vlipi.eyebrow}</span>
+      <div class="vyutpatti-title-row">
+        <h3 class="vyutpatti-name">
+          <a href={vlipi.repoUrl} target="_blank" rel="noopener noreferrer">
+            {vlipi.name}<span class="dot">.</span>
+          </a>
+        </h3>
+        <span class="vyutpatti-sanskrit" lang="sa">{vlipi.sanskrit}</span>
+      </div>
+      <p class="vyutpatti-subtitle">{vlipi.headline}</p>
+    </div>
+
+    <div class="vyutpatti-actions">
+      <button
+        type="button"
+        class="rehearse-btn"
+        data-rehearse
+        aria-pressed="false"
+        title="Watch a guided tour of LipiTeX"
+      >
+        <span class="rehearse-icon" aria-hidden="true"></span>
+        <span class="rehearse-label" data-rehearse-label>Show me how</span>
+      </button>
+      <a
+        class="vyutpatti-cta"
+        href={vlipi.repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-rehearse-cta
+      >
+        <span>Explore LipiTeX</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <p class="vyutpatti-desc">{vlipi.description}</p>
+
+  <div class="vyutpatti-modules" role="tablist" aria-label="LipiTeX core components">
+    {lipiTexModules.map((mod, idx) => (
+      <button
+        type="button"
+        class:list={['vyutpatti-module-tab', { 'is-active': idx === 0 }]}
+        role="tab"
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        data-vmod-tab={String(idx)}
+        data-vmod-tag={mod.tag}
+        data-vmod-detail={mod.detail}
+      >
+        <span class="vmod-index">{mod.index}</span>
+        <span class="vmod-title">{mod.title}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="vyutpatti-module-panel" aria-live="polite" data-vmod-panel>
+    <span class="vmod-panel-tag" data-vmod-panel-tag>{lipiTexModules[0].tag}</span>
+    <p class="vmod-panel-detail" data-vmod-panel-detail>{lipiTexModules[0].detail}</p>
+  </div>
+
+  <div class="vyutpatti-links">
+    <a class="editorial-link" href={vlipi.repoUrl} target="_blank" rel="noopener noreferrer">
+      <span>GitHub Repository (LeonieGUO/LipiTeX)</span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="ext-chip is-muted" href={vlipi.critUrl} target="_blank" rel="noopener noreferrer">
+      Critical Apparatus (lipitex-crit) ↗
+    </a>
+    <a class="ext-chip is-muted" href={vlipi.templatesUrl} target="_blank" rel="noopener noreferrer">
+      Templates (3) ↗
+    </a>
+    <a class="ext-chip is-muted" href={vlipi.docsUrl} target="_blank" rel="noopener noreferrer">
+      CLI &amp; Studio Docs ↗
     </a>
   </div>
 
