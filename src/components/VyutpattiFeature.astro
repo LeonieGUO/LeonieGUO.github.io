@@ -72,31 +72,31 @@ const tangutLlmModules = [
 const tangutOcrModules = [
   {
     index: '01',
-    title: 'Vyutpatti-Glyph-v3.1 (Radical-Aware ConvNeXt + ArcFace)',
-    tag: '28.3 MB INT8 ONNX · 6,176 Tangut + 402 IDS · 51.77% Blind Tang. 5116',
+    title: 'Vyutpatti-Line-Historical-V-v4 (96px 3-Strip BiLSTM+Transformer) & 3-Stage Cascade',
+    tag: '48.7 MB INT8 ONNX · 16,713 Vocab · 0.00% Border FPR · +16.85 pts TangutOCR-Bench',
     detail:
-      'Clean-room dual-head ConvNeXt + ArcFace trained across all 6,176 Unicode 16.0 Tangut characters, 402 Tangut IDS radicals, historical woodblock typefaces (Wenhai, Yinchuan, Noto, N4694), BabelStone cursive, and Khara-Khoto manuscripts — reaching 99.2%–100% on printed/woodblock, 53.52% Top-1 / 67.61% Top-5 on unseen cursive, and 51.77% raw Top-1 / 86.20% Top-24 on strictly blind Tang. 5116.',
+      'Dedicated 96px vertical woodblock & manuscript recognizer with robust local-illumination ink extraction, 3-strip horizontal-band pooling, 6,176 Unicode 16.0 Tangut + 10,500 Historical Han vocabulary, and 3-stage cascade (Line alignment → batched Glyph-v3.1 verification → BiLM-v4 rescoring), lifting zero-leakage TangutOCR-Bench Vertical Tangut Macro Acc 42.39% → 59.24% (luo_preface 86.69%, jingang 73.38%, jinglu 65.97%, zzz_wb Han 1.28% → 32.05%, zzz_typeset 100%).',
   },
   {
     index: '02',
-    title: 'Vyutpatti-Line-v3.3 (Border-Robust, Manuscript & Real-PDF Unified 7-Modality SVTR-CTC)',
-    tag: '19.5 MB INT8 ONNX · 0.42% Border FPR · 2.16% Border CER · Upright CTC Slicing',
+    title: 'Vyutpatti-Glyph-v3.1 & Vyutpatti-Line-v3.3 (Radical ConvNeXt + 7-Modality Real-PDF)',
+    tag: '47.8 MB INT8 · 402 IDS · 51.77% Blind Tang. 5116 · 0.00% Rhyme / 0.06% IAST',
     detail:
-      'Continually adapted from v3.2 Real-PDF Round-Trip (69 open fonts) with woodblock frame-rule & neighbor-bleed augmentation, 8% pure non-text empty-CTC negative samples, and Khara-Khoto/cursive manuscript columns — slashing border/spine hallucinations 162× (67.9% → 0.42% FPR), border-injected CER 3.64× (7.87% → 2.16%), and blind Tang. 5116 columns (-39.56 pts) with upright per-character CTC slicing and standalone XeLaTeX export.',
+      'Unites Radical-Aware ConvNeXt + ArcFace (6,176 Tangut + 402 IDS radicals, 51.77% raw Top-1 / 86.20% Top-24 on blind Tang. 5116) with the 7-modality Real-PDF SVTR-CTC branch (69 open fonts: Rhyme 0.00%, IAST 0.06%, IPA 1.08%, border FPR 0.42%) plus ±6° auto-deskew layout and standalone XeLaTeX export.',
   },
   {
     index: '03',
-    title: 'Vyutpatti-BiLM-v3 (Bidirectional Masked Transformer + 5-gram)',
-    tag: '8.7 MB CPU · +10.85–14.11 pts Rescoring · Native Lacuna □ Restoration',
+    title: 'Vyutpatti-BiLM-v4 (6-Layer 13.08M Bidirectional Masked Transformer + 5-gram)',
+    tag: '26.9 MB CPU · 652k Leak-Filtered Corpus · PPL 40.18 → 35.07 · Native □ Restoration',
     detail:
-      'Pairs a compact 6.2 MB INT8 4-layer joint bidirectional masked Transformer with a 2.5 MB interpolated Kneser-Ney 5-gram LM over all 6,176 Tangut characters, boosting blind manuscript Top-1 by +10.85 pts on Tang. 5116 and +14.11 pts on Tang. 2892 in 2.5–3.6 s CPU while powering native lacuna (□) restoration.',
+      'Upgraded 6-layer 384d joint bidirectional masked Transformer (14.9 MB INT8) + interpolated Kneser-Ney 5-gram LM (12.0 MB) over 652,748 strictly 5-gram leak-filtered Tangut characters, delivering +10.73–14.02 pts manuscript rescoring gain and native lacuna (□) restoration.',
   },
   {
     index: '04',
-    title: 'CASS Interlinear Table OCR & Flagship DocVLM-7B-v3 Whole-Page Engine',
-    tag: 'DocVLM-7B-v3 (1.97% CASS4 · 1.32% Dhāraṇī3 · 0.86% IPA/IAST) · Leipzig · LaTeX',
+    title: 'Hybrid DocVLM-7B-v3 Whole-Page Engine, CASS Tables & Active-Learning Flywheel',
+    tag: '--docvlm-hybrid · 1.97% CASS4 · 1.32% Dhāraṇī3 · 0.86% IPA/IAST · Privacy-Scoped Flywheel',
     detail:
-      'Combines pure-CPU bordered/three-line/borderless CASS interlinear table parsing (Leipzig gloss, LaTeX expex/gb4e, QA audit HTML) with optional GPU Vyutpatti-Tangut-DocVLM-7B-v3 (Qwen2.5-VL-7B ViT+LLM LoRA r=64) for end-to-end whole-page academic PDF transcription (105.35% → 6.07% overall CER).',
+      'Combines pure-CPU CASS interlinear table OCR (Leipzig, expex/gb4e, XeLaTeX, QA HTML) with Hybrid DocVLM-7B-v3 (injecting specialist CPU Tangut anchors into whole-page VLM transcription) and vyutpatti-feedback (privacy-scoped public/private active learning & dual-engine disagreement mining).',
   },
 ];
 
