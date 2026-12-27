@@ -160,19 +160,20 @@ export const siteConfig = {
     workbenchUrl: 'https://leonieguo.github.io/vyutpatti/',
   },
 
-  // 數位語文學旗艦專案三 — Vyutpatti-Tangut-OCR v3.0
+  // 數位語文學旗艦專案三 — Vyutpatti-Tangut-OCR v3.2
   vyutpattiOcr: {
     name: 'Vyutpatti-Tangut-OCR',
     label: '識字',
-    eyebrow: 'Clean-Room Multi-Script OCR v3.0 · MIT Open-Source Suite',
-    headline: '100% Independent Historical Manuscript, Woodblock & CASS Interlinear Table OCR Suite',
+    eyebrow: 'Clean-Room Multi-Script OCR v3.2 + DocVLM-7B · MIT Open-Source Suite',
+    headline: '100% Independent Historical Manuscript, Real-PDF Round-Trip & CASS Interlinear Table OCR Suite',
     description:
-      'A 100% clean-room, zero-third-party-OCR-dependency MIT-licensed Tangut OCR suite (~64.5 MB pure-CPU INT8 ONNX, 0.14 s cold load) combining three from-scratch neural engines: (1) Vyutpatti-Glyph-v3.1 (28.3 MB Radical-Aware ConvNeXt + ArcFace across all 6,176 Unicode 16.0 Tangut chars + 402 IDS radicals: 99.2%–100% printed/woodblock, 53.52% Top-1 / 67.61% Top-5 unseen BabelStone cursive, and 51.77% raw Top-1 / 86.20% Top-24 on strictly blind Khara-Khoto Tang. 5116); (2) Vyutpatti-Line-v3 (19.5 MB unified 11,867-token SVTR-CTC across 7 philological scripts — Tangut H/V, Han, Gong IPA, Sofronov Rhyme, Sanskrit IAST & Leipzig tags at 4.87% val CER, 8–32 ms CPU); and (3) Vyutpatti-BiLM-v3 (8.7 MB joint bidirectional masked Transformer + 5-gram lifting blind manuscript Top-1 by +10.85 to +14.11 pts with native lacuna □ restoration), plus bordered, three-line, and borderless CASS interlinear table OCR exporting directly to Leipzig gloss, LaTeX expex/gb4e, JSON, and QA audit HTML.',
+      'A 100% clean-room, zero-third-party-OCR-dependency MIT-licensed Tangut OCR suite (~64.5 MB pure-CPU INT8 ONNX, 0.14 s cold load) plus optional GPU DocVLM-7B: (1) Vyutpatti-Glyph-v3.1 (28.3 MB Radical-Aware ConvNeXt + ArcFace across all 6,176 Unicode 16.0 Tangut chars + 402 IDS radicals: 99.2%–100% printed/woodblock, 53.52% Top-1 / 67.61% Top-5 unseen BabelStone cursive, and 51.77% raw Top-1 / 86.20% Top-24 on strictly blind Khara-Khoto Tang. 5116); (2) Vyutpatti-Line-v3.2 (19.5 MB Real-PDF Round-Trip SVTR-CTC across 69 open fonts & 7 philological scripts with Self-Audit Hard-Example Mining: slashing held-out Real-PDF CER from 29.60% to 1.31%, Gong IPA from 38.98% to 0.85%, Tangut-V 0.00%, 8–32 ms CPU); (3) Vyutpatti-BiLM-v3 (8.7 MB joint bidirectional masked Transformer + 5-gram lifting blind manuscript Top-1 by +10.85 to +14.11 pts with native lacuna □ restoration); and (4) Vyutpatti-Tangut-DocVLM-7B-v3 (Qwen2.5-VL-7B ViT+LLM LoRA r=64 whole-page & interlinear-table PDF OCR: 105.35% -> 6.07% whole-page CER, 1.97% CASS4, 1.32% Dhāraṇī3, 0.86% IPA/IAST CER).',
     repoUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr',
     hfUrl: 'https://huggingface.co/XiajieGuo/vyutpatti-tangut-ocr',
+    docvlmHfUrl: 'https://huggingface.co/XiajieGuo/vyutpatti-tangut-docvlm-7b-v3',
     benchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/glyph_v3_1_woodblock_eval.json',
-    lineBenchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/line_v3_eval.json',
-    bilmBenchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/bilm_v3_eval.json',
+    lineBenchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/line_v3_2_pdf_eval.json',
+    bilmBenchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/docvlm_7b_v3_eval.json',
   },
 
   // 數位語文學旗艦專案四 — Tangut-Dhvani

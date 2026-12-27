@@ -79,10 +79,10 @@ const tangutOcrModules = [
   },
   {
     index: '02',
-    title: 'Vyutpatti-Line-v3 (Unified 7-Modality SVTR-CTC)',
-    tag: '19.5 MB INT8 ONNX · 11,867 Tokens · 4.87% Val CER · 8–32 ms CPU',
+    title: 'Vyutpatti-Line-v3.2 (Real-PDF Round-Trip Unified 7-Modality SVTR-CTC)',
+    tag: '19.5 MB INT8 ONNX · 1.31% Real-PDF CER · 0.85% IPA CER · 8–32 ms CPU',
     detail:
-      'A single unified multi-script SVTR-CTC recognizer covering Tangut (horizontal & vertical), Classical/Modern Han, Gong/Sofronov IPA (regular & italic), Sofronov rhyme codes, Sanskrit IAST (regular & italic), and Leipzig gloss tags with script-constrained CTC prefix beam search to eliminate cross-script hallucinations.',
+      'Upgraded via Document-Level Real-PDF Round-Trip across 69 open-source OpenType fonts + automatic Self-Audit Hard-Example Mining (2,438 hard crops), cutting held-out Real-PDF CER 22.6× (29.60% → 1.31%; Gong/Sofronov IPA 38.98% → 0.85%, Tangut-V 0.00%, Tangut-H 0.69%, Rhyme 0.04%, IAST 0.29%) with script-constrained CTC prefix beam search.',
   },
   {
     index: '03',
@@ -93,10 +93,10 @@ const tangutOcrModules = [
   },
   {
     index: '04',
-    title: 'CASS Interlinear Table OCR & Direct Philological Export',
-    tag: 'Bordered · Three-Line · Borderless · Leipzig · LaTeX expex/gb4e · Audit HTML',
+    title: 'CASS Interlinear Table OCR & Flagship DocVLM-7B-v3 Whole-Page Engine',
+    tag: 'DocVLM-7B-v3 (1.97% CASS4 · 1.32% Dhāraṇī3 · 0.86% IPA/IAST) · Leipzig · LaTeX',
     detail:
-      'Parses bordered, three-line, and borderless CASS four-line/three-line academic interlinear tables with cross-row phonological-rhyme joint decoding, colspan>=2 word grouping, and cross-page stanza stitching — exporting directly to Leipzig gloss Markdown, LaTeX (expex / gb4e), JSON, and Red/Yellow/Green QA audit HTML.',
+      'Combines pure-CPU bordered/three-line/borderless CASS interlinear table parsing (Leipzig gloss, LaTeX expex/gb4e, QA audit HTML) with optional GPU Vyutpatti-Tangut-DocVLM-7B-v3 (Qwen2.5-VL-7B ViT+LLM LoRA r=64) for end-to-end whole-page academic PDF transcription (105.35% → 6.07% overall CER).',
   },
 ];
 
