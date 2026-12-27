@@ -160,20 +160,20 @@ export const siteConfig = {
     workbenchUrl: 'https://leonieguo.github.io/vyutpatti/',
   },
 
-  // 數位語文學旗艦專案三 — Vyutpatti-Tangut-OCR v3.3
+  // 數位語文學旗艦專案三 — Vyutpatti-Tangut-OCR v4.0
   vyutpattiOcr: {
     name: 'Vyutpatti-Tangut-OCR',
     label: '識字',
-    eyebrow: 'Clean-Room Multi-Script OCR v3.3 + DocVLM-7B · MIT Open-Source Suite',
-    headline: '100% Independent Historical Manuscript, Border-Robust Real-PDF & Standalone XeLaTeX OCR Suite',
+    eyebrow: 'Clean-Room Multi-Script OCR v4.0 + Hybrid DocVLM-7B · MIT Open-Source Suite',
+    headline: '100% Independent Historical 96px Vertical, 3-Stage Cascade, Real-PDF & XeLaTeX OCR Suite',
     description:
-      'A 100% clean-room, zero-third-party-OCR-dependency MIT-licensed Tangut OCR suite (~64.5 MB pure-CPU INT8 ONNX, 0.14 s cold load) plus optional GPU DocVLM-7B and layout-preserving XeLaTeX (.tex) export: (1) Vyutpatti-Glyph-v3.1 (28.3 MB Radical-Aware ConvNeXt + ArcFace across all 6,176 Unicode 16.0 Tangut chars + 402 IDS radicals: 99.2%–100% printed/woodblock, 53.52% Top-1 / 67.61% Top-5 unseen BabelStone cursive, and 51.77% raw Top-1 / 86.20% Top-24 on strictly blind Khara-Khoto Tang. 5116); (2) Vyutpatti-Line-v3.3 (19.5 MB Border-Robust + Manuscript + Real-PDF SVTR-CTC across 69 open fonts & 7 philological scripts with upright per-character CTC slicing: slashing non-text border/spine FPR 162× from 67.9% to 0.42%, border-injected CER 3.64× from 7.87% to 2.16%, blind Tang. 5116 stitched columns -39.56 pts, while preserving Real-PDF Rhyme 0.00%, IAST 0.06%, IPA 1.08%, Tangut-V 0.41%); (3) Vyutpatti-BiLM-v3 (8.7 MB joint bidirectional masked Transformer + 5-gram lifting blind manuscript Top-1 by +10.85 to +14.11 pts with native lacuna □ restoration); and (4) Vyutpatti-Tangut-DocVLM-7B-v3 (Qwen2.5-VL-7B ViT+LLM LoRA r=64 whole-page & interlinear-table PDF OCR: 105.35% -> 6.07% whole-page CER, 1.97% CASS4, 1.32% Dhāraṇī3, 0.86% IPA/IAST CER).',
+      'A 100% clean-room, zero-third-party-OCR-dependency MIT-licensed Tangut OCR suite (~131 MB pure-CPU INT8 ONNX, 0.24 s cold load) with auto-deskew layout, 3-stage cascade decoding, active-learning flywheel, optional GPU Hybrid DocVLM-7B, and standalone XeLaTeX (.tex) export: (1) Vyutpatti-Line-Historical-V-v4 (48.7 MB 96px 3-strip BiLSTM+Transformer covering all 6,176 Unicode 16.0 Tangut + 10,500 Traditional/Historical Han with 0.00% negative border FPR, lifting strictly zero-leakage TangutOCR-Bench Vertical Tangut Macro Acc from 42.39% → 59.24% [+16.85 pts] and overall CER 56.08% → 40.84% [-15.24 pts]: luo_preface 86.69%, jingang 73.38%, jinglu 65.97%, zzz_wb Han 1.28% → 32.05%, zzz_typeset Tangut 100%); (2) Vyutpatti-Glyph-v3.1 (28.3 MB Radical-Aware ConvNeXt + ArcFace + 402 IDS radicals: 51.77% raw Top-1 / 86.20% Top-24 on blind Tang. 5116); (3) Vyutpatti-BiLM-v4 (6-layer 13.08M bidirectional masked Transformer + 5-gram trained on 652k leak-filtered Tangut chars, PPL 40.18 → 35.07, native □ lacuna restoration); and (4) Vyutpatti-Line-v3.3 + Hybrid DocVLM-7B-v3 (Real-PDF Rhyme 0.00%, IAST 0.06%, IPA 1.08%, CASS4 1.97%, Dhāraṇī3 1.32%).',
     repoUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr',
     hfUrl: 'https://huggingface.co/XiajieGuo/vyutpatti-tangut-ocr',
     docvlmHfUrl: 'https://huggingface.co/XiajieGuo/vyutpatti-tangut-docvlm-7b-v3',
-    benchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/glyph_v3_1_woodblock_eval.json',
-    lineBenchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/line_v3_3_border_manuscript_eval.json',
-    bilmBenchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/docvlm_7b_v3_eval.json',
+    benchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/tangutocr_bench_v4_0_eval.json',
+    lineBenchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/line_hist_v4_eval.json',
+    bilmBenchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/bilm_v4_eval.json',
   },
 
   // 數位語文學旗艦專案四 — Tangut-Dhvani
