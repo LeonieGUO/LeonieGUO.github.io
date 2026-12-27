@@ -79,10 +79,10 @@ const tangutOcrModules = [
   },
   {
     index: '02',
-    title: 'Vyutpatti-Line-v3.2 (Real-PDF Round-Trip Unified 7-Modality SVTR-CTC)',
-    tag: '19.5 MB INT8 ONNX · 1.31% Real-PDF CER · 0.85% IPA CER · 8–32 ms CPU',
+    title: 'Vyutpatti-Line-v3.3 (Border-Robust, Manuscript & Real-PDF Unified 7-Modality SVTR-CTC)',
+    tag: '19.5 MB INT8 ONNX · 0.42% Border FPR · 2.16% Border CER · Upright CTC Slicing',
     detail:
-      'Upgraded via Document-Level Real-PDF Round-Trip across 69 open-source OpenType fonts + automatic Self-Audit Hard-Example Mining (2,438 hard crops), cutting held-out Real-PDF CER 22.6× (29.60% → 1.31%; Gong/Sofronov IPA 38.98% → 0.85%, Tangut-V 0.00%, Tangut-H 0.69%, Rhyme 0.04%, IAST 0.29%) with script-constrained CTC prefix beam search.',
+      'Continually adapted from v3.2 Real-PDF Round-Trip (69 open fonts) with woodblock frame-rule & neighbor-bleed augmentation, 8% pure non-text empty-CTC negative samples, and Khara-Khoto/cursive manuscript columns — slashing border/spine hallucinations 162× (67.9% → 0.42% FPR), border-injected CER 3.64× (7.87% → 2.16%), and blind Tang. 5116 columns (-39.56 pts) with upright per-character CTC slicing and standalone XeLaTeX export.',
   },
   {
     index: '03',
