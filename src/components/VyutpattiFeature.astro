@@ -169,7 +169,7 @@ const lipiTexModules = [
     title: '8-Script Dual-Engine Core (lipitex.sty)',
     tag: 'LuaLaTeX-First · XeLaTeX-Compatible · Zero-Config Fonts',
     detail:
-      'HarfBuzz complex-script shaping for Devanagari and Tibetan, Lua-assisted Tibetan tsheg (་) / shad (།) line-breaking, automatic CJK + Tangut (U+17000–U+18AFF, U+18D00–U+18D7F) routing, cross-platform scholarly font cascades (Brill, Charis SIL, BabelStone Tibetan, Tangut Yinchuan, Noto Serif), and clean semantic macros (\\skt, \\iast, \\tib, \\tangut, \\ipa, \\recon, \\folio).',
+      'HarfBuzz complex-script shaping for Devanagari and Tibetan, Lua-assisted Tibetan tsheg (་) / shad (།) line-breaking, dedicated Range-10 Tangut (U+17000–U+18AFF, U+18D00–U+18D7F) routing preserving proportional Western punctuation in Range 9, cross-platform scholarly font cascades (Brill, Charis SIL, BabelStone Tibetan, Tangut Yinchuan, Noto Serif), and clean semantic macros (\\skt, \\iast, \\tib, \\tangut, \\ipa, \\recon, \\folio).',
   },
   {
     index: '02',
@@ -180,17 +180,17 @@ const lipiTexModules = [
   },
   {
     index: '03',
-    title: 'Zero-Dependency Python CLI (lipitex)',
-    tag: 'doctor · init · build · check · translit · update',
+    title: 'HMST Philological Linter & Zero-Dep CLI (lipitex lint · lipitex-hmst.sty)',
+    tag: 'hmst-en & hmst-zh · Ming gzhi Validator · doctor · init · build · translit',
     detail:
-      'Diagnoses TeX engines and fonts across all 8 scripts (lipitex doctor), scaffolds papers from templates (lipitex init), compiles with missing-glyph log auditing (lipitex build), flags NFD Unicode decomposition (lipitex check), and converts Harvard-Kyoto → IAST and EWTS Wylie → Tibetan Unicode (lipitex translit).',
+      'Built-in Hamburg Manual of Style for Tibetology analyzer auditing Tibetan ’a & algorithmic ming gzhi root-letter capitalization, Sanskrit IAST, positive apparatus completeness, folio guillemets ‹...›, small-caps citations & bibliography cross-checks with safe --fix autofixes and lipitex-hmst.sty — alongside doctor, init, build, check, translit, and update.',
   },
   {
     index: '04',
-    title: 'LipiTeX Studio & Scholarly Templates',
-    tag: 'Live Two-Pane Preview · macOS Dock App · 3 Starter Templates',
+    title: 'LipiTeX Studio, Word Visual Mode & Cloud Sync (LipiTeX.app)',
+    tag: 'Word Visual Mode · HMST Proofreader · Cloud Sync · 4 Templates',
     detail:
-      'Ships with a local two-pane LaTeX editor and live PDF preview featuring a philological macro bar, live HK→IAST / Wylie→Tibetan converter, auto-updating macOS Dock launcher (LipiTeX.app), and ready-to-compile templates (philology-article, sanskrit-edition, minimal-multilingual).',
+      'Light scholarly workbench with Launchpad folder picker and one-click Save & GitHub Cloud Sync, Clean Reading View inline HMST Proofreader (.tex/.md/.docx) with grouped batch fixes, novice-friendly Word Visual Mode (clickable footnotes + instant LaTeX toggle), New Paper Wizard, Smart Auto-Detect Script Tagging, Project TOC, Editable Standards Lexicon, live PDF preview, auto-updating macOS Dock app, and 4 starter templates (hmst-paper, philology-article, sanskrit-edition, minimal-multilingual).',
   },
 ];
 ---
@@ -774,8 +774,11 @@ const lipiTexModules = [
     <a class="ext-chip is-muted" href={vlipi.critUrl} target="_blank" rel="noopener noreferrer">
       Critical Apparatus (lipitex-crit) ↗
     </a>
+    <a class="ext-chip is-muted" href={vlipi.hmstUrl} target="_blank" rel="noopener noreferrer">
+      HMST Suite (lipitex-hmst) ↗
+    </a>
     <a class="ext-chip is-muted" href={vlipi.templatesUrl} target="_blank" rel="noopener noreferrer">
-      Templates (3) ↗
+      Templates (4) ↗
     </a>
     <a class="ext-chip is-muted" href={vlipi.docsUrl} target="_blank" rel="noopener noreferrer">
       CLI &amp; Studio Docs ↗
