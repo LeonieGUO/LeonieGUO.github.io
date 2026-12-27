@@ -72,10 +72,10 @@ const tangutLlmModules = [
 const tangutOcrModules = [
   {
     index: '01',
-    title: 'Vyutpatti-Line-Historical-V-v4 (96px 3-Strip BiLSTM+Transformer) & 3-Stage Cascade',
-    tag: '48.7 MB INT8 ONNX · 16,713 Vocab · 0.00% Border FPR · +16.85 pts TangutOCR-Bench',
+    title: 'Vyutpatti-Line-Historical-V-v4.1 (96px Stride-4 TextBand + MTHv2) & 3-Stage Cascade',
+    tag: '48.7 MB INT8 ONNX · 16,713 Vocab · 0.00% FPR · +25.59 pts TangutOCR-Bench',
     detail:
-      'Dedicated 96px vertical woodblock & manuscript recognizer with robust local-illumination ink extraction, 3-strip horizontal-band pooling, 6,176 Unicode 16.0 Tangut + 10,500 Historical Han vocabulary, and 3-stage cascade (Line alignment → batched Glyph-v3.1 verification → BiLM-v4 rescoring), lifting zero-leakage TangutOCR-Bench Vertical Tangut Macro Acc 42.39% → 59.24% (luo_preface 86.69%, jingang 73.38%, jinglu 65.97%, zzz_wb Han 1.28% → 32.05%, zzz_typeset 100%).',
+      'Dedicated 96px Stride-4 vertical woodblock & manuscript recognizer with percentile text-band normalization, 3-strip pooling, EMA, 44.9k real MTHv2 Tripitaka columns + 54k real Han glyphs, and 3-stage cascade — lifting strictly zero-leakage TangutOCR-Bench Vertical Tangut 42.39% → 67.98% and slashing CER 56.08% → 30.83% (luo_preface 91.53%, jingang 81.57%, jinglu 77.54%, gaowang 67.67%, luo_glossary Han 0% → 67.44%, zzz_typeset 100%).',
   },
   {
     index: '02',
