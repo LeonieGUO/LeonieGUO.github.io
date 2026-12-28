@@ -26,6 +26,7 @@
   - **[Vyutpatti-Tangut（𗼇𗟲）](https://github.com/LeonieGUO/vyutpatti-tangut)**：開源西夏語原生 4B 大模型四階段訓練管線（+6,176 原生西夏字詞表擴充、Open-Safe CPT／七任務語文學 SFT／可驗證 RLVR 與 `Tangut-Bench` 評測基準）。
   - **[Tangut-dictionary（詞典）](https://github.com/FlagRain/Tangut-dictionary)**：CC BY-SA 4.0 結構化西夏文辭典與專題詞庫（核心 6,074 單字、19,334 詞彙含 1,292 佛典詞與 4,099 條英譯校訂，另含 6,175 字音韻表、韓小忙／李范文辭書、佛教詞彙庫 v2.3.0 1,906 條與動詞詞典 829 條），與 Vyutpatti 雙向同步。
   - **[LipiTeX（लिपि）v0.7.0](https://github.com/LeonieGUO/LipiTeX)**：MIT 開源多語語文學與語言學 LaTeX 排版套件（原生支援梵文天城文／IAST、藏文、西夏文、繁簡漢語、IPA、德英俄語八語混排），**內嵌漢堡藏學體例（HMST）完整檢查器與排版標準（`lipitex lint`、`lipitex-hmst.sty`）**與**漢堡大學亞非學院（UHH · AAI）碩士論文標準 LaTeX 模板（`uhh-ma-thesis`，含官方格式封面、雙語摘要、AI 聲明與德英雙語 *Eidesstattliche Versicherung*）**，並整合跨平台字體級聯、多層校勘註腳系統（`lipitex-crit.sty`）、零依賴 Python CLI、5 套學術模板，以及採用 Hallmark Almanac 設計的 LipiTeX Studio（離線 CodeMirror 6、雙向 SyncTeX、可選取搜尋 PDF.js、字體快取與單章快編、支援拖曳整理與前進／退回歷程的 Obsidian 風格雙機同步筆記工作區、以及六章可搜尋 LaTeX 語文學工具書）。
+  - **[Śruti（श्रुति）](https://github.com/LeonieGUO/sruti)**：MIT 開源 100% 本機離線 macOS 選單列語音助手、Typeless 學術聽寫潤飾器、多模態 Gemma 4 命令列工具箱（`sruti` / `gemma`）與 6 個原生 macOS 快速動作，結合 Apple 本機語音辨識與本機 Ollama Google Gemma 4，支援語音對話、截圖轉 Markdown / LaTeX、德英中離線翻譯、BibTeX 整理與口述直存 Obsidian 讀書筆記。
 
 ### 03 — Marginalia（`/marginalia`）
 - 按時間倒序整合論文摘要、書評、讀書筆記、學術札記與書單（含已讀／在讀書目，附豆瓣與 Goodreads 連結及個人豆瓣主頁入口）。

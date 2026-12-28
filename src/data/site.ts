@@ -220,6 +220,20 @@ export const siteConfig = {
     docsUrl: 'https://github.com/LeonieGUO/LipiTeX#readme',
   },
 
+  // 數位語文學旗艦專案七 — Śruti
+  sruti: {
+    name: 'Śruti',
+    sanskrit: 'श्रुति',
+    eyebrow: 'Local-First macOS Voice Assistant · Apple Speech + Ollama Gemma 4 · MIT',
+    headline: '100% Offline macOS Menu-Bar Voice Assistant, Typeless Academic Polisher & Multimodal Gemma 4 Toolkit',
+    description:
+      'A featherweight (~157 KB arm64) zero-dependency native macOS menu-bar app pairing Apple on-device Speech Recognition with local Ollama Google Gemma 4 (gemma4:e2b-it-q4_K_M) for 100% offline, zero-token scholarly workflows. Features a non-activating obsidian-and-gold floating HUD, global hotkeys (⌥Space voice chat & commands, ⌥⇧Space Typeless academic dictation polish & auto-paste, ⌥⌘Space HUD), smart voice routing (clipboard DE/EN/ZH translation, academic polishing, BibTeX conversion, clipboard screenshot Vision OCR → Markdown/LaTeX, direct Obsidian Inbox note saving, and voice app launching), plus a zero-dependency Python CLI (sruti / gemma) and 6 native macOS Finder & text Quick Actions.',
+    repoUrl: 'https://github.com/LeonieGUO/sruti',
+    cliUrl: 'https://github.com/LeonieGUO/sruti/blob/main/cli/sruti',
+    quickActionsUrl: 'https://github.com/LeonieGUO/sruti/blob/main/scripts/install_quick_actions.py',
+    docsUrl: 'https://github.com/LeonieGUO/sruti#readme',
+  },
+
   // 01 — 代表研究與學術專案
   research: [
     {
