@@ -145,18 +145,18 @@ export const siteConfig = {
     doiUrl: 'https://doi.org/10.5281/zenodo.25386035',
   },
 
-  // 數位語文學旗艦專案二 — Vyutpatti-Tangut v2.0
+  // 數位語文學旗艦專案二 — Vyutpatti-Tangut v3.0
   vyutpattiTangut: {
     name: 'Vyutpatti-Tangut',
     tangut: '𗼇𗟲',
-    eyebrow: 'Tangut-Native LLM v2.0 · Apache-2.0 Open-Safe Pipeline',
-    headline: 'Open-Source Tangut-Native Base, V4 Unified SFT & 6-Verifier GRPO Pipeline (4B v2.0)',
+    eyebrow: 'Tangut-Native LLM v3.0 · RAG-Grounded & Anti-Hallucination Pipeline',
+    headline: 'Open-Source Tangut-Native LLM with Buddhist-Enhanced CPT, RAG Grounding & 7-Verifier GRPO (4B v3.0)',
     description:
-      'Built from the tokenizer up on Qwen3-4B with +6,176 atomic Unicode Tangut tokens (3.975 → 1.000 tokens/char, −74.84% compression, 1.84× faster inference). The v2.0 flagship (rlvr-v2 & sft-v2) retrains cleanly across 19,356 open-safe examples unifying V4 Rgyalrongic-adapted Leipzig boundaries (-, =, ~), Modern-Chinese syntax, 829 Verbinator verbs, and 1,791 Buddhist terms (Tibetan/Sanskrit parallels) with 6-verifier GRPO — reaching 43.73% Tangut-Bench (80.67% phonology, 55.49% translation), 0.00% legacy V3 tags / 97.50% V4 compliance, 58.53% verb morphology, and 52.65% Buddhist lexicon.',
+      'Built from the tokenizer up on Qwen3-4B with +6,176 atomic Unicode Tangut tokens (3.975 → 1.000 tokens/char, −74.84% compression, 1.84× faster inference). The v3.0 flagship (rlvr-v3 & sft-v3, trained on NVIDIA A100-40GB with unfrozen embed_tokens) refreshes CPT with 3.35× Buddhist running text (49.3% Buddhist chars, loss 0.6753), pairs dual-mode deterministic lexicon/Buddhist/Verbinator RAG grounding + GLB repair with 3.54× Buddhist SFT (100% Chinese V4 cleaned UD_Tangut-MiCA + 461 multi-genre sūtra parallels), and adds 7-verifier anti-hallucination GRPO — slashing hallucination/fabrication 70.00% → 2.50% (−67.50 pts; 98.25% anti-hallucination, 0.00% U+1792D, 100% calibrated abstention), lifting Buddhist Lexicon v2.3 52.65% → 61.63% (+8.98 pts), Verb Morphology 58.53% → 61.25%, and 80-item multi-genre Buddhist translation to 54.49% (0.00% RAG fabrication).',
     repoUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut',
     hfUrl: 'https://huggingface.co/collections/XiajieGuo/vyutpatti-tangut-philology-suite-6b2f81106960db7e8e54f00f',
     modelCardUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut/blob/main/MODEL_CARD.md',
-    benchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut/blob/main/eval_reports/v2_0_summary.json',
+    benchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut/blob/main/eval_reports/v3_0_summary.json',
     workbenchUrl: 'https://leonieguo.github.io/vyutpatti/',
   },
 

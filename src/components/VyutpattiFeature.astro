@@ -50,24 +50,24 @@ const tangutLlmModules = [
   },
   {
     index: '02',
-    title: 'Open-Safe Continual Pretraining (Base)',
-    tag: 'Stage 2 · 10,051 Open Docs · 7.11M Tokens',
+    title: 'v3.0 Buddhist-Enhanced CPT Refresh (Unfreezed Embed)',
+    tag: 'base-v3 · 49.3% Buddhist Chars (3.35×) · Loss 0.6753',
     detail:
-      'Unfreezes embed_tokens alongside high-rank LoRA (r=64, 536.3M trainable params) over 10,051 open-licensed documents and 124,865 Tangut graphs, converging to cpt_train_loss = 0.9464 on a single A100 40GB.',
+      'Unfreezes embed_tokens alongside high-rank LoRA (r=64) on A100-40GB over 7,490 open-safe docs (185.8k Tangut chars, 91.6k Buddhist running-text chars across 18+ sūtras/tantras/śāstras), lowering CPT loss from 0.9464 → 0.6753.',
   },
   {
     index: '03',
-    title: 'v2.0 Unified 12-Task SFT (V4 + Verbinator + Buddhist)',
-    tag: 'sft-v2 · 19,356 Train · 0.00% Legacy Tags · 96.67% 1:1 Align',
+    title: 'v3.0 Dual-Mode RAG-Grounded & Anti-Hallucination SFT',
+    tag: 'sft-v3 · 61.63% Buddhist Lexicon · 54.49% 80-Sūtra Eval',
     detail:
-      'Clean retrain from pre-drift weights uniting V4 Rgyalrongic-adapted Leipzig boundaries (-, =, ~), Modern-Chinese Tangut-syntax translations (0% archaic / 0% boilerplate), 829 Verbinator v3.2 verbs (14-slot morphology & 474 directional prefixes), 1,791 Buddhist terms (1,282 Tibetan / 591 Sanskrit), and 19,221 cleaned dictionary words (sft_eval_loss = 0.3076, 97.50% V4 compliance).',
+      'Unfreezes embed_tokens across 10,337 open-safe examples (MAX_LEN=1024, eval loss 0.2980) uniting deterministic [詞典與佛學參考卡片] RAG cards, 100% Chinese V4 cleaned UD_Tangut-MiCA, 461 multi-genre Buddhist parallels, ID-free phonology, minority-balanced Verbinator v3.2 (61.25%), and 308 calibrated abstention examples.',
   },
   {
     index: '04',
-    title: 'v2.0 6-Verifier Philological GRPO & Tangut-Bench',
-    tag: 'rlvr-v2 · 43.73% Tangut-Bench · 58.53% Verb · 52.65% Buddhist',
+    title: 'v3.0 7-Verifier Anti-Hallucination GRPO & GLB Repair',
+    tag: 'rlvr-v3 · 98.25% Anti-Hallucination · 70% → 2.5% Fabrication',
     detail:
-      'Applies 6 deterministic Python philological verifiers (V4 Leipzig compliance, GX2024.11 phonology, UD CoNLL-U syntax, manuscript □ cloze, verb morphology, and Buddhist lexicon), lifting Tangut-Bench to 43.73% (80.67% zero-leakage phonology, 55.49% translation, 23.55% UD parse), cutting legacy V3 tags 46.67% → 0.00%, and boosting held-out Verb + Buddhist macro +10.43 pts (45.16% → 55.59%).',
+      'Applies 7 deterministic Python verifiers (V4 grounded gloss, Buddhist translation, anti-hallucination abstention, verb morphology, Buddhist lexicon v2.3, UD syntax, cloze) + deterministic GX2024.11 \\glb repair — cutting fabrication 70.00% → 2.50% (0.00% U+1792D, 100% abstention, 0.00% RAG Buddhist fabrication).',
   },
 ];
 
