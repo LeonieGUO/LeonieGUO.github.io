@@ -160,19 +160,19 @@ export const siteConfig = {
     workbenchUrl: 'https://leonieguo.github.io/vyutpatti/',
   },
 
-  // 數位語文學旗艦專案三 — Vyutpatti-Tangut-OCR v4.2
+  // 數位語文學旗艦專案三 — Vyutpatti-Tangut-OCR v4.3
   vyutpattiOcr: {
     name: 'Vyutpatti-Tangut-OCR',
     label: '識字',
-    eyebrow: 'Clean-Room Multi-Script OCR v4.2 + Hybrid DocVLM-7B · MIT Open-Source Suite',
-    headline: '100% Independent Historical 96px Stride-4 Vertical, 3-Stage Cascade, Real-PDF & XeLaTeX OCR Suite',
+    eyebrow: 'Clean-Room Multi-Script OCR v4.3 + Hybrid DocVLM-7B · MIT Open-Source Suite',
+    headline: '100% Independent Historical 96px Stride-4 Vertical, Dual-Script HanGlyph Cascade, Real-PDF & XeLaTeX OCR Suite',
     description:
-      'A 100% clean-room, zero-third-party-OCR-dependency MIT-licensed Tangut OCR suite (~176.6 MB pure-CPU INT8 ONNX, 0.22 s cold load) with auto-deskew layout, 3-stage cascade decoding, active-learning flywheel, optional GPU Hybrid DocVLM-7B, and standalone XeLaTeX (.tex) export: (1) Vyutpatti-Line-Historical-V-v4.2 (48.7 MB 96px Stride-4 TextBand 3-strip BiLSTM+Transformer+EMA trained with 12,791 real 12th-century Tangut woodblock headwords from BabelStone Tongyin/Wenhai + 44,919 real MTHv2 Tripitaka columns & 54,049 real Han glyphs across all 6,176 Unicode 16.0 Tangut + 10,500 Historical Han with 0.00% border FPR, lifting strictly zero-leakage TangutOCR-Bench Vertical Tangut Macro Acc from 42.39% → 85.86% [+43.47 pts] and slashing overall CER 56.08% → 16.81% [-39.27 pts]: luo_preface 93.55%, jingang 93.17%, jinglu 92.24%, luo_glossary 85.71% Tg / 66.28% Han, zzz_wb 84.87% Tg / 58.00% full Han, gaowang 82.41%, suijin741 69.06%, zzz_typeset Tangut 100%); (2) Vyutpatti-Glyph-v4.2 (73.5 MB Radical-Aware ConvNeXt + ArcFace + 402 IDS radicals: 49.30% → 93.58% Top-1 / 99.41% Top-24 on unseen 12th-century woodblock pages and 51.53% → 60.73% Top-1 / 89.27% Top-24 on blind Khara-Khoto Tang. 5116); (3) Vyutpatti-BiLM-v4 (6-layer 13.08M bidirectional masked Transformer + 5-gram on 652k leak-filtered Tangut chars, PPL 40.18 → 35.07, native □ restoration); and (4) Vyutpatti-Line-v3.3 + Hybrid DocVLM-7B-v3 (Real-PDF Rhyme 0.00%, IAST 0.06%, IPA 1.08%, CASS4 1.97%, Dhāraṇī3 1.32%).',
+      'A 100% clean-room, zero-third-party-OCR-dependency MIT-licensed Tangut OCR suite (~220.5 MB pure-CPU INT8 ONNX, ~0.26 s cold load) with auto-deskew layout, dual-script 3-stage cascade decoding, cross-script Tangut↔Han rescue, active-learning flywheel, optional GPU Hybrid DocVLM-7B, and standalone XeLaTeX (.tex) export: (1) Vyutpatti-Line-Historical-V-v4.3 + HanGlyph-v4.3 (48.7 MB 96px Stride-4 TextBand vertical recognizer + 36.8 MB ConvNeXt-Tiny 10,500-Han verifier achieving 98.64% real MTHv2 Top-1 + 7.15 MB Classical Han 5-gram LM, 0.00% border FPR — lifting strictly zero-leakage TangutOCR-Bench Vertical Tangut Macro Acc from 42.39% → 86.98% [+44.59 pts], Han Micro Acc 39.84% → 68.41% [+28.57 pts], and slashing overall CER 56.08% → 15.71% [-40.37 pts]: luo_preface 93.95%, jinglu 93.36%, jingang 91.92%, luo_glossary 87.62% Tg / 72.09% Han, zzz_wb 88.24% Tg / 58.97% Han, gaowang 83.20%, suijin741 70.60%, zzz_typeset 100% Tg / 69.67% Han); (2) Vyutpatti-Glyph-v4.2 (73.5 MB Radical-Aware ConvNeXt + ArcFace + 402 IDS radicals: 49.30% → 93.58% Top-1 / 99.41% Top-24 on unseen 12th-century woodblock pages and 51.53% → 60.73% Top-1 / 89.27% Top-24 on blind Khara-Khoto Tang. 5116); (3) Vyutpatti-BiLM-v4 (6-layer 13.08M bidirectional masked Transformer + 5-gram on 652k leak-filtered Tangut chars, PPL 35.07, native □ restoration); and (4) Vyutpatti-Line-v3.3 + Hybrid DocVLM-7B-v3 (Real-PDF Rhyme 0.00%, IAST 0.06%, IPA 1.08%, CASS4 1.97%, Dhāraṇī3 1.32%).',
     repoUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr',
     hfUrl: 'https://huggingface.co/XiajieGuo/vyutpatti-tangut-ocr',
     docvlmHfUrl: 'https://huggingface.co/XiajieGuo/vyutpatti-tangut-docvlm-7b-v3',
-    benchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/tangutocr_bench_v4_2_eval.json',
-    lineBenchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/line_hist_v4_2_eval.json',
+    benchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/tangutocr_bench_v4_3_eval.json',
+    lineBenchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/line_hist_v4_3_eval.json',
     bilmBenchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/bilm_v4_eval.json',
   },
 
