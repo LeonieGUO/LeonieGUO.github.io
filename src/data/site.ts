@@ -205,14 +205,14 @@ export const siteConfig = {
     docsUrl: 'https://github.com/FlagRain/Tangut-dictionary#readme',
   },
 
-  // 數位語文學旗艦專案六 — LipiTeX v0.4.2
+  // 數位語文學旗艦專案六 — LipiTeX v0.7.0
   lipiTex: {
     name: 'LipiTeX',
     sanskrit: 'लिपि',
-    eyebrow: 'Multilingual Philological LaTeX & HMST Studio v0.4.2 · MIT Open-Source Suite',
-    headline: '8-Script Academic LaTeX Suite, Critical Apparatus, HMST Style Linter & Visual Studio',
+    eyebrow: 'Multilingual Philological LaTeX, HMST & Obsidian Studio v0.7.0 · MIT Open-Source Suite',
+    headline: '8-Script Academic LaTeX Suite, SyncTeX Workbench, HMST Linter & Obsidian Notes Studio',
     description:
-      'A LuaLaTeX-first, XeLaTeX-compatible philological and linguistic typesetting suite for Sanskrit (Devanagari & IAST), Classical Tibetan, Tangut (西夏文), Chinese (Traditional/Simplified), IPA, German, English, and Russian. Pairs zero-config cross-platform scholarly font cascades (lipitex-fonts.sty), Lua-assisted Tibetan tsheg/shad line-breaking and Range-10 Tangut CJK routing, multi-layer critical edition footnotes (lipitex-crit.sty), and a built-in Hamburg Manual of Style for Tibetology linter & LaTeX package (lipitex lint · lipitex-hmst.sty) with a zero-dependency Python CLI and LipiTeX Studio (Word Visual Mode, inline HMST Proofreader, Editable Standards Lexicon, Launchpad, Project TOC, Smart Auto-Script Tagging, and one-click GitHub Cloud Sync).',
+      'A LuaLaTeX-first, XeLaTeX-compatible philological and linguistic typesetting suite for Sanskrit (Devanagari & IAST), Classical Tibetan, Tangut (西夏文), Chinese (Traditional/Simplified), IPA, German, English, and Russian. Pairs zero-config cross-platform scholarly font cascades (lipitex-fonts.sty), Lua-assisted Tibetan tsheg/shad line-breaking and Range-10 Tangut CJK routing, multi-layer critical edition footnotes (lipitex-crit.sty), and a built-in Hamburg Manual of Style for Tibetology linter & LaTeX package (lipitex lint · lipitex-hmst.sty) with a zero-dependency Python CLI and Hallmark Almanac LipiTeX Studio (offline CodeMirror 6 editor, bidirectional SyncTeX highlighting, selectable/searchable PDF.js proof viewer, font-cache & chapter-only fast preview, inline HMST Proofreader, Editable Standards Lexicon, Obsidian-matched Markdown workbench with dynamic .obsidian/ config & ling-gloss support, a built-in 6-chapter LaTeX desk handbook, and one-click GitHub Cloud Sync).',
     repoUrl: 'https://github.com/LeonieGUO/LipiTeX',
     critUrl: 'https://github.com/LeonieGUO/LipiTeX/blob/main/tex/latex/lipitex/lipitex-crit.sty',
     hmstUrl: 'https://github.com/LeonieGUO/LipiTeX/blob/main/tex/latex/lipitex/lipitex-hmst.sty',

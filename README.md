@@ -25,7 +25,7 @@
   - **[Vyutpatti（ཚིག་དོན་རིག་པ།）](https://leonieguo.github.io/vyutpatti/)**：線上西夏文字典與擬音、多語種閱讀與萊比錫逐詞標註、線上西夏文輸入法與字體轉換、居庸關多語對勘與黑水城目錄，附互動導覽與 Zenodo DOI。
   - **[Vyutpatti-Tangut（𗼇𗟲）](https://github.com/LeonieGUO/vyutpatti-tangut)**：開源西夏語原生 4B 大模型四階段訓練管線（+6,176 原生西夏字詞表擴充、Open-Safe CPT／七任務語文學 SFT／可驗證 RLVR 與 `Tangut-Bench` 評測基準）。
   - **[Tangut-dictionary（詞典）](https://github.com/FlagRain/Tangut-dictionary)**：CC BY-SA 4.0 結構化西夏文辭典與專題詞庫（核心 6,074 單字、19,334 詞彙含 1,292 佛典詞與 4,099 條英譯校訂，另含 6,175 字音韻表、韓小忙／李范文辭書、佛教詞彙庫 v2.3.0 1,906 條與動詞詞典 829 條），與 Vyutpatti 雙向同步。
-  - **[LipiTeX（लिपि）v0.4.2](https://github.com/LeonieGUO/LipiTeX)**：MIT 開源多語語文學與語言學 LaTeX 排版與 HMST 校對套件（原生支援梵文天城文／IAST、藏文、西夏文、繁簡漢語、IPA、德英俄語八語混排），內建跨平台字體級聯、多層校勘註腳系統（`lipitex-crit.sty`）、漢堡藏學體例檢查器與排版套件（`lipitex lint`、`lipitex-hmst.sty`）、零依賴 Python CLI、4 套學術模板，以及支援 Word 視覺模式、互動式 HMST 格式校對、規範條目庫、自動語種感應與一鍵雲端同步的 LipiTeX Studio。
+  - **[LipiTeX（लिपि）v0.7.0](https://github.com/LeonieGUO/LipiTeX)**：MIT 開源多語語文學與語言學 LaTeX 排版與 HMST 校對套件（原生支援梵文天城文／IAST、藏文、西夏文、繁簡漢語、IPA、德英俄語八語混排），內建跨平台字體級聯、多層校勘註腳系統（`lipitex-crit.sty`）、漢堡藏學體例檢查器與排版套件（`lipitex lint`、`lipitex-hmst.sty`）、零依賴 Python CLI、4 套學術模板，以及採用 Hallmark Almanac 設計的 LipiTeX Studio（離線 CodeMirror 6 編輯器、雙向 SyncTeX 高亮定位、可選取搜尋 PDF.js 校樣、字體快取與單章快編、動態載入 `.obsidian/` 設定與 `ling-gloss` 的 Obsidian 風格 Markdown 筆記工作區、六章可搜尋 LaTeX 語文學工具書與一鍵私人 GitHub 雙機雲端同步）。
 
 ### 03 — Marginalia（`/marginalia`）
 - 按時間倒序整合論文摘要、書評、讀書筆記、學術札記與書單（含已讀／在讀書目，附豆瓣與 Goodreads 連結及個人豆瓣主頁入口）。
