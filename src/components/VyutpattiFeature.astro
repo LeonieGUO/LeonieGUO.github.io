@@ -73,10 +73,10 @@ const tangutLlmModules = [
 const tangutOcrModules = [
   {
     index: '01',
-    title: 'Vyutpatti-Line-Historical-V-v4.3 + HanGlyph-v4.3 Dual-Script 3-Stage Cascade',
-    tag: '48.7 MB + 36.8 MB INT8 ONNX · 0.00% FPR · 86.98% Tg / 68.41% Han TangutOCR-Bench',
+    title: 'Vyutpatti-Line-H-v4.4 + Line-Historical-V-v4.3 + HanGlyph-v4.3 Tri-Branch Cascade',
+    tag: '266.3 MB INT8 ONNX · 0.00% FPR · 86.98% Tg / 86.12% Han · 13.94% CER',
     detail:
-      'Dedicated 96px Stride-4 vertical woodblock & brushed manuscript recognizer (12.8k real 12th-c. Tangut woodblock headwords + 44.9k real MTHv2 Tripitaka columns + short-span bilingual glossaries) paired with HanGlyph-v4.3 (98.64% real MTHv2 Top-1) & 7.15 MB Classical Han 5-gram LM — lifting strictly zero-leakage TangutOCR-Bench Vertical Tangut 42.39% → 86.98% (+44.59 pts), Han 39.84% → 68.41% (+28.57 pts), and slashing CER 56.08% → 15.71% (luo_preface 93.95%, jinglu 93.36%, jingang 91.92%, luo_glossary 87.62% / 72.09%, zzz_wb 88.24% / 58.97%, gaowang 83.20%, suijin741 70.60%, zzz_typeset 100% Tg / 69.67% Han).',
+      'Tri-branch clean-room OCR uniting expanded-Han horizontal Line-H-v4.4 (17,253 vocab, MAX_W=2048, 31 CJK font faces -> zzz_typeset 96.10% Han / 98.02% Tg / 9.16% CER), 96px Stride-4 vertical Line-Historical-V-v4.3 (12.8k real 12th-c. Tangut woodblock headwords + 44.9k real MTHv2 Tripitaka columns), HanGlyph-v4.3 (98.64% real MTHv2 Top-1) & 7.15 MB Classical Han 5-gram LM — lifting strictly zero-leakage TangutOCR-Bench Vertical Tangut 42.39% → 86.98% (+44.59 pts), Overall Han 39.84% → 86.12% (+46.28 pts), slashing CER 56.08% → 13.94%, and hitting 40.62% exact match.',
   },
   {
     index: '02',
