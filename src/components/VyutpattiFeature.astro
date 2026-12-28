@@ -7,6 +7,7 @@ const vc = siteConfig.vyutpattiOcr;
 const vd = siteConfig.tangutDhvani;
 const vdict = siteConfig.tangutDictionary;
 const vlipi = siteConfig.lipiTex;
+const vsruti = siteConfig.sruti;
 
 const modules = [
   {
@@ -191,6 +192,37 @@ const lipiTexModules = [
     tag: 'CodeMirror 6 · SyncTeX · PDF.js · Obsidian File Manager · Back/Forward · 6-Ch. Handbook',
     detail:
       'Hallmark Almanac scholarly workbench with a two-column Launchpad (LaTeX & Obsidian projects), one-click GitHub Cloud Sync, offline CodeMirror 6 editor, bidirectional SyncTeX + selectable/searchable PDF.js proof sheet, font-cache & chapter-only preview, Clean Reading View HMST Proofreader (.tex/.md/.docx), Editable Standards Lexicon, full Obsidian-matched Markdown workspace (dynamic .obsidian/ fonts & snippets, upright ling-gloss, drag-and-drop folder management, wikilink auto-rename, Back/Forward navigation), searchable 6-chapter LaTeX Handbook, and auto-updating macOS Dock app.',
+  },
+];
+
+const srutiModules = [
+  {
+    index: '01',
+    title: 'Native macOS Menu-Bar App & Floating HUD (Śruti.app)',
+    tag: '157 KB arm64 · Apple On-Device Speech · Zero Cloud Upload',
+    detail:
+      'Zero-dependency Objective-C (ARC) AppKit application with a non-activating obsidian-and-gold HUD that preserves cursor focus in Word, Obsidian, or browsers. Supports zh-TW, zh-CN, de-DE, and en-US on-device speech recognition plus AVSpeechSynthesizer spoken replies.',
+  },
+  {
+    index: '02',
+    title: 'Typeless Dictation Polishing & Smart Voice Commands',
+    tag: '⌥Space Chat/Commands · ⌥⇧Space Typeless Polish · Auto-Paste',
+    detail:
+      'Speak naturally to strip filler words and polish academic prose directly into your active window, or issue voice commands to translate clipboard text (DE/EN/ZH), format BibTeX citations, save structured Markdown notes to Obsidian Inbox/, or launch philology apps.',
+  },
+  {
+    index: '03',
+    title: 'Multimodal Gemma 4 Vision OCR (Screenshot → Markdown / LaTeX)',
+    tag: 'Ollama gemma4:e2b-it-q4_K_M · 128K Context · Zero API Cost',
+    detail:
+      'Capture any screenshot to clipboard (⌃⌘⇧4) and say “convert screenshot to LaTeX” or run `sruti ocr --latex -c` to extract tables, equations, and scholarly text locally via Gemma 4 vision without ever leaving your Mac.',
+  },
+  {
+    index: '04',
+    title: 'CLI Toolkit (`sruti` / `gemma`) & 6 macOS Quick Actions',
+    tag: 'sruti tr · polish · bib · note · batch · Finder Services',
+    detail:
+      'Includes a zero-dependency Python 3 CLI for offline Q&A, batch folder summarization, PDF-to-Obsidian reading cards, and an automated installer creating 6 native macOS Finder & text Services Quick Actions.',
   },
 ];
 ---
@@ -782,6 +814,106 @@ const lipiTexModules = [
     </a>
     <a class="ext-chip is-muted" href={vlipi.docsUrl} target="_blank" rel="noopener noreferrer">
       CLI &amp; Studio Docs ↗
+    </a>
+  </div>
+
+  <span class="ghost-cursor" data-ghost-cursor aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="22" height="22">
+      <path
+        d="M4.5 3.2l14.6 8.1c.6.3.5 1.2-.2 1.4l-6 1.6-2.9 5.6c-.3.6-1.2.5-1.4-.1L4 4.1c-.2-.6.3-1.1.5-.9z"
+        fill="#e7c98a"
+        stroke="#09090b"
+        stroke-width="1.2"
+        stroke-linejoin="round"
+      ></path>
+    </svg>
+    <span class="ghost-ripple"></span>
+  </span>
+</aside>
+
+<aside
+  class="vyutpatti-spotlight"
+  aria-label="Śruti Offline macOS Voice Assistant and Gemma 4 Toolkit"
+  data-reveal="scale"
+  data-delay="360"
+  data-spotlight
+  data-vyutpatti-card
+>
+  <div class="vyutpatti-header">
+    <div class="vyutpatti-brand">
+      <span class="vyutpatti-eyebrow">{vsruti.eyebrow}</span>
+      <div class="vyutpatti-title-row">
+        <h3 class="vyutpatti-name">
+          <a href={vsruti.repoUrl} target="_blank" rel="noopener noreferrer">
+            {vsruti.name}<span class="dot">.</span>
+          </a>
+        </h3>
+        <span class="vyutpatti-sanskrit" lang="sa">{vsruti.sanskrit}</span>
+      </div>
+      <p class="vyutpatti-subtitle">{vsruti.headline}</p>
+    </div>
+
+    <div class="vyutpatti-actions">
+      <button
+        type="button"
+        class="rehearse-btn"
+        data-rehearse
+        aria-pressed="false"
+        title="Watch a guided tour of Śruti"
+      >
+        <span class="rehearse-icon" aria-hidden="true"></span>
+        <span class="rehearse-label" data-rehearse-label>Show me how</span>
+      </button>
+      <a
+        class="vyutpatti-cta"
+        href={vsruti.repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-rehearse-cta
+      >
+        <span>Explore Śruti</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <p class="vyutpatti-desc">{vsruti.description}</p>
+
+  <div class="vyutpatti-modules" role="tablist" aria-label="Śruti core components">
+    {srutiModules.map((mod, idx) => (
+      <button
+        type="button"
+        class:list={['vyutpatti-module-tab', { 'is-active': idx === 0 }]}
+        role="tab"
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        data-vmod-tab={String(idx)}
+        data-vmod-tag={mod.tag}
+        data-vmod-detail={mod.detail}
+      >
+        <span class="vmod-index">{mod.index}</span>
+        <span class="vmod-title">{mod.title}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="vyutpatti-module-panel" aria-live="polite" data-vmod-panel>
+    <span class="vmod-panel-tag" data-vmod-panel-tag>{srutiModules[0].tag}</span>
+    <p class="vmod-panel-detail" data-vmod-panel-detail>{srutiModules[0].detail}</p>
+  </div>
+
+  <div class="vyutpatti-links">
+    <a class="editorial-link" href={vsruti.repoUrl} target="_blank" rel="noopener noreferrer">
+      <span>GitHub Repository (LeonieGUO/sruti)</span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="ext-chip is-muted" href={vsruti.cliUrl} target="_blank" rel="noopener noreferrer">
+      Multimodal CLI (cli/sruti) ↗
+    </a>
+    <a class="ext-chip is-muted" href={vsruti.quickActionsUrl} target="_blank" rel="noopener noreferrer">
+      macOS Quick Actions (6) ↗
+    </a>
+    <a class="ext-chip is-muted" href={vsruti.docsUrl} target="_blank" rel="noopener noreferrer">
+      Shortcuts &amp; Setup Docs ↗
     </a>
   </div>
 
