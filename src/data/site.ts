@@ -133,12 +133,12 @@ export const siteConfig = {
     eyebrow: 'Digital Philology · Open-Source Web App',
     headline: 'Multilingual Philological Reading & Tangut Knowledge Base',
     description:
-      'An integrated scholarly workspace bridging primary manuscript reading, cross-script collation (Tangut · Classical Tibetan · Sanskrit · Classical Chinese), online Tangut lexicon & CHIMERA reconstructed phonology, online IME, font conversion, Jūyōngguān parallels, and the 2024 Khara-Khoto catalog.',
+      'An integrated scholarly workspace (v1.55.0) bridging primary manuscript reading, cross-script collation (Tangut · Classical Tibetan · Sanskrit · Classical Chinese), online Tangut lexicon & CHIMERA reconstructed phonology with unified Verified / Scholar-cited / Machine provenance badges and stable entry citations, online IME, font conversion, Jūyōngguān parallels, and 11 unified extant Tangut manuscript catalogs (28,045 entries).',
     highlights: [
-      'Online Tangut Lexicon & CHIMERA Pronunciation',
-      'Multilingual Reader & Interlinear Glossing',
-      'Tangut Online IME & Font Converter',
-      'Jūyōngguān Parallels & 2024 Khara-Khoto Catalog',
+      'Online Tangut Lexicon, Entry Citations & CHIMERA Pronunciation',
+      'Multilingual Reader, Provenance Badges & Interlinear Glossing',
+      'Tangut Online IME, Font Converter & Native Desktop Installers',
+      'Jūyōngguān Parallels & 11-Catalog Manuscript Search (28,045 Entries)',
     ],
     appUrl: 'https://leonieguo.github.io/vyutpatti/',
     repoUrl: 'https://github.com/LeonieGUO/vyutpatti',
