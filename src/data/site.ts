@@ -194,9 +194,9 @@ export const siteConfig = {
     name: 'Tangut-dictionary',
     label: '詞典',
     eyebrow: 'Tangut Lexicography · CC BY-SA 4.0 · v1.0.0 Open Dataset',
-    headline: 'Structured Tangut Dictionary, Phonology & Specialized Lexicons (6,074 Chars · 19,932 Words)',
+    headline: 'Structured Tangut Dictionary, Phonology & Specialized Lexicons (6,074 Chars · 19,765 Words)',
     description:
-      'Co-maintained with @FlagRain and two-way synced with Vyutpatti — a CC BY-SA 4.0 UTF-8 JSON Tangut lexical dataset pairing core Unicode-sorted characters.json (6,074 chars) and words.json (19,932 words, including +1,292 curated Buddhist terms and 4,099 two-wave revised English glosses) with six extended scholarly sources/: 6,175-char phonology index (GHC/GX 2024.11/Wenhai/Homophones), Han Xiaomang (5,819 chars / 19,035 words), Li Fanwen (4,420 chars, 2,607 OCR repairs), Tangut Buddhist Lexicon v2.4.0 (2,162 entries), and Verb Dictionary v3.3 (831 verbs), backed by CI validation and core/full release bundles.',
+      'Co-maintained with @FlagRain and two-way synced with Vyutpatti — a CC BY-SA 4.0 UTF-8 JSON Tangut lexical dataset pairing core Unicode-sorted characters.json (6,074 chars) and words.json (19,765 words, including +1,125 curated Buddhist terms and 4,099 two-wave revised English glosses) with six extended scholarly sources/: 6,175-char phonology index (GHC/GX 2024.11/Wenhai/Homophones), Han Xiaomang (5,819 chars / 19,035 words), Li Fanwen (4,420 chars, 2,607 OCR repairs), Tangut Buddhist Lexicon v2.4.0 (1,866 entries), and Verb Dictionary v3.3 (831 verbs), backed by CI validation and core/full release bundles.',
     repoUrl: 'https://github.com/FlagRain/Tangut-dictionary',
     releaseUrl: 'https://github.com/FlagRain/Tangut-dictionary/releases/tag/v1.0.0',
     charsUrl: 'https://github.com/FlagRain/Tangut-dictionary/blob/main/characters.json',
