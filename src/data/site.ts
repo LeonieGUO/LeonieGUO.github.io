@@ -145,14 +145,14 @@ export const siteConfig = {
     doiUrl: 'https://doi.org/10.5281/zenodo.25386035',
   },
 
-  // 數位語文學旗艦專案二 — Vyutpatti-Tangut 4B v3.1 & 8B v1.0
+  // 數位語文學旗艦專案二 — Vyutpatti-Tangut 4B v3.1
   vyutpattiTangut: {
     name: 'Vyutpatti-Tangut',
     tangut: '𗼇𗟲',
-    eyebrow: 'Tangut-Native LLM Family (4B v3.1 & 8B v1.0) · Few-Shot Buddhist RAG & Anti-Hallucination',
-    headline: 'Open-Source Tangut-Native 4B & 8B LLMs with Few-Shot Buddhist RAG, Paragraph CPT & 7-Verifier GRPO',
+    eyebrow: 'Tangut-Native LLM (4B v3.1) · Lexicon & Few-Shot Buddhist RAG Grounding',
+    headline: 'Open-Source Tangut-Native 4B LLM with Deterministic Lexicon & Buddhist Few-Shot Grounding',
     description:
-      'Built from the tokenizer up on Qwen3-4B & Qwen3-8B with +6,176 atomic Unicode Tangut tokens (3.975 → 1.000 tokens/char, −74.84% compression, 1.84× faster inference). The 4B v3.1 flagship (sft-v3.1 & rlvr-v3.1, A100 unfrozen embed_tokens, MAX_LEN=1536, eval loss 0.2155) adds a 780-sentence verified Buddhist parallel Few-Shot RAG bank, 115 multi-sentence Buddhist paragraphs (55.95% Buddhist CPT), and 7-verifier anti-hallucination GRPO — lifting 80-item multi-genre Buddhist translation to 58.25% (0.00% fabrication; Mahāmudrā 87.78%, Avataṃsaka 78.75%, Pramāṇa 74.46%), Buddhist Lexicon v2.3 to 62.03%, Tangut-Bench RAG to 42.09% (leipzig_gloss 39.83%), Leilin V4 to 100% 1:1 alignment & char conservation, and 98.25% anti-hallucination (0.00% U+1792D, 100% abstention). The companion 8B v1.0 (Qwen3-8B + 6,176 tokens, unfrozen embed_tokens & lm_head) reaches 87.31% on Avataṃsaka Sutra and 67.21% on Naropa Six Yogas, alongside a 2.3 GB Apple Silicon 4-bit MLX edition.',
+      'Built from the tokenizer up on Qwen3-4B with +6,176 atomic Unicode Tangut tokens (3.975 → 1.000 tokens/char, −74.84% compression). The recommended 4B v3.1 checkpoint (A100, unfrozen embed_tokens) is designed to run with deterministic lexicon / Buddhist-term / Verbinator RAG cards, a 780-sentence Buddhist Few-Shot bank and GX2024.11 \\glb repair. On small, automatically scored test sets it reaches 98.25% on 40 hallucination probes (2.5% fabrication, 0% fake U+1792D), 58.25% on 80 Buddhist sentences with Few-Shot RAG (54.22% zero-shot) and 61.80% on the Buddhist Lexicon. Known weaknesses: Tibetan-origin texts remain at roughly 35–50%, lacuna restoration is not yet learned, and compound prompts can still trigger fabricated parallels. An experimental 8B scale-up is published but is currently weaker than 4B.',
     repoUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut',
     hfUrl: 'https://huggingface.co/collections/XiajieGuo/vyutpatti-tangut-philology-suite-6b2f81106960db7e8e54f00f',
     modelCardUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut/blob/main/MODEL_CARD.md',

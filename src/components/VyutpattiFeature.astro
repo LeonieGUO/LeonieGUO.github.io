@@ -50,24 +50,24 @@ const tangutLlmModules = [
   },
   {
     index: '02',
-    title: 'Paragraph Buddhist CPT (4B & 8B Unfreezed Embed + LM Head)',
-    tag: '55.95% Buddhist Chars · 115 Paragraphs · 8B Loss 1.0739',
+    title: 'Buddhist-Weighted CPT with Unfrozen Embeddings',
+    tag: '213.9k Tangut chars · 55.95% Buddhist · 115 multi-sentence paragraphs',
     detail:
-      'Unfreezes embed_tokens (and lm_head on Qwen3-8B via paged_adamw_8bit) alongside LoRA (r=64) on A100-40GB over 8,508 open-safe docs (213.9k Tangut chars, 55.95% Buddhist running text + 115 multi-sentence Buddhist paragraphs across 18+ sūtras, tantras, and śāstras).',
+      'Continual pretraining with unfrozen embed_tokens and LoRA (r=64) on A100-40GB over 8,508 open-safe documents, weighted toward Buddhist running text and multi-sentence passages.',
   },
   {
     index: '03',
-    title: 'v3.1 Few-Shot Buddhist RAG SFT & 8B v1.0 Scale-Up',
-    tag: '4B sft-v3.1: 58.25% 80-Sūtra RAG · 8B: 87.31% Avataṃsaka',
+    title: 'Grounded SFT with Few-Shot Buddhist RAG (4B v3.1)',
+    tag: 'sft-v3.1 · 58.25% 80-sentence RAG (54.22% zero-shot) · small automatic tests',
     detail:
-      'Pairs a 780-sentence verified Buddhist parallel Few-Shot RAG bank (max_input_len=2048) with 10,163 zero-leakage SFT examples (eval loss 0.2155 on 4B v3.1 / 0.2945 on 8B v1.0) — lifting 80-sūtra RAG translation to 58.25% (0% fabrication; Mahāmudrā 87.78%, Pramāṇa 74.46%) and Leilin V4 to 100% 1:1 alignment & char conservation.',
+      'Pairs 10,163 zero-leakage SFT examples with deterministic lexicon cards and a 780-sentence Buddhist Few-Shot bank. Chinese-origin sūtras score high partly through canonical-text recall; Tibetan-origin texts remain around 35–50%.',
   },
   {
     index: '04',
-    title: '7-Verifier Anti-Hallucination GRPO, GLB Repair & 4-bit MLX',
-    tag: '98.25% Anti-Hallucination · 62.03% Buddhist Lexicon · 2.3 GB MLX',
+    title: 'Anti-Hallucination Training & GX2024.11 Repair',
+    tag: '98.25% on 40 probes · 0% fake U+1792D · GRPO adds no measurable gain',
     detail:
-      'Applies 7 deterministic verifiers + GX2024.11 \\glb repair across 4B v3.1 and 8B v1.0 — achieving 98.25% anti-hallucination (100% catalog-ID discipline, 0.00% U+1792D, 100% abstention), 62.03% Buddhist Lexicon v2.3, 42.09% Tangut-Bench RAG, plus a 2.3 GB Apple Silicon 4-bit MLX release.',
+      'Calibrated-abstention data and deterministic \\glb repair keep catalog-ID fabrication at 0% on trained-style probes; compound prompts can still yield fabricated parallels, and a 7-verifier GRPO stage produced no measurable improvement over SFT.',
   },
 ];
 
