@@ -160,19 +160,19 @@ export const siteConfig = {
     workbenchUrl: 'https://leonieguo.github.io/vyutpatti/',
   },
 
-  // 數位語文學旗艦專案三 — Vyutpatti-Tangut-OCR v4.6
+  // 數位語文學旗艦專案三 — Vyutpatti-Tangut-OCR v4.7
   vyutpattiOcr: {
     name: 'Vyutpatti-Tangut-OCR',
     label: '識字',
-    eyebrow: 'Clean-Room Multi-Script OCR v4.6 + Hybrid DocVLM-7B · MIT Open-Source Suite',
-    headline: '100% Independent Phase-Calibrated Historical Vertical, Cyrillic/Expanded-Han Horizontal, Dual-Script Cascade & XeLaTeX OCR Suite',
+    eyebrow: 'Clean-Room Multi-Script OCR v4.7 + Hybrid DocVLM-7B · MIT Open-Source Suite',
+    headline: '100% Independent Drift-Free Specialist Historical Vertical, Monograph-Index Horizontal, Dual-Script Cascade & XeLaTeX OCR Suite',
     description:
-      'A 100% clean-room, zero-third-party-OCR-dependency MIT-licensed Tangut OCR suite (~263.5 MB pure-CPU INT8 ONNX, ~0.29 s cold load) with auto-deskew layout, CTC phase-calibrated tri-branch dual-script 3-stage cascade decoding, adjacent-Han cross-script rescue, active-learning flywheel, optional GPU Hybrid DocVLM-7B, and standalone XeLaTeX (.tex) export: (1) Vyutpatti-Line-Historical-V-v4.6 + Line-H-v4.6 + HanGlyph-v4.3 (48.7 MB 96px Stride-4 vertical branch + 45.9 MB 17,346-vocab horizontal branch with Cyrillic инв.№, curly quotes & space preservation + 36.8 MB ConvNeXt-Tiny 10,500-Han verifier achieving 98.64% real MTHv2 Top-1 + Classical/Academic Han 5-gram LM, 0.00% border FPR — lifting strictly zero-leakage TangutOCR-Bench Vertical Tangut Macro Acc from 42.39% → 93.66% [+51.27 pts], Overall Tangut Micro 93.76%, Overall Han Micro 39.84% → 89.13% [+49.29 pts], slashing overall CER 56.08% → 8.15% [-47.93 pts], and reaching 56.77% exact match: jinglu 98.06%, zzz_wb 96.64% Tg / 65.38% Han, jingang 96.36%, luo_glossary 95.24% Tg / 81.40% Han, luo_preface 95.16%, gaowang 87.80%, suijin741 86.39%, zzz_typeset 100.00% Tg / 96.70% Han); (2) Vyutpatti-Glyph-v4.2 (73.5 MB Radical-Aware ConvNeXt + ArcFace + 402 IDS radicals: 49.30% → 93.58% Top-1 / 99.41% Top-24 on unseen 12th-century woodblock pages and 51.53% → 60.73% Top-1 / 89.27% Top-24 on blind Khara-Khoto Tang. 5116); (3) Vyutpatti-BiLM-v4 (6-layer 13.08M bidirectional masked Transformer + 5-gram on 652k leak-filtered Tangut chars, PPL 35.07, native □ restoration); and (4) Vyutpatti-Line-v3.3 + Hybrid DocVLM-7B-v3 (Real-PDF Rhyme 0.00%, IAST 0.06%, IPA 1.08%, CASS4 1.97%, Dhāraṇī3 1.32%).',
+      'A 100% clean-room, zero-third-party-OCR-dependency MIT-licensed Tangut OCR suite (~314.5 MB pure-CPU INT8 ONNX, ~0.35 s cold load) with auto-deskew layout, CTC phase-calibrated tri-branch dual-script 3-stage cascade decoding, drift-free character-level weak-column specialist fusion, context-aware homoglyph normalization, work-isolated active-learning flywheel, optional GPU Hybrid DocVLM-7B, and standalone XeLaTeX (.tex) export: (1) Vyutpatti-Line-Historical-V-v4.7 + Line-Manuscript-V-v4.7 + Line-H-v4.7 + HanGlyph-v4.4 (49.2 MB 17,913-vocab vertical branch + 48.7 MB weak-column thin-brush specialist + 45.9 MB horizontal branch with index symbols /, ①–⑩, ·, □, ○ & Cyrillic инв.№ + 38.5 MB class-balanced 11,700-Han ConvNeXt-Tiny verifier achieving 99.12% held-out real MTHv2 Top-1 + Classical/Academic Han 5-gram LM, 0.00% border FPR — achieving 10.20% Overall CER, 70.21% Exact Match, 92.57% Vertical Tangut Macro, 93.21% Tangut Micro, and 82.77% Han across all 8,675 TangutOCR-Bench rows: zzz_typeset 99.54% Tg / 97.44% Han / 3.52% CER / 82.58% exact, jinglu 97.86%, jingang 96.63%, luo_preface 94.76%, luo_glossary 92.41% Tg / 72.32% Han, zzz_wb 90.36% Tg / 73.94% Han, gaowang 88.95%, suijin741 87.05%); (2) Vyutpatti-Glyph-v4.2 (73.5 MB Radical-Aware ConvNeXt + ArcFace + 402 IDS radicals: 49.30% → 93.58% Top-1 / 99.41% Top-24 on unseen 12th-century woodblock pages and 51.53% → 60.73% Top-1 / 89.27% Top-24 on blind Khara-Khoto Tang. 5116); (3) Vyutpatti-BiLM-v4 (6-layer 13.08M bidirectional masked Transformer + 5-gram on 652k leak-filtered Tangut chars, PPL 35.07, native □ restoration); and (4) Vyutpatti-Line-v3.3 + Hybrid DocVLM-7B-v3 (Real-PDF Rhyme 0.00%, IAST 0.06%, IPA 1.08%, CASS4 1.97%, Dhāraṇī3 1.32%).',
     repoUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr',
     hfUrl: 'https://huggingface.co/XiajieGuo/vyutpatti-tangut-ocr',
     docvlmHfUrl: 'https://huggingface.co/XiajieGuo/vyutpatti-tangut-docvlm-7b-v3',
-    benchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/tangutocr_bench_v4_6_eval.json',
-    lineBenchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/line_hist_v4_6_eval.json',
+    benchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/tangutocr_bench_v4_7_full_eval.json',
+    lineBenchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/line_hist_v4_7_eval.json',
     bilmBenchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/bilm_v4_eval.json',
   },
 

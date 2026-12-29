@@ -74,10 +74,10 @@ const tangutLlmModules = [
 const tangutOcrModules = [
   {
     index: '01',
-    title: 'Vyutpatti-Line-Historical-V-v4.6 + Line-H-v4.6 + Phase-Calibrated Dual-Script Cascade',
-    tag: '263.5 MB INT8 ONNX · 0.00% FPR · 93.66% Tg / 89.13% Han · 8.15% CER',
+    title: 'Vyutpatti-Line-Historical-V-v4.7 + Line-H-v4.7 + Drift-Free Specialist Cascade',
+    tag: '314.5 MB INT8 ONNX · 0.00% FPR · 10.20% Full 8,675-Row CER · zzz_typeset 3.52% CER',
     detail:
-      'Phase-calibrated tri-branch clean-room OCR uniting Line-Historical-V-v4.6 (42.6k real short MTHv2 woodblock Han sub-columns + thin-brush manuscript specialization), Line-H-v4.6 (17,346 vocab with Cyrillic инв.№, curly quotes & preserved spaces -> zzz_typeset 100.00% Tg / 96.70% Han / 8.94% CER), CTC leading-edge phase compensation unlocking Glyph-v4.2 (T=0.90) & HanGlyph-v4.3 (98.64% real MTHv2 Top-1) + Classical/Academic Han 5-gram LM — lifting strictly zero-leakage TangutOCR-Bench Vertical Tangut 42.39% → 93.66% (+51.27 pts), Overall Han 39.84% → 89.13% (+49.29 pts), slashing CER 56.08% → 8.15%, and hitting 56.77% exact match (suijin741 86.39%, jinglu 98.06%, zzz_wb 96.64% Tg).',
+      'Drift-free specialist clean-room OCR uniting Line-Historical-V-v4.7 (17,913 vocab with Unihan/MTHv2 woodblock Han variants & class-balanced short MTHv2 sub-columns), Line-Manuscript-V-v4.7 (character-level weak-column thin-brush re-reader), Line-H-v4.7 (17,346 vocab with index symbols /, ①–⑩, ·, □, ○, Cyrillic инв.№ & homoglyph normalization -> full 1,085-row zzz_typeset 99.54% Tg / 97.44% Han / 3.52% CER / 82.58% exact), Glyph-v4.2 (T=0.90) & class-balanced HanGlyph-v4.4 (11,700 Han, 99.12% real MTHv2 Top-1) + BiLM-v4 & Han 5-gram LM — reaching 10.20% overall CER, 70.21% exact match, 92.57% Vertical Tangut macro, and 82.77% Han across all 8,675 TangutOCR-Bench rows (jinglu 97.86%, jingang 96.63%, zzz_wb 90.36% Tg / 73.94% Han, luo_glossary 92.41% Tg / 72.32% Han, gaowang 88.95%, suijin741 87.05%).',
   },
   {
     index: '02',
