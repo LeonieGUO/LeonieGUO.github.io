@@ -145,18 +145,18 @@ export const siteConfig = {
     doiUrl: 'https://doi.org/10.5281/zenodo.25386035',
   },
 
-  // 數位語文學旗艦專案二 — Vyutpatti-Tangut v3.0
+  // 數位語文學旗艦專案二 — Vyutpatti-Tangut 4B v3.1 & 8B v1.0
   vyutpattiTangut: {
     name: 'Vyutpatti-Tangut',
     tangut: '𗼇𗟲',
-    eyebrow: 'Tangut-Native LLM v3.0 · RAG-Grounded & Anti-Hallucination Pipeline',
-    headline: 'Open-Source Tangut-Native LLM with Buddhist-Enhanced CPT, RAG Grounding & 7-Verifier GRPO (4B v3.0)',
+    eyebrow: 'Tangut-Native LLM Family (4B v3.1 & 8B v1.0) · Few-Shot Buddhist RAG & Anti-Hallucination',
+    headline: 'Open-Source Tangut-Native 4B & 8B LLMs with Few-Shot Buddhist RAG, Paragraph CPT & 7-Verifier GRPO',
     description:
-      'Built from the tokenizer up on Qwen3-4B with +6,176 atomic Unicode Tangut tokens (3.975 → 1.000 tokens/char, −74.84% compression, 1.84× faster inference). The v3.0 flagship (rlvr-v3 & sft-v3, trained on NVIDIA A100-40GB with unfrozen embed_tokens) refreshes CPT with 3.35× Buddhist running text (49.3% Buddhist chars, loss 0.6753), pairs dual-mode deterministic lexicon/Buddhist/Verbinator RAG grounding + GLB repair with 3.54× Buddhist SFT (100% Chinese V4 cleaned UD_Tangut-MiCA + 461 multi-genre sūtra parallels), and adds 7-verifier anti-hallucination GRPO — slashing hallucination/fabrication 70.00% → 2.50% (−67.50 pts; 98.25% anti-hallucination, 0.00% U+1792D, 100% calibrated abstention), lifting Buddhist Lexicon v2.3 52.65% → 61.63% (+8.98 pts), Verb Morphology 58.53% → 61.25%, and 80-item multi-genre Buddhist translation to 54.49% (0.00% RAG fabrication).',
+      'Built from the tokenizer up on Qwen3-4B & Qwen3-8B with +6,176 atomic Unicode Tangut tokens (3.975 → 1.000 tokens/char, −74.84% compression, 1.84× faster inference). The 4B v3.1 flagship (sft-v3.1 & rlvr-v3.1, A100 unfrozen embed_tokens, MAX_LEN=1536, eval loss 0.2155) adds a 780-sentence verified Buddhist parallel Few-Shot RAG bank, 115 multi-sentence Buddhist paragraphs (55.95% Buddhist CPT), and 7-verifier anti-hallucination GRPO — lifting 80-item multi-genre Buddhist translation to 58.25% (0.00% fabrication; Mahāmudrā 87.78%, Avataṃsaka 78.75%, Pramāṇa 74.46%), Buddhist Lexicon v2.3 to 62.03%, Tangut-Bench RAG to 42.09% (leipzig_gloss 39.83%), Leilin V4 to 100% 1:1 alignment & char conservation, and 98.25% anti-hallucination (0.00% U+1792D, 100% abstention). The companion 8B v1.0 (Qwen3-8B + 6,176 tokens, unfrozen embed_tokens & lm_head) reaches 87.31% on Avataṃsaka Sutra and 67.21% on Naropa Six Yogas, alongside a 2.3 GB Apple Silicon 4-bit MLX edition.',
     repoUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut',
     hfUrl: 'https://huggingface.co/collections/XiajieGuo/vyutpatti-tangut-philology-suite-6b2f81106960db7e8e54f00f',
     modelCardUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut/blob/main/MODEL_CARD.md',
-    benchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut/blob/main/eval_reports/v3_0_summary.json',
+    benchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut/blob/main/eval_reports/v3_1_4b_summary.json',
     workbenchUrl: 'https://leonieguo.github.io/vyutpatti/',
   },
 

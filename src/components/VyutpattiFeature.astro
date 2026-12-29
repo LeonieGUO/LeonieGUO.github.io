@@ -50,24 +50,24 @@ const tangutLlmModules = [
   },
   {
     index: '02',
-    title: 'v3.0 Buddhist-Enhanced CPT Refresh (Unfreezed Embed)',
-    tag: 'base-v3 · 49.3% Buddhist Chars (3.35×) · Loss 0.6753',
+    title: 'Paragraph Buddhist CPT (4B & 8B Unfreezed Embed + LM Head)',
+    tag: '55.95% Buddhist Chars · 115 Paragraphs · 8B Loss 1.0739',
     detail:
-      'Unfreezes embed_tokens alongside high-rank LoRA (r=64) on A100-40GB over 7,490 open-safe docs (185.8k Tangut chars, 91.6k Buddhist running-text chars across 18+ sūtras/tantras/śāstras), lowering CPT loss from 0.9464 → 0.6753.',
+      'Unfreezes embed_tokens (and lm_head on Qwen3-8B via paged_adamw_8bit) alongside LoRA (r=64) on A100-40GB over 8,508 open-safe docs (213.9k Tangut chars, 55.95% Buddhist running text + 115 multi-sentence Buddhist paragraphs across 18+ sūtras, tantras, and śāstras).',
   },
   {
     index: '03',
-    title: 'v3.0 Dual-Mode RAG-Grounded & Anti-Hallucination SFT',
-    tag: 'sft-v3 · 61.63% Buddhist Lexicon · 54.49% 80-Sūtra Eval',
+    title: 'v3.1 Few-Shot Buddhist RAG SFT & 8B v1.0 Scale-Up',
+    tag: '4B sft-v3.1: 58.25% 80-Sūtra RAG · 8B: 87.31% Avataṃsaka',
     detail:
-      'Unfreezes embed_tokens across 10,337 open-safe examples (MAX_LEN=1024, eval loss 0.2980) uniting deterministic [詞典與佛學參考卡片] RAG cards, 100% Chinese V4 cleaned UD_Tangut-MiCA, 461 multi-genre Buddhist parallels, ID-free phonology, minority-balanced Verbinator v3.2 (61.25%), and 308 calibrated abstention examples.',
+      'Pairs a 780-sentence verified Buddhist parallel Few-Shot RAG bank (max_input_len=2048) with 10,163 zero-leakage SFT examples (eval loss 0.2155 on 4B v3.1 / 0.2945 on 8B v1.0) — lifting 80-sūtra RAG translation to 58.25% (0% fabrication; Mahāmudrā 87.78%, Pramāṇa 74.46%) and Leilin V4 to 100% 1:1 alignment & char conservation.',
   },
   {
     index: '04',
-    title: 'v3.0 7-Verifier Anti-Hallucination GRPO & GLB Repair',
-    tag: 'rlvr-v3 · 98.25% Anti-Hallucination · 70% → 2.5% Fabrication',
+    title: '7-Verifier Anti-Hallucination GRPO, GLB Repair & 4-bit MLX',
+    tag: '98.25% Anti-Hallucination · 62.03% Buddhist Lexicon · 2.3 GB MLX',
     detail:
-      'Applies 7 deterministic Python verifiers (V4 grounded gloss, Buddhist translation, anti-hallucination abstention, verb morphology, Buddhist lexicon v2.3, UD syntax, cloze) + deterministic GX2024.11 \\glb repair — cutting fabrication 70.00% → 2.50% (0.00% U+1792D, 100% abstention, 0.00% RAG Buddhist fabrication).',
+      'Applies 7 deterministic verifiers + GX2024.11 \\glb repair across 4B v3.1 and 8B v1.0 — achieving 98.25% anti-hallucination (100% catalog-ID discipline, 0.00% U+1792D, 100% abstention), 62.03% Buddhist Lexicon v2.3, 42.09% Tangut-Bench RAG, plus a 2.3 GB Apple Silicon 4-bit MLX release.',
   },
 ];
 
