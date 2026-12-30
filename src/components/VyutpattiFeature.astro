@@ -74,17 +74,17 @@ const tangutLlmModules = [
 const tangutOcrModules = [
   {
     index: '01',
-    title: 'Vyutpatti-Line-Historical-V-v4.8 + Line-Manuscript-V-v4.8 + Dedicated Line-Han-V-v4.8',
-    tag: '362.5 MB INT8 ONNX · 0.00% FPR · 9.09% Full 8,675-Row CER · 94.39% Vert-Tg Macro',
+    title: 'Vyutpatti-Line-Historical-V-v4.8 + Line-Manuscript-V-v4.9 + Dedicated Line-Han-V-v4.8',
+    tag: '362.5 MB INT8 ONNX · 0.00% FPR · 8.90% Full 8,675-Row CER (8.59% Unihan) · 94.52% Blind Inv. 574',
     detail:
-      'Drift-free dual-specialist clean-room OCR uniting Line-Historical-V-v4.8 (17,913 vocab, 7 Tangut fonts incl. 3 public-domain BabelStone Scan Fonts & 27.2k real historical glyphs), Line-Manuscript-V-v4.8 (brushed regular-script specialist), dedicated vertical woodblock Han specialist Line-Han-V-v4.8 (11,700 Han-only vocab with boundary-char rescue), Line-H-v4.7 (zzz_typeset 3.53% CER / 99.48% Tg / 97.44% Han), Glyph-v4.3 (95.42% unseen woodblock / 65.68% blind Tang. 5116 Top-1), HanGlyph-v4.4 (99.12% real MTHv2 Top-1), and BiLM-v5 (721k corpus, PPL 25.01) + Han 5-gram LM — reaching 9.09% overall CER, 73.42% exact match, 94.39% Vertical Tangut macro, 94.72% Tangut micro, and 83.60% Han across all 8,675 TangutOCR-Bench rows (jinglu 98.75%, jingang 97.82%, gaowang 92.68%, suijin741 91.42%, zzz_wb 92.04% Tg / 75.56% Han, luo_glossary 93.68% Tg / 73.34% Han) and 94.26% (5.74% CER) on unseen Vimalakīrti manuscripts.',
+      'Drift-free dual-specialist clean-room OCR uniting Line-Historical-V-v4.8 (17,913 vocab, 7 Tangut fonts incl. 3 public-domain BabelStone Scan Fonts & 27.2k real historical glyphs), Line-Manuscript-V-v4.9 (brushed & semi-cursive manuscript specialist with 14–26 px defocus resilience), dedicated vertical woodblock Han specialist Line-Han-V-v4.8 (11,700 Han-only vocab with multi-char deletion & boundary-char rescue), Line-H-v4.7 (zzz_typeset 3.53% CER / 99.48% Tg / 97.44% Han), Glyph-v4.4 (32.2k real historical glyphs; 95.57% unseen woodblock / 85.73% unseen semi-cursive Inv. 574 / 91.63% blind Tang. 5116 Top-24), HanGlyph-v4.4 (99.12% real MTHv2 Top-1), and BiLM-v5 (721k corpus, PPL 25.01) + Han 5-gram LM — reaching 8.90% strict CER (8.59% Unihan variant-normalized CER), 73.74% exact match (74.63% Unihan), 94.80% Tangut micro, and 84.11% Han across all 8,675 TangutOCR-Bench rows (jingang 97.95% / 2.07% CER, jinglu 98.75% / 83.95% exact, zzz_wb 92.35% Tg / 76.24% Han, luo_glossary 93.73% Tg / 74.39% Han) and 94.52% (6.63% CER, -48.3% errors) on unseen semi-cursive Inv. 574 manuscripts.',
   },
   {
     index: '02',
-    title: 'Vyutpatti-Glyph-v4.3 & Vyutpatti-Line-v3.3 (Radical ConvNeXt + 7-Modality Real-PDF)',
-    tag: '95.42% Unseen Woodblock · 94.14% Unseen Vimalakīrti · 65.68% Blind Tang. 5116',
+    title: 'Vyutpatti-Glyph-v4.4 & Vyutpatti-Line-v3.3 (Radical ConvNeXt + 7-Modality Real-PDF)',
+    tag: '95.57% Unseen Woodblock · 85.73% Unseen Inv. 574 · 91.63% Blind Tang. 5116 Top-24',
     detail:
-      'Unites Radical-Aware ConvNeXt + ArcFace (6,176 Tangut + 402 IDS radicals, trained on 126.6k samples incl. 17.5k BabelStone scan glyphs, 12.8k Wenhai/Tongyin woodblocks, 7.8k Vol. 7 Khara-Khoto woodblocks & human strokes, and 6.6k forced-aligned Vimalakīrti glyphs: 95.42% Top-1 unseen woodblock, 94.14% unseen Vimalakīrti, and 65.68% Top-1 / 90.45% Top-24 on blind Tang. 5116) with the 7-modality Real-PDF SVTR-CTC branch (Rhyme 0.00%, IAST 0.06%, IPA 1.08%) plus ±6° auto-deskew layout and standalone XeLaTeX export.',
+      'Unites Radical-Aware ConvNeXt + ArcFace (6,176 Tangut + 402 IDS radicals, trained on 146.1k samples incl. 17.5k BabelStone scan glyphs, 12.8k Wenhai/Tongyin woodblocks, 7.8k Vol. 7 Khara-Khoto woodblocks & human strokes, 6.6k forced-aligned Vimalakīrti glyphs, and 5.1k semi-cursive Inv. 574 glyphs: 95.57% Top-1 unseen woodblock, 85.73% Top-1 / 96.25% Top-24 unseen Inv. 574, and 91.63% Top-24 on blind Tang. 5116) with the 7-modality Real-PDF SVTR-CTC branch (Rhyme 0.00%, IAST 0.06%, IPA 1.08%) plus --doctor self-check, EXIF/16-bit TIFF/CMYK loader, ±6° auto-deskew layout, and standalone XeLaTeX export.',
   },
   {
     index: '03',
