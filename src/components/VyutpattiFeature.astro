@@ -74,22 +74,22 @@ const tangutLlmModules = [
 const tangutOcrModules = [
   {
     index: '01',
-    title: 'Vyutpatti-Line-Historical-V-v4.7 + Line-H-v4.7 + Drift-Free Specialist Cascade',
-    tag: '314.5 MB INT8 ONNX · 0.00% FPR · 10.20% Full 8,675-Row CER · zzz_typeset 3.52% CER',
+    title: 'Vyutpatti-Line-Historical-V-v4.8 + Line-Manuscript-V-v4.8 + Dedicated Line-Han-V-v4.8',
+    tag: '362.5 MB INT8 ONNX · 0.00% FPR · 9.09% Full 8,675-Row CER · 94.39% Vert-Tg Macro',
     detail:
-      'Drift-free specialist clean-room OCR uniting Line-Historical-V-v4.7 (17,913 vocab with Unihan/MTHv2 woodblock Han variants & class-balanced short MTHv2 sub-columns), Line-Manuscript-V-v4.7 (character-level weak-column thin-brush re-reader), Line-H-v4.7 (17,346 vocab with index symbols /, ①–⑩, ·, □, ○, Cyrillic инв.№ & homoglyph normalization -> full 1,085-row zzz_typeset 99.54% Tg / 97.44% Han / 3.52% CER / 82.58% exact), Glyph-v4.2 (T=0.90) & class-balanced HanGlyph-v4.4 (11,700 Han, 99.12% real MTHv2 Top-1) + BiLM-v4 & Han 5-gram LM — reaching 10.20% overall CER, 70.21% exact match, 92.57% Vertical Tangut macro, and 82.77% Han across all 8,675 TangutOCR-Bench rows (jinglu 97.86%, jingang 96.63%, zzz_wb 90.36% Tg / 73.94% Han, luo_glossary 92.41% Tg / 72.32% Han, gaowang 88.95%, suijin741 87.05%).',
+      'Drift-free dual-specialist clean-room OCR uniting Line-Historical-V-v4.8 (17,913 vocab, 7 Tangut fonts incl. 3 public-domain BabelStone Scan Fonts & 27.2k real historical glyphs), Line-Manuscript-V-v4.8 (brushed regular-script specialist), dedicated vertical woodblock Han specialist Line-Han-V-v4.8 (11,700 Han-only vocab with boundary-char rescue), Line-H-v4.7 (zzz_typeset 3.53% CER / 99.48% Tg / 97.44% Han), Glyph-v4.3 (95.42% unseen woodblock / 65.68% blind Tang. 5116 Top-1), HanGlyph-v4.4 (99.12% real MTHv2 Top-1), and BiLM-v5 (721k corpus, PPL 25.01) + Han 5-gram LM — reaching 9.09% overall CER, 73.42% exact match, 94.39% Vertical Tangut macro, 94.72% Tangut micro, and 83.60% Han across all 8,675 TangutOCR-Bench rows (jinglu 98.75%, jingang 97.82%, gaowang 92.68%, suijin741 91.42%, zzz_wb 92.04% Tg / 75.56% Han, luo_glossary 93.68% Tg / 73.34% Han) and 94.26% (5.74% CER) on unseen Vimalakīrti manuscripts.',
   },
   {
     index: '02',
-    title: 'Vyutpatti-Glyph-v4.2 & Vyutpatti-Line-v3.3 (Radical ConvNeXt + 7-Modality Real-PDF)',
-    tag: '93.58% Unseen Woodblock · 60.73% Blind Tang. 5116 · 0.00% Rhyme / 0.06% IAST',
+    title: 'Vyutpatti-Glyph-v4.3 & Vyutpatti-Line-v3.3 (Radical ConvNeXt + 7-Modality Real-PDF)',
+    tag: '95.42% Unseen Woodblock · 94.14% Unseen Vimalakīrti · 65.68% Blind Tang. 5116',
     detail:
-      'Unites Radical-Aware ConvNeXt + ArcFace (6,176 Tangut + 402 IDS radicals, adapted with 12,791 real 12th-century woodblock glyphs: 49.30% → 93.58% Top-1 / 99.41% Top-24 on unseen woodblock pages and 51.53% → 60.73% Top-1 / 89.27% Top-24 on blind Tang. 5116) with the 7-modality Real-PDF SVTR-CTC branch (Rhyme 0.00%, IAST 0.06%, IPA 1.08%, border FPR 0.42%) plus ±6° auto-deskew layout and standalone XeLaTeX export.',
+      'Unites Radical-Aware ConvNeXt + ArcFace (6,176 Tangut + 402 IDS radicals, trained on 126.6k samples incl. 17.5k BabelStone scan glyphs, 12.8k Wenhai/Tongyin woodblocks, 7.8k Vol. 7 Khara-Khoto woodblocks & human strokes, and 6.6k forced-aligned Vimalakīrti glyphs: 95.42% Top-1 unseen woodblock, 94.14% unseen Vimalakīrti, and 65.68% Top-1 / 90.45% Top-24 on blind Tang. 5116) with the 7-modality Real-PDF SVTR-CTC branch (Rhyme 0.00%, IAST 0.06%, IPA 1.08%) plus ±6° auto-deskew layout and standalone XeLaTeX export.',
   },
   {
     index: '03',
-    title: 'Vyutpatti-BiLM-v4 (6-Layer 13.08M Bidirectional Masked Transformer + 5-gram)',
-    tag: '26.9 MB CPU · 652k Leak-Filtered Corpus · PPL 40.18 → 35.07 · Native □ Restoration',
+    title: 'Vyutpatti-BiLM-v5 (6-Layer 13.08M Bidirectional Masked Transformer + 5-gram)',
+    tag: '28.1 MB CPU · 721k Work-Isolated Corpus · PPL 35.07 → 25.01 · Native □ Restoration',
     detail:
       'Upgraded 6-layer 384d joint bidirectional masked Transformer (14.9 MB INT8) + interpolated Kneser-Ney 5-gram LM (12.0 MB) over 652,748 strictly 5-gram leak-filtered Tangut characters, delivering +10.73–14.02 pts manuscript rescoring gain and native lacuna (□) restoration.',
   },
