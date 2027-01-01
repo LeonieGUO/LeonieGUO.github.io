@@ -74,24 +74,24 @@ const tangutLlmModules = [
 const tangutOcrModules = [
   {
     index: '01',
-    title: 'Vyutpatti-StrokeRestore-v5.1 + Line-Historical-V-v4.8 + Line-Manuscript-V-v4.9 + Multi-Dynasty Line-Han-V-v5.0',
-    tag: '366.6 MB CPU ONNX · 0.00% FPR · 7.91% Full 8,675-Row CER (7.85% Unihan) · 10.29% Hist-7 · 16px Defocus −32.4% Errs',
+    title: 'Disagreement-Arbitrated Vertical Cascade v6.0 (Line-Historical-V-v4.8 × Line-Manuscript-V-v4.9 + StrokeRestore-v5.1 + Line-Han-V-v5.0)',
+    tag: '373.6 MB CPU ONNX · 0.00% FPR · 7.54% Full 8,675-Row CER (7.22% Unihan) · 9.72% Hist-7 · 95.61% Tangut Micro',
     detail:
-      'Clean-room Tangut OCR v5.1 uniting grayscale-domain StrokeRestore-v5.1 (4.13 MB FP32 BatchNorm-free SE-ResUNet with Stage-2 restored-ink propagation: reducing 16 px defocus CER 26.48% → 17.89% / −32.4% errors and lifting Vert-Tg Macro 74.53% → 83.70% / +9.17 pts with zero clean regression), Line-Historical-V-v4.8 (17,913 vocab, 7 Tangut fonts incl. 3 public-domain BabelStone Scan Fonts), Line-Manuscript-V-v4.9 (brushed & semi-cursive specialist), multi-dynasty woodblock Han specialist Line-Han-V-v5.0 (ByteDance/AncientDoc CC0 16.9k cols + 46.9k short glosses + MTHv2 + Huiwen-mincho & BabelStone Han + KL anchor; 90.94% unseen BlindAncientDoc), Line-H-v4.7 (zzz_typeset 3.50% CER / 99.48% Tg / 97.50% Han), Glyph-v5.0 (36.9k real historical glyphs incl. Inv. 799 & Lotus Sūtra; 5/5 blind historical sweep), HanGlyph-v5.0 (90.00% unseen Song–Qing woodblock Top-1 / 98.76% MTHv2), and BiLM-v5 (PPL 25.01) + Han 5-gram LM — achieving 7.91% strict CER (7.85% Unihan), 76.58% exact match (76.81% Unihan), 94.85% Tangut micro, 86.97% Han, and 10.29% CER across the 7 historical subsets combined on all 8,675 TangutOCR-Bench rows, plus 100.0% on unseen Inv. 799 woodblocks.',
+      'Tangut OCR v6.0 uniting disagreement-arbitrated vertical Tangut fusion (covering 1-char headwords and single-position weak slots with <= 0.70 conflict cap for Stage-2 3-view arbitration), grayscale-domain StrokeRestore-v5.1 (4.13 MB FP32 BatchNorm-free SE-ResUNet with Stage-2 restored-ink propagation: 16 px defocus 84.86% Vert-Tg / 17.31% CER, −34.6% errors vs v5.0, 0.0% crisp-scan trigger), Line-Historical-V-v4.8, Line-Manuscript-V-v4.9, multi-dynasty woodblock Han specialist Line-Han-V-v5.0 (90.94% unseen BlindAncientDoc), Line-H-v4.7 (zzz_typeset 3.50% CER / 99.48% Tg / 97.50% Han), calligraphic blur-robust Glyph-v6.0, HanGlyph-v5.0, and 8-layer BiLM-v6.1 (PPL 8.95) + Han 5-gram LM — achieving 7.54% strict CER (7.22% Unihan), 77.74% exact match (78.82% Unihan), 95.61% Tangut micro (95.09% Vert-Tg macro, zzz_wb 93.90%, luo_glossary 94.78%, suijin741 91.77% / 44.1% exact, gaowang 92.81%), 86.97% Han (87.94% Unihan), and 9.72% CER across all 7 historical subsets combined on all 8,675 TangutOCR-Bench rows.',
   },
   {
     index: '02',
-    title: 'Vyutpatti-Glyph-v5.0 & Vyutpatti-Line-v3.3 (Radical ConvNeXt + 7-Modality Real-PDF)',
-    tag: '5/5 Blind Historical Sweep · 95.65% Woodblock · 99.04% Inv. 799 · 91.63% Tang. 5116 Top-24',
+    title: 'Vyutpatti-Glyph-v6.0 & Vyutpatti-Line-v3.3 (Calligraphic Blur-Robust ConvNeXt + 7-Modality Real-PDF)',
+    tag: '48.93% Top-1 / 84.87% Top-24 on 16px Defocus · 99.28% Inv. 799 · 97.55% Inv. 574 Top-24',
     detail:
-      'Unites Radical-Aware ConvNeXt + ArcFace (6,176 Tangut + 402 IDS radicals, trained on 36.9k real historical glyphs incl. 17.5k BabelStone scan glyphs, Wenhai/Tongyin woodblocks, Vol. 7 Khara-Khoto, Vimalakīrti, semi-cursive Inv. 574, Inv. 799 woodblocks & Lotus Sūtra: 5/5 simultaneous blind sweep — 95.65% unseen woodblock, 94.49% Vimalakīrti, 86.60% Inv. 574, 99.04% Inv. 799, and 91.63% Top-24 on blind Tang. 5116) with the 7-modality Real-PDF SVTR-CTC branch (Rhyme 0.00%, IAST 0.06%, IPA 1.08%) plus grayscale-domain StrokeRestore-v5.1 with Stage-2 restored-ink propagation, --doctor self-check, EXIF/16-bit TIFF/CMYK loader, ±6° auto-deskew layout, and standalone XeLaTeX export.',
+      'Unites Radical-Aware ConvNeXt + ArcFace (6,176 Tangut + 402 IDS radicals, expanded calligraphic headword coverage across 5,819 chars, confusable-pair hard mining, and 22% native 16 px defocus augmentation: 48.93% Top-1 / 84.87% Top-24 on 16 px defocused woodblocks, 95.50% unseen woodblock, 99.28% Inv. 799, 97.55% Inv. 574 Top-24) with the 7-modality Real-PDF SVTR-CTC branch (Rhyme 0.00%, IAST 0.06%, IPA 1.08%) plus grayscale-domain StrokeRestore-v5.1, --doctor self-check, EXIF/16-bit TIFF/CMYK loader, ±6° auto-deskew layout, and standalone XeLaTeX export.',
   },
   {
     index: '03',
-    title: 'Vyutpatti-BiLM-v5 (6-Layer 13.08M Bidirectional Masked Transformer + 5-gram)',
-    tag: '28.1 MB CPU · 721k Work-Isolated Corpus · PPL 35.07 → 25.01 · Native □ Restoration',
+    title: 'Vyutpatti-BiLM-v6.1 (8-Layer 384d Bidirectional Masked Transformer + 5-gram)',
+    tag: '38.7 MB CPU · 1.02M Leak-Filtered Corpus · Pure-[MASK] PPL 8.95 (57.19% Acc) · Native □ Restoration',
     detail:
-      'Upgraded 6-layer 384d joint bidirectional masked Transformer (14.9 MB INT8) + interpolated Kneser-Ney 5-gram LM (12.0 MB) over 652,748 strictly 5-gram leak-filtered Tangut characters, delivering +10.73–14.02 pts manuscript rescoring gain and native lacuna (□) restoration.',
+      'Upgraded 8-layer 384d joint bidirectional masked Transformer (18.4 MB INT8) trained with 80/15/5 visual-confusion-aware MLM + interpolated Kneser-Ney Tangut 5-gram (16.2 MB) and Classical Han 5-gram (4.1 MB) over 1.02M strictly 5-gram leak-filtered Tangut characters, delivering strong contextual rescoring and native lacuna (□) restoration.',
   },
   {
     index: '04',
@@ -504,10 +504,10 @@ const srutiModules = [
       Hugging Face Weights ↗
     </a>
     <a class="ext-chip is-muted" href={vc.benchUrl} target="_blank" rel="noopener noreferrer">
-      TangutOCR-Bench v5.1 ↗
+      TangutOCR-Bench v6.0 ↗
     </a>
     <a class="ext-chip is-muted" href={vc.lineBenchUrl} target="_blank" rel="noopener noreferrer">
-      Line-Hist-V-v4 Eval ↗
+      Defocus-16px v6.0 ↗
     </a>
     <a class="ext-chip is-muted" href={vc.bilmBenchUrl} target="_blank" rel="noopener noreferrer">
       BiLM-v4 Eval ↗
