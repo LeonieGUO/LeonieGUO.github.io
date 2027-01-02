@@ -160,19 +160,19 @@ export const siteConfig = {
     workbenchUrl: 'https://leonieguo.github.io/vyutpatti/',
   },
 
-  // 數位語文學旗艦專案三 — Vyutpatti-Tangut-OCR v6.0
+  // 數位語文學旗艦專案三 — Vyutpatti-Tangut-OCR v6.1
   vyutpattiOcr: {
     name: 'Vyutpatti-Tangut-OCR',
     label: '識字',
-    eyebrow: 'v6.0 · Pure-CPU ONNX OCR Suite + Optional GPU DocVLM-7B · MIT',
+    eyebrow: 'v6.1 · Pure-CPU ONNX OCR Suite + Optional GPU DocVLM-7B · MIT',
     headline: 'Pure-CPU Open-Source OCR Suite for Tangut (西夏文), Historical Woodblock Prints & Khara-Khoto Manuscripts',
     description:
-      'A self-contained, MIT-licensed pure-CPU OCR suite across 9 compact ONNX models (~373.6 MB, ~0.42 s cold load, Python 3.10–3.14, zero runtime PyTorch or external OCR dependencies), paired with optional GPU Hybrid DocVLM-7B-v3. Covers vertical Xixia and Song/Yuan/Ming/Qing woodblock prints, brushed and semi-cursive Khara-Khoto manuscripts, mixed Tangut–Han editions, multi-script academic PDFs (IPA, IAST, Cyrillic, Sofronov rhyme codes), CASS four-line/three-line interlinear tables, bidirectional lacuna restoration (□), and standalone XeLaTeX (.tex) export. Features disagreement-arbitrated vertical Tangut fusion (Line-Historical-V-v4.8 × Line-Manuscript-V-v4.9), calligraphic blur-robust Glyph-v6.0, 8-layer BiLM-v6.1 (1.02M leak-filtered corpus, PPL 8.95), and grayscale-domain StrokeRestore-v5.1 (−34.6% errors on 16 px defocused scans vs v5.0, 0.0% crisp-scan trigger), achieving 7.54% strict CER (7.22% Unihan) and 77.74% exact match (78.82% Unihan) across all 8,675 rows of TangutOCR-Bench (9.72% CER across all 7 historical subsets, 95.61% Tangut micro, 95.09% Vert-Tg macro, 86.97% Han micro / 87.94% Unihan, 0.00% border FPR), plus 99.52% on zero-LM-overlap unseen Inv. 799 woodblocks and 90.94% on unseen-book BlindAncientDoc.',
+      'A self-contained, MIT-licensed pure-CPU OCR suite across 9 compact ONNX models (~373.6 MB, ~0.42 s cold load, Python 3.10–3.14, zero runtime PyTorch or external OCR dependencies), paired with optional GPU Hybrid DocVLM-7B-v3. Covers vertical Xixia and Song/Yuan/Ming/Qing woodblock prints, brushed and semi-cursive Khara-Khoto manuscripts, mixed Tangut–Han editions, multi-script academic PDFs (IPA, IAST, Cyrillic, Sofronov rhyme codes), CASS four-line/three-line interlinear tables, bidirectional lacuna restoration (□), and standalone XeLaTeX (.tex) export. Features disagreement-arbitrated vertical Tangut fusion (Line-Historical-V-v4.8 × Line-Manuscript-V-v4.9), blind-degradation-distilled Glyph-v7.0 (8 BabelStone historical scan fonts, 41,441 templates, Spatial Quadrant IDS, Sub-Center ArcFace K=3, Clean→Blur teacher distillation: 96.09% unseen woodblock, +8.34 to +14.17 pts across 3 blur regimes, 99.28% Inv. 799), scale-aware float32 StrokeRestore-v5.1 (+1.31 pts 16 px defocus / +1.21 pts motion blur / −12% CPU runtime vs v6.0), and 8-layer BiLM-v6.1 (PPL 8.95) — building on the v6.0 8,675-row TangutOCR-Bench baseline of 7.54% strict CER (7.22% Unihan), 77.74% exact match (78.82% Unihan), 9.72% Hist-7, 95.61% Tangut micro, 95.09% Vert-Tg macro, 86.97% Han (87.94% Unihan), and 0.00% border FPR.',
     repoUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr',
     hfUrl: 'https://huggingface.co/XiajieGuo/vyutpatti-tangut-ocr',
     docvlmHfUrl: 'https://huggingface.co/XiajieGuo/vyutpatti-tangut-docvlm-7b-v3',
     benchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/tangutocr_bench_v6_0_full_eval.json',
-    lineBenchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/tangutocr_bench_v6_0_defocus16.json',
+    lineBenchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/glyph_v7_0_eval.json',
     bilmBenchUrl: 'https://github.com/LeonieGUO/vyutpatti-tangut-ocr/blob/main/eval_reports/bilm_v4_eval.json',
   },
 

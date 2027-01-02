@@ -74,17 +74,17 @@ const tangutLlmModules = [
 const tangutOcrModules = [
   {
     index: '01',
-    title: 'Disagreement-Arbitrated Vertical Cascade v6.0 (Line-Historical-V-v4.8 × Line-Manuscript-V-v4.9 + StrokeRestore-v5.1 + Line-Han-V-v5.0)',
-    tag: '373.6 MB CPU ONNX · 0.00% FPR · 7.54% Full 8,675-Row CER (7.22% Unihan) · 9.72% Hist-7 · 95.61% Tangut Micro',
+    title: 'Disagreement-Arbitrated Vertical Cascade v6.1 (Line-Historical-V-v4.8 × Line-Manuscript-V-v4.9 + Float32 StrokeRestore-v5.1 + Glyph-v7.0)',
+    tag: '373.6 MB CPU ONNX · 0.00% FPR · 7.54% Full 8,675-Row Baseline · +1.31 pts Defocus / +1.21 pts Motion / −12% CPU',
     detail:
-      'Tangut OCR v6.0 uniting disagreement-arbitrated vertical Tangut fusion (covering 1-char headwords and single-position weak slots with <= 0.70 conflict cap for Stage-2 3-view arbitration), grayscale-domain StrokeRestore-v5.1 (4.13 MB FP32 BatchNorm-free SE-ResUNet with Stage-2 restored-ink propagation: 16 px defocus 84.86% Vert-Tg / 17.31% CER, −34.6% errors vs v5.0, 0.0% crisp-scan trigger), Line-Historical-V-v4.8, Line-Manuscript-V-v4.9, multi-dynasty woodblock Han specialist Line-Han-V-v5.0 (90.94% unseen BlindAncientDoc), Line-H-v4.7 (zzz_typeset 3.50% CER / 99.48% Tg / 97.50% Han), calligraphic blur-robust Glyph-v6.0, HanGlyph-v5.0, and 8-layer BiLM-v6.1 (PPL 8.95) + Han 5-gram LM — achieving 7.54% strict CER (7.22% Unihan), 77.74% exact match (78.82% Unihan), 95.61% Tangut micro (95.09% Vert-Tg macro, zzz_wb 93.90%, luo_glossary 94.78%, suijin741 91.77% / 44.1% exact, gaowang 92.81%), 86.97% Han (87.94% Unihan), and 9.72% CER across all 7 historical subsets combined on all 8,675 TangutOCR-Bench rows.',
+      'Tangut OCR v6.1 uniting disagreement-arbitrated vertical Tangut fusion (with no-short-overwrite guard and scale-aware native_band blur gating), float32 Stage-2 restored-ink StrokeRestore-v5.1 (skipping destructive re-binarization), blind-degradation-distilled Glyph-v7.0, multi-dynasty woodblock Han specialist Line-Han-V-v5.0 (90.94% unseen BlindAncientDoc), Line-H-v4.7, HanGlyph-v5.0, and 8-layer BiLM-v6.1 (PPL 8.95) — improving stratified 4-condition stress tests over v6.0 (+1.31 pts Vert-Tg / −1.22 pts CER on 16 px defocus, +17.4 pts horizontal Tangut, +1.21 pts motion blur, −12% CPU runtime) on top of the v6.0 8,675-row TangutOCR-Bench baseline (7.54% strict / 7.22% Unihan CER, 77.74% exact, 9.72% Hist-7, 95.61% Tangut micro, 95.09% Vert-Tg macro, 86.97% Han).',
   },
   {
     index: '02',
-    title: 'Vyutpatti-Glyph-v6.0 & Vyutpatti-Line-v3.3 (Calligraphic Blur-Robust ConvNeXt + 7-Modality Real-PDF)',
-    tag: '48.93% Top-1 / 84.87% Top-24 on 16px Defocus · 99.28% Inv. 799 · 97.55% Inv. 574 Top-24',
+    title: 'Vyutpatti-Glyph-v7.0 & Vyutpatti-Line-v3.3 (Blind-Degradation Distilled ConvNeXt + 7-Modality Real-PDF)',
+    tag: '96.09% Unseen Woodblock · +8.34 to +14.17 pts Blur Top-1 · 99.28% Inv. 799 · 8 Scan Fonts (41,441 Templates)',
     detail:
-      'Unites Radical-Aware ConvNeXt + ArcFace (6,176 Tangut + 402 IDS radicals, expanded calligraphic headword coverage across 5,819 chars, confusable-pair hard mining, and 22% native 16 px defocus augmentation: 48.93% Top-1 / 84.87% Top-24 on 16 px defocused woodblocks, 95.50% unseen woodblock, 99.28% Inv. 799, 97.55% Inv. 574 Top-24) with the 7-modality Real-PDF SVTR-CTC branch (Rhyme 0.00%, IAST 0.06%, IPA 1.08%) plus grayscale-domain StrokeRestore-v5.1, --doctor self-check, EXIF/16-bit TIFF/CMYK loader, ±6° auto-deskew layout, and standalone XeLaTeX export.',
+      'Unites Spatial-Quadrant IDS ConvNeXt + Sub-Center ArcFace (K=3) + Clean→Blur teacher distillation (73.5 MB INT8 ONNX across 8 BabelStone historical scan fonts / 41,441 templates and 210 cursive cutouts: 96.09% unseen 12th-c. woodblock Top-1, 42.58% MixB16 [+8.34], 48.49% VyuB16 [+10.41], 84.65% Motion [+14.17], 99.28% Inv. 799; blind cursive Tang. 5116 60.61% Top-1) with the 7-modality Real-PDF SVTR-CTC branch (Rhyme 0.00%, IAST 0.06%, IPA 1.08%) plus --doctor self-check, ±6° auto-deskew layout, and standalone XeLaTeX export.',
   },
   {
     index: '03',
@@ -507,7 +507,7 @@ const srutiModules = [
       TangutOCR-Bench v6.0 ↗
     </a>
     <a class="ext-chip is-muted" href={vc.lineBenchUrl} target="_blank" rel="noopener noreferrer">
-      Defocus-16px v6.0 ↗
+      Glyph-v7.0 Eval ↗
     </a>
     <a class="ext-chip is-muted" href={vc.bilmBenchUrl} target="_blank" rel="noopener noreferrer">
       BiLM-v4 Eval ↗
